@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4ed">
+  <title>InkPage — Your thoughts. Your handwriting. Your pages.</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="InkPage home"><span class="brand-mark">i</span> inkpage</a>
+    <div class="top-actions">
+      <span id="save-status" class="save-status" role="status">All changes saved</span>
+      <button id="new-page" class="button button-dark">＋ New page</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-heading"><span>YOUR PAGES</span><button id="sidebar-new" class="icon-button" aria-label="Create page">＋</button></div>
+      <div id="page-list" class="page-list"></div>
+      <p class="sidebar-note">Your pages are saved in this browser.</p>
+    </aside>
+
+    <section class="workspace">
+      <div class="welcome-row">
+        <div><p class="eyebrow">A SPACE TO THINK</p><h1 id="page-heading">A fresh page.</h1><p class="subheading">Write a little. Make it yours.</p></div>
+        <div class="page-actions"><button id="export-page" class="button button-light">Export PNG</button><button id="delete-page" class="button button-quiet">Delete</button></div>
+      </div>
+
+      <div class="toolbar" role="toolbar" aria-label="Writing tools">
+        <div class="tool-group">
+          <button class="tool active" data-tool="pen" title="Pen" aria-label="Pen">✎</button>
+          <button class="tool" data-tool="eraser" title="Eraser" aria-label="Eraser">⌫</button>
+          <button id="add-text" class="tool" title="Add text" aria-label="Add text">T</button>
+        </div>
+        <span class="toolbar-divider"></span>
+        <label class="control-label">Ink <input id="ink-color" type="color" value="#30352f" aria-label="Ink colour"></label>
+        <label class="control-label">Size <input id="ink-size" type="range" min="1" max="12" value="3" aria-label="Pen size"></label>
+        <span class="toolbar-divider"></span>
+        <div class="tool-group">
+          <button id="undo" class="tool" title="Undo" aria-label="Undo">↶</button>
+          <button id="redo" class="tool" title="Redo" aria-label="Redo">↷</button>
+        </div>
+        <label class="paper-control">Paper <select id="paper-style" aria-label="Paper style"><option value="plain">Plain</option><option value="lined" selected>Lined</option><option value="dotted">Dotted</option><option value="grid">Grid</option></select></label>
+      </div>
+
+      <div class="paper-wrap">
+        <div id="paper" class="paper lined">
+          <canvas id="ink-canvas" aria-label="Handwriting canvas"></canvas>
+          <div id="text-layer" class="text-layer"></div>
+        </div>
+      </div>
+      <p class="hint">Draw with your mouse, finger or stylus. Choose T to add editable text. Changes save automatically.</p>
+    </section>
+  </main>
+
+  <dialog id="page-dialog" class="page-dialog">
+    <form method="dialog" id="page-form">
+      <p class="eyebrow">NEW PAGE</p><h2>Give this page a name</h2>
+      <input id="page-title-input" maxlength="80" placeholder="Untitled page" autocomplete="off">
+      <div class="dialog-actions"><button class="button button-light" value="cancel">Cancel</button><button id="create-page" class="button button-dark" value="create">Create page</button></div>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
