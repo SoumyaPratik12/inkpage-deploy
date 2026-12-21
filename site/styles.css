@@ -105,3 +105,33 @@ body.tool-select #ink-canvas:active{cursor:grabbing}
 }
 .text-block:focus .text-resize-handle,.text-block:hover .text-resize-handle{opacity:1}
 .text-block[contenteditable="true"]{white-space:pre-wrap}
+
+/* Borderless inline notebook typing: the page itself is the writing surface. */
+.text-block{
+  min-width:0!important;
+  max-width:none!important;
+  min-height:1.5em!important;
+  height:auto!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  resize:none!important;
+  overflow:visible!important;
+  background:transparent!important;
+  color:var(--ink,#30352f);
+  line-height:1.5!important;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  cursor:text!important;
+}
+.text-block:focus,.text-block.selected{
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+}
+.text-block::selection{background:color-mix(in srgb,var(--accent,#9b7854) 24%,transparent)}
+body:not(.tool-select) #ink-canvas{cursor:crosshair}
