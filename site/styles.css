@@ -72,3 +72,36 @@ body.tool-select #ink-canvas:active{cursor:grabbing}
 .toolbar .eraser-tool:hover{background:#fbe0dc;color:#96352f;border-color:#d99a91}
 .toolbar .eraser-tool.active{background:#c94f45;color:#fff;border-color:#b8433b;box-shadow:0 2px 7px #9f393044}
 .toolbar .eraser-tool.active svg{fill:#fff;stroke:#fff}
+
+
+/* Resizable, readable text blocks */
+.text-block{
+  min-width:140px;
+  max-width:calc(100% - 24px);
+  min-height:42px;
+  height:auto;
+  padding:10px 12px;
+  line-height:1.5;
+  white-space:pre-wrap;
+  overflow-wrap:break-word;
+  word-break:normal;
+  overflow:auto;
+  resize:none;
+  box-sizing:border-box;
+  background-color:var(--paper,#fbfaf6);
+}
+.text-block:focus{background-color:var(--paper,#fbfaf6)}
+.text-resize-handle{
+  position:absolute;
+  right:1px;
+  bottom:1px;
+  width:15px;
+  height:15px;
+  display:block;
+  cursor:nwse-resize;
+  touch-action:none;
+  background:linear-gradient(135deg,transparent 0 42%,var(--accent,#9b7854) 43% 52%,transparent 53% 64%,var(--accent,#9b7854) 65% 74%,transparent 75%);
+  opacity:.75;
+}
+.text-block:focus .text-resize-handle,.text-block:hover .text-resize-handle{opacity:1}
+.text-block[contenteditable="true"]{white-space:pre-wrap}
