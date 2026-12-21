@@ -62,3 +62,6 @@ body.theme-creative .paper.grid{background-image:linear-gradient(#e6d9ef 1px,tra
 body.tool-select #ink-canvas{cursor:grab;touch-action:none}
 body.tool-select #ink-canvas:active{cursor:grabbing}
 .align-tools .tool{min-width:30px}
+
+.text-style-tools .tool{font-family:Georgia,serif;font-size:15px;min-width:30px}
+.text-style-tools .tool.active{background:var(--accent,#9b7854);color:white}
