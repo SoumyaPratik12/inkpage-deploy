@@ -37,13 +37,13 @@
         </div>
         <span class="toolbar-divider"></span>
         <label class="control-label">Ink <input id="ink-color" type="color" value="#30352f" aria-label="Ink colour"></label>
-        <label class="control-label">Size <input id="ink-size" type="range" min="1" max="12" value="3" aria-label="Pen size"></label>
+        <label class="control-label"><span id="size-label">Pen size</span> <input id="ink-size" type="range" min="1" max="12" value="3" aria-label="Pen size"><output id="size-value">3</output></label>
         <span class="toolbar-divider"></span>
         <div class="tool-group">
           <button id="undo" class="tool" title="Undo" aria-label="Undo">↶</button>
           <button id="redo" class="tool" title="Redo" aria-label="Redo">↷</button>
         </div>
-        <label class="paper-control">Paper <select id="paper-style" aria-label="Paper style"><option value="plain">Plain</option><option value="lined" selected>Lined</option><option value="dotted">Dotted</option><option value="grid">Grid</option></select></label>
+        <label class="paper-control">Theme <select id="theme-style" aria-label="Appearance theme"><option value="modern">Modern Notebook</option><option value="dark">Dark Premium</option><option value="creative">Creative Journal</option></select></label><label class="paper-control">Paper <select id="paper-style" aria-label="Paper style"><option value="plain">Plain</option><option value="lined" selected>Lined</option><option value="dotted">Dotted</option><option value="grid">Grid</option></select></label>
       </div>
 
       <div class="paper-wrap">
