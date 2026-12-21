@@ -54,3 +54,11 @@ body.theme-creative .paper.grid{background-image:linear-gradient(#e6d9ef 1px,tra
 /* Text blocks sit on a clean paper surface: guide marks never pass through text. */
 .text-block{background-color:var(--paper,#fbfaf6);background-image:none!important;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:6px 10px;line-height:1.35;min-height:1.35em;border:1px solid transparent;border-radius:3px;z-index:3}
 .text-block:focus{background-color:var(--paper,#fbfaf6);background-image:none!important;border:1px dashed var(--accent,#9b7854);outline:none;box-shadow:0 0 0 2px color-mix(in srgb,var(--accent,#9b7854) 10%,transparent)}
+
+/* Selection and movement affordances */
+.text-block{touch-action:pan-y;cursor:text}
+.text-block.movable{cursor:move;outline:1px dashed var(--accent);outline-offset:2px}
+.text-block.selected{border:1px dashed var(--accent)!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 12%,transparent)}
+body.tool-select #ink-canvas{cursor:grab;touch-action:none}
+body.tool-select #ink-canvas:active{cursor:grabbing}
+.align-tools .tool{min-width:30px}

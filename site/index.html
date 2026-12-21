@@ -31,10 +31,13 @@
 
       <div class="toolbar" role="toolbar" aria-label="Writing tools">
         <div class="tool-group">
+          <button class="tool" data-tool="select" title="Select and move" aria-label="Select and move">↖</button>
           <button class="tool active" data-tool="pen" title="Pen" aria-label="Pen">✎</button>
           <button class="tool" data-tool="eraser" title="Eraser" aria-label="Eraser">⌫</button>
           <button id="add-text" class="tool" title="Add text" aria-label="Add text">T</button>
         </div>
+        <span class="toolbar-divider"></span>
+        <div class="tool-group align-tools" aria-label="Align selected item"><button id="align-left" class="tool" title="Align left">⇤</button><button id="align-center" class="tool" title="Align centre">↔</button><button id="align-right" class="tool" title="Align right">⇥</button></div>
         <span class="toolbar-divider"></span>
         <label class="control-label">Font <select id="text-font" aria-label="Text font"><option value="Georgia, serif">Georgia</option><option value="Arial, sans-serif">Arial</option><option value="Verdana, sans-serif">Verdana</option><option value="'Courier New', monospace">Courier</option><option value="'Times New Roman', serif">Times New Roman</option><option value="'Trebuchet MS', sans-serif">Trebuchet</option></select></label>
         <label class="control-label">Text size <input id="text-size" type="range" min="12" max="48" value="20" aria-label="Text size"><output id="text-size-value">20</output></label>
