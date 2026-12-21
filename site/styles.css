@@ -50,3 +50,7 @@ body.theme-creative .paper.grid{background-image:linear-gradient(#e6d9ef 1px,tra
 #text-size{width:66px}#text-size-value{min-width:1.5em}
 @media(min-width:1200px){.layout{grid-template-columns:190px minmax(0,1fr)}.workspace{padding-top:24px}.paper-wrap{min-height:calc(100vh - 230px)}}
 @media(max-width:900px){.toolbar{align-items:flex-start}.paper-control{margin-left:0}.paper.size-a4,.paper.size-letter,.paper.size-legal{width:100%}.paper.size-a5{width:min(100%,560px)}}
+
+/* Text blocks sit on a clean paper surface: guide marks never pass through text. */
+.text-block{background-color:var(--paper,#fbfaf6);background-image:none!important;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:6px 10px;line-height:1.35;min-height:1.35em;border:1px solid transparent;border-radius:3px;z-index:3}
+.text-block:focus{background-color:var(--paper,#fbfaf6);background-image:none!important;border:1px dashed var(--accent,#9b7854);outline:none;box-shadow:0 0 0 2px color-mix(in srgb,var(--accent,#9b7854) 10%,transparent)}
