@@ -55,6 +55,8 @@
       el.style.textDecoration=t.underline?"underline":"none";
       el.style.lineHeight=textLineHeight(p,t);
       el.dataset.id=t.id;
+      if(selectedObject?.type==="text"&&selectedObject.id===t.id)el.classList.add("ink-selected");
+      el.setAttribute("aria-label",t.recognized?"Recognised handwriting text":"Typed text");
       el.addEventListener("focus",()=>{
         activeTextId=t.id;
         document.getElementById("text-font").value=t.fontFamily||"Georgia, serif";
@@ -68,10 +70,14 @@
       el.addEventListener("pointerdown",e=>{
         activeTextId=t.id;
         if(tool!=="select")return;
-        e.preventDefault();e.stopPropagation();snapshot();
+        e.preventDefault();e.stopPropagation();
+        textLayer.querySelectorAll(".text-block.ink-selected").forEach(node=>node.classList.remove("ink-selected"));
         selectedObject={type:"text",id:t.id};selectedStrokeIndex=-1;
+        el.classList.add("ink-selected");
+        snapshot();
         dragState={type:"text",id:t.id,startX:e.clientX,startY:e.clientY,originX:t.x||0,originY:t.y||0};
         el.setPointerCapture(e.pointerId);
+        status.textContent=t.recognized?"Recognised handwriting selected — drag to move or type to correct.":"Text selected — drag to move or type to edit.";
       });
       el.addEventListener("pointermove",e=>{
         if(!dragState||dragState.type!=="text"||dragState.id!==t.id)return;
@@ -86,7 +92,7 @@
   function point(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};}
   function strokeBounds(stroke){const xs=stroke.points.map(p=>p.x),ys=stroke.points.map(p=>p.y);return{x:Math.min(...xs),y:Math.min(...ys),right:Math.max(...xs),bottom:Math.max(...ys)};}
   function hitStroke(pt){const p=activePage();if(!p)return -1;let best=-1,bestDistance=Infinity;p.strokes.forEach((s,i)=>{if(s.erase||!s.points.length)return;const b=strokeBounds(s);const pad=Math.max(14,(s.size||2)*2);if(pt.x<b.x-pad||pt.x>b.right+pad||pt.y<b.y-pad||pt.y>b.bottom+pad)return;let d=Infinity;s.points.forEach(q=>{d=Math.min(d,Math.hypot(pt.x-q.x,pt.y-q.y));});if(d<bestDistance){bestDistance=d;best=i;}});return best;}
-  canvas.addEventListener("pointerdown",e=>{if(tool==="text"){insertTextAt(point(e));return;}if(tool==="select"){const pt=point(e),idx=hitStroke(pt);selectedStrokeIndex=idx;selectedObject=idx>=0?{type:"stroke",index:idx}:null;if(idx>=0){snapshot();const s=activePage().strokes[idx];dragState={type:"stroke",index:idx,startX:pt.x,startY:pt.y,origin:s.points.map(q=>({...q}))};canvas.setPointerCapture(e.pointerId);}drawAll();return;}drawing=true;canvas.setPointerCapture(e.pointerId);snapshot();currentStroke={points:[point(e)],color:document.getElementById("ink-color").value,size:tool==="eraser"?eraserSize:penSize,erase:tool==="eraser"};activePage().strokes.push(currentStroke);drawStroke(currentStroke);});
+  canvas.addEventListener("pointerdown",e=>{if(tool==="text"){insertTextAt(point(e));return;}if(tool==="select"){const pt=point(e),idx=hitStroke(pt);textLayer.querySelectorAll(".text-block.ink-selected").forEach(node=>node.classList.remove("ink-selected"));selectedStrokeIndex=idx;selectedObject=idx>=0?{type:"stroke",index:idx}:null;if(idx>=0){snapshot();const s=activePage().strokes[idx];dragState={type:"stroke",index:idx,startX:pt.x,startY:pt.y,origin:s.points.map(q=>({...q}))};canvas.setPointerCapture(e.pointerId);status.textContent="Handwritten strokes selected — drag to move."; }else{status.textContent="Click typed or recognised text to select it, or click a handwritten stroke."; }drawAll();return;}drawing=true;canvas.setPointerCapture(e.pointerId);snapshot();currentStroke={points:[point(e)],color:document.getElementById("ink-color").value,size:tool==="eraser"?eraserSize:penSize,erase:tool==="eraser"};activePage().strokes.push(currentStroke);drawStroke(currentStroke);});
   canvas.addEventListener("pointermove",e=>{if(tool==="select"&&dragState&&dragState.type==="stroke"){const pt=point(e),dx=pt.x-dragState.startX,dy=pt.y-dragState.startY;const s=activePage().strokes[dragState.index];s.points=dragState.origin.map(q=>({x:q.x+dx,y:q.y+dy}));drawAll();return;}if(!drawing||!currentStroke)return;currentStroke.points.push(point(e));drawAll();});
   function stopDrawing(){if(dragState&&dragState.type==="stroke"){dragState=null;scheduleSave();}if(!drawing)return;drawing=false;currentStroke=null;scheduleSave();}
   canvas.addEventListener("pointerup",stopDrawing);canvas.addEventListener("pointercancel",stopDrawing);canvas.addEventListener("lostpointercapture",stopDrawing);
