@@ -9,6 +9,7 @@ InkPage SLC is a small browser-based writing app. Create a page, draw with a mou
 - Create, edit and delete pages.
 - Draw with pen or erase strokes.
 - Add editable keyboard text.
+- Recognise handwritten lines on-device with TrOCR (first use downloads the model; subsequent use can reuse the browser cache).
 - Undo and redo recent changes.
 - Choose plain, lined, dotted or grid paper.
 - Automatically save pages in this browser.
@@ -33,3 +34,7 @@ Pages are saved in the browser's `localStorage`. They remain in the browser prof
 ## Current status
 
 SLC MVP implementation is on branch `feature/slc-web-mvp`. The public deployment repository contains the static site files under `site/`. GitHub Actions deploys this directory to GitHub Pages when changes are pushed to `main`.
+
+## Handwriting recognition
+
+Select the **Aa** toolbar control after drawing handwriting. InkPage loads the `Xenova/trocr-small-handwritten` model through Transformers.js, then recognises detected stroke lines in the browser. The first use requires an internet connection to download the model and runtime. Recognition is best-effort: handwriting style, image quality, spacing and overlapping strokes affect accuracy. Review and correct the inserted text; the original strokes remain on the page.
