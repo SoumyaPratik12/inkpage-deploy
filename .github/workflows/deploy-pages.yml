@@ -23,6 +23,8 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+      - name: Run text layout tests
+        run: node --test site/tests/text-layout.test.js
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         with:
