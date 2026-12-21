@@ -135,3 +135,20 @@ body.tool-select #ink-canvas:active{cursor:grabbing}
 }
 .text-block::selection{background:color-mix(in srgb,var(--accent,#9b7854) 24%,transparent)}
 body:not(.tool-select) #ink-canvas{cursor:crosshair}
+
+/* Handwriting recognition control */
+.recognize-tool{
+  width:auto;
+  min-width:42px;
+  padding:0 9px;
+  border:1px solid var(--accent,#9b7854);
+  color:var(--accent,#9b7854);
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:-.5px;
+}
+.recognize-tool:hover:not(:disabled),.recognize-tool:focus-visible{
+  background:var(--accent,#9b7854);
+  color:#fff;
+}
+.recognize-tool:disabled{opacity:.55;cursor:progress}
