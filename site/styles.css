@@ -152,3 +152,15 @@ body:not(.tool-select) #ink-canvas{cursor:crosshair}
   color:#fff;
 }
 .recognize-tool:disabled{opacity:.55;cursor:progress}
+
+/* Clear selection state for typed and recognised text objects */
+.text-block.ink-selected{
+  outline:1px dashed var(--accent,#9b7854)!important;
+  outline-offset:4px!important;
+  background:color-mix(in srgb,var(--accent,#9b7854) 9%,transparent)!important;
+  border:0!important;
+  box-shadow:none!important;
+  cursor:move!important;
+}
+body.tool-select .text-block{cursor:grab!important}
+body.tool-select .text-block:active{cursor:grabbing!important}
