@@ -31,6 +31,7 @@
   function resizeCanvas(){const rect=paper.getBoundingClientRect();const ratio=window.devicePixelRatio||1;const old=activePage();canvas.width=Math.round(rect.width*ratio);canvas.height=Math.round(rect.height*ratio);ctx.setTransform(ratio,0,0,ratio,0,0);if(old)drawAll();}
   function drawStroke(stroke){if(!stroke.points.length)return;ctx.save();ctx.lineCap="round";ctx.lineJoin="round";ctx.strokeStyle=stroke.color;ctx.lineWidth=stroke.size;ctx.globalCompositeOperation=stroke.erase?"destination-out":"source-over";ctx.beginPath();ctx.moveTo(stroke.points[0].x,stroke.points[0].y);if(stroke.points.length===1){ctx.lineTo(stroke.points[0].x+.1,stroke.points[0].y+.1);}else{for(let i=1;i<stroke.points.length;i++)ctx.lineTo(stroke.points[i].x,stroke.points[i].y);}ctx.stroke();ctx.restore();}
   function drawAll(){const p=activePage();if(!p)return;ctx.clearRect(0,0,canvas.width,canvas.height);p.strokes.forEach(drawStroke);}
+  const handwriting=window.InkPageHandwriting;
   const textLayout=window.InkPageTextLayout;
   function textLineHeight(p,t){return textLayout.metrics(p.paper,t.size||20).lineHeight+"px";}
   function snapTextPosition(pt,p,size){return textLayout.place(p.paper,pt.x,pt.y,size);}
@@ -108,6 +109,27 @@
     el.scrollIntoView({block:"nearest",inline:"nearest"});
     scheduleSave();
   }
+  async function runHandwritingRecognition(){
+    const p=activePage();if(!p)return;
+    const button=document.getElementById("recognize-handwriting");
+    button.disabled=true;
+    try{
+      const result=await handwriting.recognize(p.strokes,message=>{status.textContent=message;});
+      if(!result){status.textContent="No readable handwriting found. Try a clearer, larger sample.";return;}
+      snapshot();
+      const size=Number(document.getElementById("text-size").value)||20;
+      const position=snapTextPosition({x:24,y:48},p,size);
+      const text={id:id(),x:position.x,y:position.y,width:Math.max(100,paper.clientWidth-position.x-24),text:result,size,fontFamily:document.getElementById("text-font").value,textAlign:"left",lineHeight:position.lineHeight,recognized:true};
+      p.texts.push(text);activeTextId=text.id;renderTexts();
+      const el=textLayer.querySelector('[data-id="'+text.id+'"]');
+      el?.focus();scheduleSave();
+      status.textContent="Recognition complete — review and correct the editable text.";
+    }catch(error){
+      console.error("InkPage handwriting recognition failed",error);
+      status.textContent=error?.message||"Handwriting recognition failed. Check your connection and try again.";
+    }finally{button.disabled=false;}
+  }
+  document.getElementById("recognize-handwriting").addEventListener("click",runHandwritingRecognition);
   document.getElementById("add-text").addEventListener("click",()=>{
     tool="text";
     document.querySelectorAll("[data-tool]").forEach(b=>b.classList.toggle("active",b.dataset.tool==="text"));
