@@ -65,3 +65,10 @@ body.tool-select #ink-canvas:active{cursor:grabbing}
 
 .text-style-tools .tool{font-family:Georgia,serif;font-size:15px;min-width:30px}
 .text-style-tools .tool.active{background:var(--accent,#9b7854);color:white}
+
+/* Prominent eraser tool */
+.toolbar .eraser-tool{width:42px;height:38px;display:inline-grid;place-items:center;background:#fff0ed;color:#b94b43;border:1px solid #efc2bb;border-radius:9px;box-shadow:0 1px 2px #6b292012}
+.toolbar .eraser-tool svg{width:22px;height:22px;fill:#f2b7ae;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.toolbar .eraser-tool:hover{background:#fbe0dc;color:#96352f;border-color:#d99a91}
+.toolbar .eraser-tool.active{background:#c94f45;color:#fff;border-color:#b8433b;box-shadow:0 2px 7px #9f393044}
+.toolbar .eraser-tool.active svg{fill:#fff;stroke:#fff}
