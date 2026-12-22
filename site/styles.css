@@ -396,3 +396,59 @@ body.tool-select .text-block:active{cursor:grabbing!important}
   top:0!important;
   background:transparent!important;
 }
+
+/* Canonical reference notebook: identical paper geometry for every template, paper style and UI theme. */
+#paper.paper{
+  --template-paper:#fff!important;
+  --template-ink:#171717!important;
+  --template-rule:#555!important;
+  background:#fff!important;
+  border-radius:28px!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  isolation:isolate;
+}
+#paper.paper::before{
+  content:"";
+  position:absolute;
+  z-index:0;
+  left:7%;right:7%;top:10.0625%;bottom:6.5%;
+  pointer-events:none;
+  background-image:radial-gradient(circle at .5px .5px,#555 .48px,transparent .75px);
+  background-size:3px 42px;
+  background-repeat:repeat;
+}
+#paper.paper::after{content:none!important}
+#paper.paper > .template-layer{
+  position:absolute!important;inset:0!important;z-index:8!important;
+  display:block!important;background:none!important;border:0!important;outline:0!important;
+  pointer-events:none!important;
+}
+#paper.paper > .template-layer > .template-note-header{
+  position:absolute!important;top:4.4375%!important;left:7%!important;right:7%!important;
+  height:36px!important;min-height:36px!important;
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  color:#171717!important;opacity:1!important;visibility:visible!important;
+}
+#paper.paper .template-note-pill{
+  width:32.2%!important;min-width:0!important;height:36px!important;padding:0!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  border:1.5px solid #171717!important;border-radius:19px!important;
+  color:#171717!important;background:transparent!important;
+  font:500 24px/1 Arial,sans-serif!important;letter-spacing:7px!important;
+}
+#paper.paper .template-note-date{
+  width:38.5%!important;display:flex!important;align-items:center!important;gap:12px!important;
+  color:#171717!important;font:22px/1 Arial,sans-serif!important;letter-spacing:3px!important;
+}
+#paper.paper .template-note-date-label{flex:0 0 auto!important}
+#paper.paper .template-note-date-line{
+  flex:1!important;min-width:0!important;height:19px!important;
+  display:block!important;border-bottom:1px dotted #555!important;
+  color:#171717!important;text-align:right!important;white-space:nowrap!important;
+  font:10px/1 Arial,sans-serif!important;letter-spacing:0!important;
+}
+#paper.paper > canvas{z-index:1!important;clip-path:inset(160px 0 0 0)!important}
+#paper.paper > .text-layer{top:0!important;z-index:2!important;background:transparent!important}
+#paper.paper .text-block{background:#fff!important;color:#171717!important}
+#paper.paper .text-block:focus{background:#fff!important}
