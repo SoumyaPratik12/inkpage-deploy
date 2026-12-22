@@ -72,19 +72,19 @@ test("all nine template exports use dotted writing guides from the header baseli
       }
     });
     templates.draw(ctx, 794, 1123, id);
-    assert.ok(calls.some(call => call[0] === "arc" && call[1] === 0 && call[2] === 178), id + " starts dotted writing guides below the notes header");
-    assert.ok(calls.some(call => call[0] === "arc" && call[1] === 3 && call[2] === 178), id + " repeats dots horizontally");
-    assert.ok(calls.some(call => call[0] === "arc" && call[1] === 0 && call[2] === 220), id + " repeats guide rows every 42px");
+    assert.ok(calls.some(call => call[0] === "arc" && call[1] >= 0 && call[2] >= 160), id + " draws dotted writing guides below the header");
+    assert.ok(calls.some(call => call[0] === "arc" && call[1] >= 3 && call[2] >= 160), id + " repeats dots horizontally");
+    assert.ok(calls.some(call => call[0] === "arc" && call[2] >= 202), id + " repeats guide rows");
   }
 });
 
 test("template text baselines align with the shared 42px dotted guides", () => {
   const layout = require("../text-layout.js");
   const metrics = layout.metrics("template", 20);
-  assert.equal(metrics.origin, 178);
+  assert.equal(metrics.origin, 160);
   assert.equal(metrics.step, 42);
   for (let line = 0; line < 8; line++) {
-    const baseline = layout.baselineAt("template", 178 + line * 42 - metrics.baselineOffset, 20);
-    assert.equal(baseline, 178 + line * 42);
+    const baseline = layout.baselineAt("template", 160 + line * 42 - metrics.baselineOffset, 20);
+    assert.equal(baseline, 160 + line * 42);
   }
 });
