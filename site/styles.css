@@ -397,6 +397,6 @@ body.tool-select .text-block:active{cursor:grabbing!important}
   clip-path:inset(160px 0 0 0)!important;
 }
 #paper[data-template]:not([data-template="basic-paper"]) .text-layer{
-  top:178px!important;
+  top:0!important;
   background:transparent!important;
 }
