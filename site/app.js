@@ -35,7 +35,7 @@
   const textLayout=window.InkPageTextLayout;
   const templates=window.InkPageTemplates;
   function textLineHeight(p,t){return textLayout.metrics(p.paper,t.size||20).lineHeight+"px";}
-  function snapTextPosition(pt,p,size){return textLayout.place(p.paper,pt.x,pt.y,size);}
+  function snapTextPosition(pt,p,size){return textLayout.place(p.templateId&&p.templateId!=="basic-paper"?"template":p.paper,pt.x,pt.y,size);}
   function renderTexts(){
     textLayer.innerHTML="";
     const p=activePage(); if(!p)return;
