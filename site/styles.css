@@ -205,3 +205,19 @@ body.tool-select .text-block:active{cursor:grabbing!important}
 .paper[data-template="minimal-journal"] .template-layer::before{content:"";position:absolute;top:42px;left:50%;width:184px;height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent 0,var(--template-accent) 14%,var(--template-accent) 43%,transparent 43%,transparent 57%,var(--template-accent) 57%,var(--template-accent) 86%,transparent 100%);opacity:.8}
 .paper[data-template="minimal-journal"] .template-layer::after{content:"";position:absolute;top:37px;left:50%;width:8px;height:8px;border:1px solid var(--template-accent);transform:translateX(-50%) rotate(45deg);background:var(--template-paper);box-shadow:-108px 5px 0 -3px var(--template-accent),108px 5px 0 -3px var(--template-accent)}
 .paper[data-template="minimal-journal"] canvas{clip-path:inset(64px 0 0 0)}
+
+/* Template-specific visual identities: no shared title/date banner */
+.paper .template-layer::before,.paper .template-layer::after{content:none}
+.paper[data-template="minimal-journal"] .template-layer::before{content:"";display:block;position:absolute;top:38px;left:50%;width:150px;height:1px;background:var(--template-accent);transform:translateX(-50%);opacity:.65}
+.paper[data-template="minimal-journal"] .template-layer::after{content:"";display:block;position:absolute;top:33px;left:50%;width:9px;height:9px;border:1px solid var(--template-accent);background:var(--template-paper);transform:translateX(-50%) rotate(45deg)}
+.paper[data-template="meeting-notes"] .template-layer{background:linear-gradient(var(--template-accent),var(--template-accent)) 36px 76px/2px 64px no-repeat,linear-gradient(var(--template-rule),var(--template-rule)) 36px 76px/calc(100% - 72px) 1px no-repeat}
+.paper[data-template="daily-planner"] .template-layer{background:linear-gradient(var(--template-accent),var(--template-accent)) 50% 112px/1px calc(100% - 150px) no-repeat,linear-gradient(var(--template-accent),var(--template-accent)) 36px 112px/calc(100% - 72px) 1px no-repeat}
+.paper[data-template="pastel-journal"] .template-layer{background:radial-gradient(circle,#d9a9bf 2px,transparent 2.5px) 30px 28px/16px 16px,radial-gradient(circle,#b8d4ca 2px,transparent 2.5px) calc(100% - 46px) 28px/16px 16px}
+.paper[data-template="vintage-paper"] .template-layer{border:1px solid #b99b70;inset:12px!important;outline:1px solid #d4c1a1;outline-offset:-7px}
+.paper[data-template="bullet-journal"] .template-layer{background:linear-gradient(90deg,var(--template-accent),var(--template-accent)) 32px 80px/1px calc(100% - 112px) no-repeat}
+.paper[data-template="dark-notebook"] .template-layer{border-left:3px solid #59616b;border-right:3px solid #59616b;inset:18px 24px!important}
+.paper[data-template="luxury-ivory"] .template-layer{border:1px solid var(--template-accent);inset:16px!important;outline:1px solid #b4935260;outline-offset:-6px}
+.paper[data-template="classic-leather"] .template-layer{border-left:5px solid #a17a56;border-top:1px solid #c1a47f;border-bottom:1px solid #c1a47f;inset:16px 18px!important}
+.paper[data-template="vintage-paper"] .template-vintage-mark{display:none}
+.paper[data-template="luxury-ivory"] .template-vintage-mark{display:none}
+.paper[data-template="classic-leather"] .template-leather-mark{display:none}
