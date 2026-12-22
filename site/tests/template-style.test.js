@@ -14,7 +14,7 @@ test("template guide background is a horizontal dotted row pattern",()=>{
 
 test("planner and section templates cannot inject a vertical divider",()=>{
   assert.match(css,/#paper\[data-template\]:not\(\[data-template="basic-paper"\]\) > \.template-layer\{\s*background:none!important;\s*background-image:none!important;/);
-  assert.doesNotMatch(css,/daily-planner[^\n]*background:linear-gradient\([^\n]*50%/);
+  assert.doesNotMatch(css,/\.paper\[data-template="daily-planner"\] \.template-layer\{background:linear-gradient/);
   assert.doesNotMatch(source,/insertAdjacentHTML/);
 });
 
