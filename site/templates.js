@@ -14,7 +14,7 @@ const T={
 function get(id){return T[id]||T["minimal-journal"];}
 function apply(paper,id){
  if(id==="basic-paper"){paper.dataset.template="basic-paper";["--template-paper","--template-ink","--template-rule","--template-accent"].forEach(k=>paper.style.removeProperty(k));paper.querySelector(".template-layer")?.remove();return;}
- const t=get(id);paper.dataset.template=id||"minimal-journal";
+ const t=get(id);paper.querySelector(".template-heading")?.remove();paper.querySelector(".template-date")?.remove();paper.dataset.template=id||"minimal-journal";
  paper.style.setProperty("--template-paper",t.paper);paper.style.setProperty("--template-ink",t.ink);
  paper.style.setProperty("--template-rule",t.rule);paper.style.setProperty("--template-accent",t.accent);
  paper.classList.toggle("template-dark",id==="dark-notebook");
@@ -50,10 +50,10 @@ function draw(ctx,w,h,id){
   if(id==="bullet-journal"){ctx.fillText("FOCUS",36,78);ctx.fillText("DATE",w-120,78);ctx.fillText("TASKS & NOTES",36,130);}
  }
  if(id==="pastel-journal"){ctx.fillStyle="#f4dce8";ctx.fillRect(24,24,w-48,12);ctx.fillStyle="#dce9e5";ctx.fillRect(24,42,Math.min(130,w*.28),5);}
- if(id==="vintage-paper"){ctx.strokeStyle="#b99b70";ctx.lineWidth=2;ctx.strokeRect(20,20,w-40,h-40);ctx.strokeStyle="#d4c1a1";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(38,94);ctx.lineTo(w-38,94);ctx.stroke();ctx.fillStyle="#8b6847";ctx.font="italic 12px Georgia";ctx.fillText("JOURNAL • PERSONAL NOTES",38,72);}
+ if(id==="vintage-paper"){ctx.strokeStyle="#b99b70";ctx.lineWidth=2;ctx.strokeRect(20,20,w-40,h-40);ctx.strokeStyle="#d4c1a1";ctx.lineWidth=1;ctx.strokeRect(28,28,w-56,h-56);ctx.fillStyle="#b99b70";for(let x=42;x<w-42;x+=18){ctx.beginPath();ctx.arc(x,42,1.1,0,Math.PI*2);ctx.fill();}}
  if(id==="dark-notebook"){ctx.strokeStyle="#59616b";ctx.lineWidth=1;ctx.strokeRect(20,20,w-40,h-40);}
- if(id==="luxury-ivory"){ctx.strokeStyle="#b49352";ctx.lineWidth=1.5;ctx.strokeRect(22,22,w-44,h-44);ctx.strokeRect(29,29,w-58,h-58);ctx.fillStyle="#9c804b";ctx.font="11px Georgia";ctx.fillText("PRIVATE JOURNAL",38,76);}
- if(id==="classic-leather"){ctx.fillStyle="#d9c4a4";ctx.fillRect(0,0,w,14);ctx.strokeStyle="#a17a56";ctx.lineWidth=3;ctx.strokeRect(18,18,w-36,h-36);ctx.strokeStyle="#c1a47f";ctx.lineWidth=1;ctx.strokeRect(26,26,w-52,h-52);ctx.fillStyle="#79563a";ctx.font="italic 13px Georgia";ctx.fillText("✦ PERSONAL JOURNAL ✦",38,72);}
+ if(id==="luxury-ivory"){ctx.strokeStyle="#b49352";ctx.lineWidth=1.5;ctx.strokeRect(22,22,w-44,h-44);ctx.strokeRect(29,29,w-58,h-58);ctx.strokeStyle="#b49352";ctx.beginPath();ctx.moveTo(42,48);ctx.lineTo(w-42,48);ctx.moveTo(42,h-48);ctx.lineTo(w-42,h-48);ctx.stroke();ctx.fillStyle="#b49352";ctx.beginPath();ctx.arc(42,48,3,0,Math.PI*2);ctx.arc(w-42,48,3,0,Math.PI*2);ctx.fill();}
+ if(id==="classic-leather"){ctx.fillStyle="#d9c4a4";ctx.fillRect(0,0,14,h);ctx.strokeStyle="#a17a56";ctx.lineWidth=3;ctx.strokeRect(18,18,w-36,h-36);ctx.strokeStyle="#c1a47f";ctx.lineWidth=1;ctx.strokeRect(26,26,w-52,h-52);ctx.strokeStyle="#a17a56";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(42,42);ctx.lineTo(42,h-42);ctx.stroke();}
  const kind=t.kind;ctx.strokeStyle=t.rule;ctx.fillStyle=t.rule;ctx.lineWidth=.8;
  if(kind==="lined"){for(let y=40;y<h-20;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}}
  if(kind==="dotted"){for(let y=0;y<h;y+=20)for(let x=0;x<w;x+=20){ctx.beginPath();ctx.arc(x,y,0.7,0,Math.PI*2);ctx.fill();}}
