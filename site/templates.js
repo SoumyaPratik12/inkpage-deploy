@@ -59,10 +59,16 @@ function draw(ctx,w,h,id){
  if(id==="dark-notebook"){ctx.strokeStyle="#59616b";ctx.lineWidth=1;ctx.strokeRect(20,20,w-40,h-40);}
  if(id==="luxury-ivory"){ctx.strokeStyle="#b49352";ctx.lineWidth=1.5;ctx.strokeRect(22,22,w-44,h-44);ctx.strokeRect(29,29,w-58,h-58);ctx.strokeStyle="#b49352";ctx.beginPath();ctx.moveTo(42,48);ctx.lineTo(w-42,48);ctx.moveTo(42,h-48);ctx.lineTo(w-42,h-48);ctx.stroke();ctx.fillStyle="#b49352";ctx.beginPath();ctx.arc(42,48,3,0,Math.PI*2);ctx.arc(w-42,48,3,0,Math.PI*2);ctx.fill();}
  if(id==="classic-leather"){ctx.fillStyle="#d9c4a4";ctx.fillRect(0,0,14,h);ctx.strokeStyle="#a17a56";ctx.lineWidth=3;ctx.strokeRect(18,18,w-36,h-36);ctx.strokeStyle="#c1a47f";ctx.lineWidth=1;ctx.strokeRect(26,26,w-52,h-52);ctx.strokeStyle="#a17a56";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(42,42);ctx.lineTo(42,h-42);ctx.stroke();}
- const kind=t.kind;ctx.strokeStyle=t.rule;ctx.fillStyle=t.rule;ctx.lineWidth=.8;
- if(kind==="lined"){for(let y=40;y<h-20;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}}
- if(kind==="dotted"){for(let y=0;y<h;y+=20)for(let x=0;x<w;x+=20){ctx.beginPath();ctx.arc(x,y,0.7,0,Math.PI*2);ctx.fill();}}
- ctx.restore();
+ ctx.strokeStyle=t.rule;ctx.fillStyle=t.rule;ctx.lineWidth=.8;
+ for(let y=178;y<h-20;y+=42){for(let x=0;x<w;x+=3){ctx.beginPath();ctx.arc(x,y,.55,0,Math.PI*2);ctx.fill();}}
+ ctx.save();ctx.strokeStyle=t.ink;ctx.fillStyle=t.ink;ctx.lineWidth=1.5;
+ const hx=w*.07,hy=46,hw=Math.min(230,w*.30),hh=42;
+ const radius=id==="meeting-notes"||id==="daily-planner"?7:id==="classic-leather"?7:21;
+ ctx.beginPath();ctx.roundRect(hx,hy,hw,hh,radius);ctx.stroke();
+ ctx.font="600 18px Arial";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("N O T E S",hx+hw/2,hy+hh/2);
+ ctx.font="18px Arial";ctx.textAlign="left";ctx.fillText("date",w*.60,hy+hh/2);
+ ctx.setLineDash([1,3]);ctx.beginPath();ctx.moveTo(w*.68,hy+hh/2+5);ctx.lineTo(w*.93,hy+hh/2+5);ctx.stroke();ctx.setLineDash([]);
+ ctx.restore();ctx.restore();
 }
 function kindStart(id){return id==="meeting-notes"?190:id==="daily-planner"?190:id==="bullet-journal"?150:id==="vintage-paper"?112: id==="classic-leather"?110: id==="luxury-ivory"?100: id==="pastel-journal"?78:60;}
 function contentTop(id){return id==="meeting-notes"||id==="daily-planner"?190:id==="bullet-journal"?150: id==="minimal-journal"||id==="pastel-journal"||id==="vintage-paper"||id==="dark-notebook"||id==="luxury-ivory"||id==="classic-leather"?100:40;}
