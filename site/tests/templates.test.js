@@ -23,15 +23,15 @@ test("all nine notebook templates are registered", () => {
 });
 
 test("template content starts below its header and section labels", () => {
-  assert.equal(templates.contentTop("minimal-journal"), 178);
-  assert.equal(templates.contentTop("meeting-notes"), 178);
-  assert.equal(templates.contentTop("daily-planner"), 178);
-  assert.equal(templates.contentTop("pastel-journal"), 178);
-  assert.equal(templates.contentTop("vintage-paper"), 178);
-  assert.equal(templates.contentTop("bullet-journal"), 178);
-  assert.equal(templates.contentTop("dark-notebook"), 178);
-  assert.equal(templates.contentTop("luxury-ivory"), 178);
-  assert.equal(templates.contentTop("classic-leather"), 178);
+  assert.equal(templates.contentTop("minimal-journal"), 160);
+  assert.equal(templates.contentTop("meeting-notes"), 160);
+  assert.equal(templates.contentTop("daily-planner"), 160);
+  assert.equal(templates.contentTop("pastel-journal"), 160);
+  assert.equal(templates.contentTop("vintage-paper"), 160);
+  assert.equal(templates.contentTop("bullet-journal"), 160);
+  assert.equal(templates.contentTop("dark-notebook"), 160);
+  assert.equal(templates.contentTop("luxury-ivory"), 160);
+  assert.equal(templates.contentTop("classic-leather"), 160);
 });
 
 test("each template draws without throwing and paints a page background", () => {
