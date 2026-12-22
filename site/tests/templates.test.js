@@ -60,3 +60,32 @@ test("basic paper leaves background drawing to the existing paper-style exporter
 test("unknown template IDs safely fall back to Minimal Journal", () => {
   assert.equal(templates.get("not-a-template").name, "Minimal Journal");
 });
+
+test("lined template export guides begin on the same 40px baseline as the editor", () => {
+  for (const id of expected.filter(id => templates.get(id).kind === "lined")) {
+    const calls = [];
+    const ctx = new Proxy({}, {
+      set(target, key, value) { target[key] = value; return true; },
+      get(target, key) {
+        if (key in target) return target[key];
+        return (...args) => calls.push([key, ...args]);
+      }
+    });
+    templates.draw(ctx, 794, 1123, id);
+    assert.ok(calls.some(call => call[0] === "moveTo" && call[1] === 0 && call[2] === 40), id + " starts ruled guides at y=40");
+    assert.ok(calls.some(call => call[0] === "lineTo" && call[1] === 794 && call[2] === 40), id + " spans the full writing width");
+  }
+});
+
+test("bullet journal export dots use the same 20px origin as the editor", () => {
+  const calls = [];
+  const ctx = new Proxy({}, {
+    set(target, key, value) { target[key] = value; return true; },
+    get(target, key) {
+      if (key in target) return target[key];
+      return (...args) => calls.push([key, ...args]);
+    }
+  });
+  templates.draw(ctx, 794, 1123, "bullet-journal");
+  assert.ok(calls.some(call => call[0] === "arc" && call[1] === 0 && call[2] === 0), "first dot begins at the page origin");
+});
