@@ -38,3 +38,7 @@ SLC MVP implementation is on branch `feature/slc-web-mvp`. The public deployment
 ## Handwriting recognition
 
 Select the **Aa** toolbar control after drawing handwriting. InkPage loads the `Xenova/trocr-small-handwritten` model through Transformers.js, then recognises detected stroke lines in the browser. The first use requires an internet connection to download the model and runtime. Recognition is best-effort: handwriting style, image quality, spacing and overlapping strokes affect accuracy. Review and correct the inserted text; the original strokes remain on the page.
+
+## Notebook templates
+
+InkPage includes nine selectable notebook designs: Minimal Journal, Meeting Notes, Daily Planner, Pastel Journal, Vintage Paper, Bullet Journal, Dark Notebook, Luxury Ivory and Classic Leather Journal. The selected template is stored as page metadata alongside the existing strokes and text objects. Existing pages without template metadata open with the Minimal Journal design. The template selector changes the visual paper design while retaining the existing pen, eraser, text, selection, recognition and local browser storage features.
