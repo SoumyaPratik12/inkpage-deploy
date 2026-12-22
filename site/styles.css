@@ -371,3 +371,37 @@ body.tool-select .text-block:active{cursor:grabbing!important}
 .paper[data-template="daily-planner"] .template-layer{
   background:none!important;
 }
+
+/* Final canonical notebook surface: horizontal dotted rows, no inherited planner columns */
+#paper[data-template]:not([data-template="basic-paper"]){
+  background-color:var(--template-paper)!important;
+  background-image:radial-gradient(circle at 1px 1px,var(--template-rule) .7px,transparent .9px)!important;
+  background-size:3px 42px!important;
+  background-repeat:repeat!important;
+  background-position:0 178px!important;
+}
+#paper[data-template]:not([data-template="basic-paper"]) > .template-layer{
+  background:none!important;
+  background-image:none!important;
+}
+#paper[data-template="daily-planner"] > .template-layer,
+#paper[data-template="meeting-notes"] > .template-layer,
+#paper[data-template="bullet-journal"] > .template-layer{
+  background:none!important;
+  background-image:none!important;
+}
+#paper[data-template]:not([data-template="basic-paper"]) > .template-layer > :not(.template-note-header){
+  display:none!important;
+}
+#paper[data-template]:not([data-template="basic-paper"]) canvas{
+  clip-path:inset(160px 0 0 0)!important;
+}
+#paper[data-template]:not([data-template="basic-paper"]) .text-layer{
+  top:178px!important;
+  background:transparent!important;
+}
+#paper[data-template="dark-notebook"]{background-color:#343b45!important}
+#paper[data-template="pastel-journal"]{background-color:#f3dce8!important}
+#paper[data-template="vintage-paper"]{background-color:#d9bf96!important}
+#paper[data-template="luxury-ivory"]{background-color:#eee4c9!important}
+#paper[data-template="classic-leather"]{background-color:#805a3e!important}
