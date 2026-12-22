@@ -13,6 +13,7 @@ const T={
 };
 function get(id){return T[id]||T["minimal-journal"];}
 function apply(paper,id){
+ if(id==="basic-paper"){paper.dataset.template="basic-paper";["--template-paper","--template-ink","--template-rule","--template-accent"].forEach(k=>paper.style.removeProperty(k));paper.querySelector(".template-layer")?.remove();return;}
  const t=get(id);paper.dataset.template=id||"minimal-journal";
  paper.style.setProperty("--template-paper",t.paper);paper.style.setProperty("--template-ink",t.ink);
  paper.style.setProperty("--template-rule",t.rule);paper.style.setProperty("--template-accent",t.accent);
@@ -41,7 +42,7 @@ function apply(paper,id){
  }
 }
 function draw(ctx,w,h,id){
- const t=get(id);ctx.save();ctx.fillStyle=t.paper;ctx.fillRect(0,0,w,h);
+ const t=get(id);ctx.save();ctx.fillStyle=id==="basic-paper"?"#fbfaf6":t.paper;ctx.fillRect(0,0,w,h);if(id==="basic-paper"){ctx.restore();return;}
  const pad=36;
  ctx.fillStyle=t.ink;ctx.font="normal 30px Georgia";ctx.fillText(t.name,36,56);ctx.font="11px Arial";ctx.fillStyle=t.accent;ctx.textAlign="right";ctx.fillText(new Date().toLocaleDateString(),w-36,52);ctx.textAlign="left";
  if(id==="minimal-journal"){ctx.strokeStyle=t.rule;ctx.lineWidth=1;ctx.strokeRect(18,18,w-36,h-36);}
