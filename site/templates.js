@@ -21,7 +21,12 @@ function apply(paper,id){
  let layer=paper.querySelector(".template-layer");
  if(!layer){layer=document.createElement("div");layer.className="template-layer";paper.prepend(layer);}
  layer.replaceChildren();
-
+ const head=document.createElement("div");head.className="template-note-header";
+ const pill=document.createElement("span");pill.className="template-note-pill";pill.textContent="NOTES";
+ const dateWrap=document.createElement("span");dateWrap.className="template-note-date";
+ const dateLabel=document.createElement("span");dateLabel.textContent="date";
+ const dateLine=document.createElement("span");dateLine.className="template-note-date-line";dateLine.textContent=new Date().toLocaleDateString(undefined,{day:"2-digit",month:"short",year:"numeric"});
+ dateWrap.append(dateLabel,dateLine);head.append(pill,dateWrap);layer.append(head);
  if(id==="meeting-notes"){
   layer.insertAdjacentHTML("beforeend",'<div class="template-fields"><span>MEETING / TOPIC</span><span>ATTENDEES</span><span>DATE</span></div><div class="template-section-label">AGENDA & DISCUSSION</div><div class="template-footer-label">ACTION ITEMS</div>');
  }else if(id==="daily-planner"){
