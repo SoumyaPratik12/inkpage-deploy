@@ -1,0 +1,66 @@
+(function(root){
+"use strict";
+const T={
+ "minimal-journal":{name:"Minimal Journal",paper:"#fbfaf6",ink:"#34352f",rule:"#dedbd2",accent:"#8b806e",kind:"lined"},
+ "meeting-notes":{name:"Meeting Notes",paper:"#fffefa",ink:"#292b29",rule:"#d8d8d2",accent:"#7d8b83",kind:"lined"},
+ "daily-planner":{name:"Daily Planner",paper:"#fffdf8",ink:"#34352f",rule:"#e3ddd0",accent:"#a58b68",kind:"lined"},
+ "pastel-journal":{name:"Pastel Journal",paper:"#fff8fb",ink:"#514457",rule:"#e9dce8",accent:"#c58da9",kind:"lined"},
+ "vintage-paper":{name:"Vintage Paper",paper:"#f3e8d2",ink:"#51402f",rule:"#d4c1a1",accent:"#a77b4f",kind:"lined"},
+ "bullet-journal":{name:"Bullet Journal",paper:"#fffefa",ink:"#34352f",rule:"#d9d9d2",accent:"#8d9b8a",kind:"dotted"},
+ "dark-notebook":{name:"Dark Notebook",paper:"#252a31",ink:"#eee9df",rule:"#424b55",accent:"#b4a0ce",kind:"lined"},
+ "luxury-ivory":{name:"Luxury Ivory",paper:"#faf5e9",ink:"#4b4030",rule:"#ded2b9",accent:"#b49352",kind:"lined"},
+ "classic-leather":{name:"Classic Leather Journal",paper:"#eadcc5",ink:"#443225",rule:"#cdb99a",accent:"#875b3e",kind:"lined"}
+};
+function get(id){return T[id]||T["minimal-journal"];}
+function apply(paper,id){
+ const t=get(id);paper.dataset.template=id||"minimal-journal";
+ paper.style.setProperty("--template-paper",t.paper);paper.style.setProperty("--template-ink",t.ink);
+ paper.style.setProperty("--template-rule",t.rule);paper.style.setProperty("--template-accent",t.accent);
+ paper.classList.toggle("template-dark",id==="dark-notebook");
+ let layer=paper.querySelector(".template-layer");
+ if(!layer){layer=document.createElement("div");layer.className="template-layer";paper.prepend(layer);}
+ layer.replaceChildren();
+ const top=document.createElement("div");top.className="template-heading";
+ const title=document.createElement("strong");title.textContent=t.name;
+ const date=document.createElement("span");date.textContent=new Date().toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"});
+ top.append(title,date);layer.append(top);
+ if(id==="meeting-notes"){
+  layer.insertAdjacentHTML("beforeend",'<div class="template-fields"><span>MEETING / TOPIC</span><span>ATTENDEES</span><span>DATE</span></div><div class="template-section-label">AGENDA & DISCUSSION</div><div class="template-footer-label">ACTION ITEMS</div>');
+ }else if(id==="daily-planner"){
+  layer.insertAdjacentHTML("beforeend",'<div class="template-fields planner-fields"><span>TOP 3 PRIORITIES</span><span>TO DO</span><span>SCHEDULE</span></div><div class="template-section-label">NOTES</div>');
+ }else if(id==="bullet-journal"){
+  layer.insertAdjacentHTML("beforeend",'<div class="template-fields"><span>FOCUS</span><span>DATE</span></div><div class="template-section-label">TASKS & NOTES</div>');
+ }else if(id==="pastel-journal"){
+  layer.insertAdjacentHTML("beforeend",'<div class="template-ribbon">a little space for your thoughts</div>');
+ }else if(id==="vintage-paper"){
+  layer.insertAdjacentHTML("beforeend",'<div class="template-vintage-mark">JOURNAL • PERSONAL NOTES</div>');
+ }else if(id==="luxury-ivory"){
+  layer.insertAdjacentHTML("beforeend",'<div class="template-luxury-rule"></div><div class="template-vintage-mark">PRIVATE JOURNAL</div>');
+ }else if(id==="classic-leather"){
+  layer.insertAdjacentHTML("beforeend",'<div class="template-leather-mark">✦  PERSONAL JOURNAL  ✦</div>');
+ }
+}
+function draw(ctx,w,h,id){
+ const t=get(id);ctx.save();ctx.fillStyle=t.paper;ctx.fillRect(0,0,w,h);
+ const pad=36;
+ if(id==="minimal-journal"){ctx.strokeStyle=t.rule;ctx.lineWidth=1;ctx.strokeRect(18,18,w-36,h-36);}
+ if(id==="meeting-notes"||id==="daily-planner"||id==="bullet-journal"){
+  ctx.strokeStyle=t.accent;ctx.lineWidth=1.2;ctx.strokeRect(22,22,w-44,h-44);
+  ctx.font="bold 11px Arial";ctx.fillStyle=t.accent;
+  if(id==="meeting-notes"){ctx.fillText("MEETING / TOPIC",36,78);ctx.fillText("ATTENDEES",36,112);ctx.fillText("DATE",w-150,78);ctx.fillText("AGENDA & DISCUSSION",36,158);ctx.fillText("ACTION ITEMS",36,h-125);}
+  if(id==="daily-planner"){ctx.fillText("TOP 3 PRIORITIES",36,78);ctx.fillText("TO DO",36,132);ctx.fillText("SCHEDULE",w*.53,132);ctx.fillText("NOTES",36,h-145);}
+  if(id==="bullet-journal"){ctx.fillText("FOCUS",36,78);ctx.fillText("DATE",w-120,78);ctx.fillText("TASKS & NOTES",36,130);}
+ }
+ if(id==="pastel-journal"){ctx.fillStyle="#f4dce8";ctx.fillRect(24,24,w-48,12);ctx.fillStyle="#dce9e5";ctx.fillRect(24,42,Math.min(130,w*.28),5);}
+ if(id==="vintage-paper"){ctx.strokeStyle="#b99b70";ctx.lineWidth=2;ctx.strokeRect(20,20,w-40,h-40);ctx.strokeStyle="#d4c1a1";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(38,94);ctx.lineTo(w-38,94);ctx.stroke();ctx.fillStyle="#8b6847";ctx.font="italic 12px Georgia";ctx.fillText("JOURNAL • PERSONAL NOTES",38,72);}
+ if(id==="dark-notebook"){ctx.strokeStyle="#59616b";ctx.lineWidth=1;ctx.strokeRect(20,20,w-40,h-40);}
+ if(id==="luxury-ivory"){ctx.strokeStyle="#b49352";ctx.lineWidth=1.5;ctx.strokeRect(22,22,w-44,h-44);ctx.strokeRect(29,29,w-58,h-58);ctx.fillStyle="#9c804b";ctx.font="11px Georgia";ctx.fillText("PRIVATE JOURNAL",38,76);}
+ if(id==="classic-leather"){ctx.fillStyle="#d9c4a4";ctx.fillRect(0,0,w,14);ctx.strokeStyle="#a17a56";ctx.lineWidth=3;ctx.strokeRect(18,18,w-36,h-36);ctx.strokeStyle="#c1a47f";ctx.lineWidth=1;ctx.strokeRect(26,26,w-52,h-52);ctx.fillStyle="#79563a";ctx.font="italic 13px Georgia";ctx.fillText("✦ PERSONAL JOURNAL ✦",38,72);}
+ const kind=t.kind;ctx.strokeStyle=t.rule;ctx.fillStyle=t.rule;ctx.lineWidth=.8;
+ if(kind==="lined"){for(let y=kindStart(id);y<h-20;y+=40){ctx.beginPath();ctx.moveTo(36,y);ctx.lineTo(w-36,y);ctx.stroke();}}
+ if(kind==="dotted"){for(let y=kindStart(id);y<h-20;y+=20)for(let x=36;x<w-30;x+=20){ctx.beginPath();ctx.arc(x,y,0.7,0,Math.PI*2);ctx.fill();}}
+ ctx.restore();
+}
+function kindStart(id){return id==="meeting-notes"?190:id==="daily-planner"?190:id==="bullet-journal"?150:id==="vintage-paper"?112: id==="classic-leather"?110: id==="luxury-ivory"?100: id==="pastel-journal"?78:60;}
+root.InkPageTemplates={get,apply,draw,ids:Object.keys(T)};
+})(window);
