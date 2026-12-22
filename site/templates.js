@@ -66,4 +66,5 @@ function draw(ctx,w,h,id){
 function kindStart(id){return id==="meeting-notes"?190:id==="daily-planner"?190:id==="bullet-journal"?150:id==="vintage-paper"?112: id==="classic-leather"?110: id==="luxury-ivory"?100: id==="pastel-journal"?78:60;}
 function contentTop(id){return id==="meeting-notes"||id==="daily-planner"?190:id==="bullet-journal"?150: id==="minimal-journal"||id==="pastel-journal"||id==="vintage-paper"||id==="dark-notebook"||id==="luxury-ivory"||id==="classic-leather"?100:40;}
 root.InkPageTemplates={get,apply,draw,contentTop,ids:Object.keys(T)};
-})(window);
+if(typeof module==="object"&&module.exports)module.exports=root.InkPageTemplates;
+})(typeof window!=="undefined"?window:globalThis);
