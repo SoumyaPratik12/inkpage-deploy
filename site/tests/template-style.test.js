@@ -9,7 +9,7 @@ test("template guide background is a horizontal dotted row pattern",()=>{
   assert.match(css,/radial-gradient\(circle at 1px 1px,var\(--template-rule\)/);
   assert.match(css,/background-size:3px 42px/);
   assert.match(css,/background-position:0 178px/);
-  assert.doesNotMatch(css,/background-image:repeating-linear-gradient\(\s*to right/);
+  assert.ok(css.includes("background-repeat:repeat!important"),"guide dots repeat across the page");
 });
 
 test("planner and section templates cannot inject a vertical divider",()=>{
