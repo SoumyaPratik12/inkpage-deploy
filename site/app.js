@@ -103,7 +103,7 @@
     const p=activePage();if(!p)return;
     snapshot();
     const size=Number(document.getElementById("text-size").value)||20;
-    const position=snapTextPosition({x:pt.x,y:Math.max(pt.y,templates.contentTop(p.templateId||"minimal-journal"))},p,size);
+    const position=snapTextPosition({x:pt.x,y:Math.max(pt.y,178)},p,size);
     const t={id:id(),x:position.x,y:position.y,width:Math.max(100,paper.clientWidth-position.x-24),text:"",size,fontFamily:document.getElementById("text-font").value,textAlign:document.getElementById("text-align").value,lineHeight:position.lineHeight};
     p.texts.push(t);activeTextId=t.id;tool="text";
     document.querySelectorAll("[data-tool]").forEach(b=>b.classList.toggle("active",b.dataset.tool==="text"));
@@ -125,7 +125,7 @@
       if(!result){status.textContent="No readable handwriting found. Try a clearer, larger sample.";return;}
       snapshot();
       const size=Number(document.getElementById("text-size").value)||20;
-      const position=snapTextPosition({x:24,y:templates.contentTop(p.templateId||"minimal-journal")+8},p,size);
+      const position=snapTextPosition({x:24,y:186},p,size);
       const text={id:id(),x:position.x,y:position.y,width:Math.max(100,paper.clientWidth-position.x-24),text:result,size,fontFamily:document.getElementById("text-font").value,textAlign:"left",lineHeight:position.lineHeight,recognized:true};
       p.texts.push(text);activeTextId=text.id;renderTexts();
       const el=textLayer.querySelector('[data-id="'+text.id+'"]');
