@@ -21,10 +21,7 @@ function apply(paper,id){
  let layer=paper.querySelector(".template-layer");
  if(!layer){layer=document.createElement("div");layer.className="template-layer";paper.prepend(layer);}
  layer.replaceChildren();
- const top=document.createElement("div");top.className="template-heading";
- const title=document.createElement("strong");title.textContent=t.name;
- const date=document.createElement("span");date.textContent=new Date().toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"});
- top.append(title,date);layer.append(top);
+
  if(id==="meeting-notes"){
   layer.insertAdjacentHTML("beforeend",'<div class="template-fields"><span>MEETING / TOPIC</span><span>ATTENDEES</span><span>DATE</span></div><div class="template-section-label">AGENDA & DISCUSSION</div><div class="template-footer-label">ACTION ITEMS</div>');
  }else if(id==="daily-planner"){
@@ -43,9 +40,8 @@ function apply(paper,id){
 }
 function draw(ctx,w,h,id){
  if(id==="basic-paper"){return;}const t=get(id);ctx.save();ctx.fillStyle=t.paper;ctx.fillRect(0,0,w,h);
- const pad=36;
- ctx.fillStyle=t.ink;ctx.font="normal 30px Georgia";ctx.fillText(t.name,36,56);ctx.font="11px Arial";ctx.fillStyle=t.accent;ctx.textAlign="right";ctx.fillText(new Date().toLocaleDateString(),w-36,52);ctx.textAlign="left";
- if(id==="minimal-journal"){ctx.strokeStyle=t.rule;ctx.lineWidth=1;ctx.strokeRect(18,18,w-36,h-36);}
+
+ if(id==="minimal-journal"){ctx.strokeStyle=t.rule;ctx.lineWidth=1;ctx.strokeRect(18,18,w-36,h-36);ctx.strokeStyle=t.accent;ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(w/2-92,42);ctx.lineTo(w/2-12,42);ctx.moveTo(w/2+12,42);ctx.lineTo(w/2+92,42);ctx.stroke();ctx.save();ctx.translate(w/2,42);ctx.rotate(Math.PI/4);ctx.strokeRect(-5,-5,10,10);ctx.restore();ctx.fillStyle=t.accent;ctx.beginPath();ctx.arc(w/2-104,42,2,0,Math.PI*2);ctx.arc(w/2+104,42,2,0,Math.PI*2);ctx.fill();}
  if(id==="meeting-notes"||id==="daily-planner"||id==="bullet-journal"){
   ctx.strokeStyle=t.accent;ctx.lineWidth=1.2;ctx.strokeRect(22,22,w-44,h-44);
   ctx.font="bold 11px Arial";ctx.fillStyle=t.accent;
