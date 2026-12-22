@@ -221,3 +221,21 @@ body.tool-select .text-block:active{cursor:grabbing!important}
 .paper[data-template="vintage-paper"] .template-vintage-mark{display:none}
 .paper[data-template="luxury-ivory"] .template-vintage-mark{display:none}
 .paper[data-template="classic-leather"] .template-leather-mark{display:none}
+
+/* Hard override: notebook canvases must never render a shared title/date header */
+.paper .template-heading,
+.paper .template-heading *,
+.paper .template-date,
+.paper .template-layer > header,
+.paper .template-layer > h1,
+.paper .template-layer > h2,
+.paper .template-layer > time{
+  display:none!important;
+  visibility:hidden!important;
+  height:0!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+}
+.paper .template-layer::before,
+.paper .template-layer::after{pointer-events:none}
