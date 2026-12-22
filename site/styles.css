@@ -168,7 +168,7 @@ body.tool-select .text-block:active{cursor:grabbing!important}
 /* InkPage notebook template layer and nine selectable page designs */
 .paper{background-color:var(--template-paper,var(--paper));color:var(--template-ink,var(--ink))}
 .paper .template-layer{position:absolute;inset:0;z-index:0;pointer-events:none;color:var(--template-ink,var(--ink));font-family:Georgia,serif}
-.paper .template-heading{position:absolute;top:28px;left:36px;right:36px;display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--template-accent);padding-bottom:10px}
+.paper .template-heading{display:none}
 .paper .template-heading strong{font-size:clamp(22px,3vw,32px);font-weight:400;letter-spacing:-.5px}
 .paper .template-heading span{font:11px Arial,sans-serif;color:var(--template-accent)}
 .paper .template-fields{position:absolute;top:92px;left:36px;right:36px;display:flex;justify-content:space-between;gap:14px;color:var(--template-accent);font:10px Arial,sans-serif;letter-spacing:1px}
@@ -199,3 +199,9 @@ body.tool-select .text-block:active{cursor:grabbing!important}
 .paper[data-template="dark-notebook"] .template-heading,.paper[data-template="dark-notebook"] .template-fields,.paper[data-template="dark-notebook"] .template-section-label{color:#c5b3dd}
 .paper[data-template="dark-notebook"] .text-block:focus{background:#303944!important}
 #page-template{max-width:165px}
+
+/* Minimal Journal: header-free decorative page treatment */
+.paper[data-template="minimal-journal"]{background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 39px,var(--template-rule) 40px)!important;background-size:100% 40px!important;box-shadow:inset 0 0 0 1px #dedbd2,0 5px 24px #37352d12}
+.paper[data-template="minimal-journal"] .template-layer::before{content:"";position:absolute;top:42px;left:50%;width:184px;height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent 0,var(--template-accent) 14%,var(--template-accent) 43%,transparent 43%,transparent 57%,var(--template-accent) 57%,var(--template-accent) 86%,transparent 100%);opacity:.8}
+.paper[data-template="minimal-journal"] .template-layer::after{content:"";position:absolute;top:37px;left:50%;width:8px;height:8px;border:1px solid var(--template-accent);transform:translateX(-50%) rotate(45deg);background:var(--template-paper);box-shadow:-108px 5px 0 -3px var(--template-accent),108px 5px 0 -3px var(--template-accent)}
+.paper[data-template="minimal-journal"] canvas{clip-path:inset(64px 0 0 0)}
