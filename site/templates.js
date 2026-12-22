@@ -35,12 +35,12 @@ function apply(paper,id){
 function draw(ctx,w,h,id){
  ctx.save();
  ctx.fillStyle=PAPER;ctx.fillRect(0,0,w,h);
- const left=w*.07,right=w*.93,top=h*.100625;
+ const left=w*.07,right=w*.93,top=160;
  ctx.fillStyle=RULE;
  for(let y=top;y<h-h*.065;y+=42){
    for(let x=left;x<=right;x+=3){ctx.beginPath();ctx.arc(x,y,.48,0,Math.PI*2);ctx.fill();}
  }
- const hx=w*.07,hy=h*.044375,hw=w*.322,hh=36,r=18;
+ const hx=w*.07,hy=71,hw=w*.322,hh=36,r=18;
  ctx.strokeStyle=INK;ctx.lineWidth=1.5;ctx.beginPath();ctx.roundRect(hx,hy,hw,hh,r);ctx.stroke();
  ctx.fillStyle=INK;ctx.font="500 24px Arial,sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("N O T E S",hx+hw/2,hy+hh/2+1);
  ctx.font="22px Arial,sans-serif";ctx.textAlign="left";ctx.fillText("date",w*.615,hy+hh/2);
