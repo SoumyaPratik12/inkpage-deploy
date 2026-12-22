@@ -59,8 +59,8 @@ function draw(ctx,w,h,id){
  if(id==="luxury-ivory"){ctx.strokeStyle="#b49352";ctx.lineWidth=1.5;ctx.strokeRect(22,22,w-44,h-44);ctx.strokeRect(29,29,w-58,h-58);ctx.fillStyle="#9c804b";ctx.font="11px Georgia";ctx.fillText("PRIVATE JOURNAL",38,76);}
  if(id==="classic-leather"){ctx.fillStyle="#d9c4a4";ctx.fillRect(0,0,w,14);ctx.strokeStyle="#a17a56";ctx.lineWidth=3;ctx.strokeRect(18,18,w-36,h-36);ctx.strokeStyle="#c1a47f";ctx.lineWidth=1;ctx.strokeRect(26,26,w-52,h-52);ctx.fillStyle="#79563a";ctx.font="italic 13px Georgia";ctx.fillText("✦ PERSONAL JOURNAL ✦",38,72);}
  const kind=t.kind;ctx.strokeStyle=t.rule;ctx.fillStyle=t.rule;ctx.lineWidth=.8;
- if(kind==="lined"){for(let y=kindStart(id);y<h-20;y+=40){ctx.beginPath();ctx.moveTo(36,y);ctx.lineTo(w-36,y);ctx.stroke();}}
- if(kind==="dotted"){for(let y=kindStart(id);y<h-20;y+=20)for(let x=36;x<w-30;x+=20){ctx.beginPath();ctx.arc(x,y,0.7,0,Math.PI*2);ctx.fill();}}
+ if(kind==="lined"){for(let y=40;y<h-20;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}}
+ if(kind==="dotted"){for(let y=0;y<h;y+=20)for(let x=0;x<w;x+=20){ctx.beginPath();ctx.arc(x,y,0.7,0,Math.PI*2);ctx.fill();}}
  ctx.restore();
 }
 function kindStart(id){return id==="meeting-notes"?190:id==="daily-planner"?190:id==="bullet-journal"?150:id==="vintage-paper"?112: id==="classic-leather"?110: id==="luxury-ivory"?100: id==="pastel-journal"?78:60;}
