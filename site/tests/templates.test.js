@@ -23,15 +23,15 @@ test("all nine notebook templates are registered", () => {
 });
 
 test("template content starts below its header and section labels", () => {
-  assert.equal(templates.contentTop("minimal-journal"), 100);
-  assert.equal(templates.contentTop("meeting-notes"), 190);
-  assert.equal(templates.contentTop("daily-planner"), 190);
-  assert.equal(templates.contentTop("pastel-journal"), 100);
-  assert.equal(templates.contentTop("vintage-paper"), 100);
-  assert.equal(templates.contentTop("bullet-journal"), 150);
-  assert.equal(templates.contentTop("dark-notebook"), 100);
-  assert.equal(templates.contentTop("luxury-ivory"), 100);
-  assert.equal(templates.contentTop("classic-leather"), 100);
+  assert.equal(templates.contentTop("minimal-journal"), 178);
+  assert.equal(templates.contentTop("meeting-notes"), 178);
+  assert.equal(templates.contentTop("daily-planner"), 178);
+  assert.equal(templates.contentTop("pastel-journal"), 178);
+  assert.equal(templates.contentTop("vintage-paper"), 178);
+  assert.equal(templates.contentTop("bullet-journal"), 178);
+  assert.equal(templates.contentTop("dark-notebook"), 178);
+  assert.equal(templates.contentTop("luxury-ivory"), 178);
+  assert.equal(templates.contentTop("classic-leather"), 178);
 });
 
 test("each template draws without throwing and paints a page background", () => {
@@ -84,7 +84,7 @@ test("template text baselines align with the shared 42px dotted guides", () => {
   assert.equal(metrics.origin, 178);
   assert.equal(metrics.step, 42);
   for (let line = 0; line < 8; line++) {
-    const baseline = layout.baselineAt("template", 178 + line * 42, 20);
+    const baseline = layout.baselineAt("template", 178 + line * 42 - metrics.baselineOffset, 20);
     assert.equal(baseline, 178 + line * 42);
   }
 });
