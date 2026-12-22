@@ -20,8 +20,8 @@ test("grid paper snaps baselines to 24px horizontal grid lines",()=>{
 });
 test("multiline baselines remain on guides for every paper style",()=>{
   for(const paper of ["lined","dotted","grid"]){
-    const first=layout.baselineAt(paper,73,20),step=layout.metrics(paper,20).lineHeight;
-    for(let line=0;line<8;line++)assert.equal((first+line*step)%step,0,paper+" line "+line);
+    const metrics=layout.metrics(paper,20),first=layout.baselineAt(paper,73,20),step=metrics.lineHeight;
+    for(let line=0;line<8;line++)assert.equal((first+line*step-metrics.origin)%step,0,paper+" line "+line);
   }
 });
 test("larger font sizes preserve guide-aligned baselines",()=>{
