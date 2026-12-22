@@ -152,7 +152,7 @@
   document.getElementById("paper-style").addEventListener("change",e=>{snapshot();activePage().paper=e.target.value;activePage().templateId="basic-paper";paper.className="paper "+e.target.value+" size-"+(activePage().pageSize||"fit");templates.apply(paper,"basic-paper");document.getElementById("page-template").value="basic-paper";scheduleSave();});
   document.getElementById("page-template").addEventListener("change",e=>{
     const p=activePage();if(!p)return;snapshot();p.templateId=e.target.value;
-    const selected=templates.get(p.templateId);if(p.templateId!=="basic-paper")p.paper=selected.kind;
+    const selected=templates.get(p.templateId);if(p.templateId!=="basic-paper"){p.paper=selected.kind;document.getElementById("ink-color").value=selected.ink;}
     document.getElementById("paper-style").value=p.paper;
     paper.className="paper "+p.paper+" size-"+(p.pageSize||"fit");
     templates.apply(paper,p.templateId);requestAnimationFrame(()=>{resizeCanvas();renderTexts();});
