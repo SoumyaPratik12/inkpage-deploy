@@ -412,7 +412,7 @@ body.tool-select .text-block:active{cursor:grabbing!important}
   content:"";
   position:absolute;
   z-index:0;
-  left:7%;right:7%;top:10.0625%;bottom:6.5%;
+  left:7%;right:7%;top:160px;bottom:6.5%;
   pointer-events:none;
   background-image:radial-gradient(circle at .5px .5px,#555 .48px,transparent .75px);
   background-size:3px 42px;
@@ -425,7 +425,7 @@ body.tool-select .text-block:active{cursor:grabbing!important}
   pointer-events:none!important;
 }
 #paper.paper > .template-layer > .template-note-header{
-  position:absolute!important;top:4.4375%!important;left:7%!important;right:7%!important;
+  position:absolute!important;top:71px!important;left:7%!important;right:7%!important;
   height:36px!important;min-height:36px!important;
   display:flex!important;align-items:center!important;justify-content:space-between!important;
   color:#171717!important;opacity:1!important;visibility:visible!important;
