@@ -61,8 +61,8 @@ test("unknown template IDs safely fall back to Minimal Journal", () => {
   assert.equal(templates.get("not-a-template").name, "Minimal Journal");
 });
 
-test("lined template export guides begin on the same 40px baseline as the editor", () => {
-  for (const id of expected.filter(id => templates.get(id).kind === "lined")) {
+test("all nine template exports use dotted writing guides from the header baseline", () => {
+  for (const id of expected) {
     const calls = [];
     const ctx = new Proxy({}, {
       set(target, key, value) { target[key] = value; return true; },
@@ -72,20 +72,19 @@ test("lined template export guides begin on the same 40px baseline as the editor
       }
     });
     templates.draw(ctx, 794, 1123, id);
-    assert.ok(calls.some(call => call[0] === "moveTo" && call[1] === 0 && call[2] === 40), id + " starts ruled guides at y=40");
-    assert.ok(calls.some(call => call[0] === "lineTo" && call[1] === 794 && call[2] === 40), id + " spans the full writing width");
+    assert.ok(calls.some(call => call[0] === "arc" && call[1] === 0 && call[2] === 178), id + " starts dotted writing guides below the notes header");
+    assert.ok(calls.some(call => call[0] === "arc" && call[1] === 3 && call[2] === 178), id + " repeats dots horizontally");
+    assert.ok(calls.some(call => call[0] === "arc" && call[1] === 0 && call[2] === 220), id + " repeats guide rows every 42px");
   }
 });
 
-test("bullet journal export dots use the same 20px origin as the editor", () => {
-  const calls = [];
-  const ctx = new Proxy({}, {
-    set(target, key, value) { target[key] = value; return true; },
-    get(target, key) {
-      if (key in target) return target[key];
-      return (...args) => calls.push([key, ...args]);
-    }
-  });
-  templates.draw(ctx, 794, 1123, "bullet-journal");
-  assert.ok(calls.some(call => call[0] === "arc" && call[1] === 0 && call[2] === 0), "first dot begins at the page origin");
+test("template text baselines align with the shared 42px dotted guides", () => {
+  const layout = require("../text-layout.js");
+  const metrics = layout.metrics("template", 20);
+  assert.equal(metrics.origin, 178);
+  assert.equal(metrics.step, 42);
+  for (let line = 0; line < 8; line++) {
+    const baseline = layout.baselineAt("template", 178 + line * 42, 20);
+    assert.equal(baseline, 178 + line * 42);
+  }
 });
