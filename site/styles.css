@@ -164,3 +164,42 @@ body:not(.tool-select) #ink-canvas{cursor:crosshair}
 }
 body.tool-select .text-block{cursor:grab!important}
 body.tool-select .text-block:active{cursor:grabbing!important}
+
+/* InkPage notebook template layer and nine selectable page designs */
+.paper{background-color:var(--template-paper,var(--paper));color:var(--template-ink,var(--ink))}
+.paper .template-layer{position:absolute;inset:0;z-index:0;pointer-events:none;color:var(--template-ink,var(--ink));font-family:Georgia,serif}
+.paper .template-heading{position:absolute;top:28px;left:36px;right:36px;display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--template-accent);padding-bottom:10px}
+.paper .template-heading strong{font-size:clamp(22px,3vw,32px);font-weight:400;letter-spacing:-.5px}
+.paper .template-heading span{font:11px Arial,sans-serif;color:var(--template-accent)}
+.paper .template-fields{position:absolute;top:92px;left:36px;right:36px;display:flex;justify-content:space-between;gap:14px;color:var(--template-accent);font:10px Arial,sans-serif;letter-spacing:1px}
+.paper .template-section-label{position:absolute;top:145px;left:36px;color:var(--template-accent);font:10px Arial,sans-serif;letter-spacing:1px}
+.paper .template-footer-label{position:absolute;bottom:100px;left:36px;color:var(--template-accent);font:10px Arial,sans-serif;letter-spacing:1px}
+.paper .template-ribbon{position:absolute;top:78px;left:36px;right:36px;text-align:center;padding:7px;background:#f5e4ec;color:#9d7188;font:italic 12px Georgia,serif;border-radius:4px}
+.paper .template-vintage-mark{position:absolute;top:72px;right:38px;color:var(--template-accent);font:italic 11px Georgia,serif;letter-spacing:1px}
+.paper .template-luxury-rule{position:absolute;top:84px;left:36px;right:36px;border-top:1px solid var(--template-accent)}
+.paper .template-leather-mark{position:absolute;top:72px;left:38px;color:var(--template-accent);font:italic 12px Georgia,serif;letter-spacing:1px}
+.paper[data-template="meeting-notes"],.paper[data-template="daily-planner"],.paper[data-template="bullet-journal"]{background-image:none!important}
+.paper[data-template="minimal-journal"]{background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 39px,var(--template-rule) 40px)!important;background-size:100% 40px!important}
+.paper[data-template="meeting-notes"]{background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 39px,var(--template-rule) 40px)!important;background-size:100% 40px!important}
+.paper[data-template="daily-planner"]{background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 39px,var(--template-rule) 40px)!important;background-size:100% 40px!important}
+.paper[data-template="pastel-journal"]{background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 39px,var(--template-rule) 40px)!important;background-size:100% 40px!important}
+.paper[data-template="vintage-paper"]{background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 39px,var(--template-rule) 40px)!important;background-size:100% 40px!important}
+.paper[data-template="bullet-journal"]{background-image:radial-gradient(var(--template-rule) .8px,transparent .9px)!important;background-size:20px 20px!important}
+.paper[data-template="dark-notebook"]{background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 39px,var(--template-rule) 40px)!important;background-size:100% 40px!important}
+.paper[data-template="luxury-ivory"]{background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 39px,var(--template-rule) 40px)!important;background-size:100% 40px!important}
+.paper[data-template="classic-leather"]{background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 39px,var(--template-rule) 40px)!important;background-size:100% 40px!important}
+.paper[data-template="dark-notebook"] .text-block{color:var(--template-ink)!important;background-color:transparent!important}
+.paper[data-template="dark-notebook"] .template-heading{border-color:var(--template-accent)}
+.paper[data-template="classic-leather"]{box-shadow:inset 0 0 0 10px #9a7650,inset 0 0 0 12px #d2b994,0 5px 24px #37352d20}
+.paper[data-template="luxury-ivory"]{box-shadow:inset 0 0 0 8px #b4935230, inset 0 0 0 10px #b49352,0 5px 24px #37352d12}
+.paper[data-template="vintage-paper"]{box-shadow:inset 0 0 0 8px #b99b7040,0 5px 24px #37352d12}
+.paper[data-template="pastel-journal"]{box-shadow:inset 0 0 0 1px #ead6e3,0 5px 24px #37352d12}
+.paper[data-template="meeting-notes"] .text-layer{top:185px}
+.paper[data-template="daily-planner"] .text-layer{top:185px}
+.paper[data-template="bullet-journal"] .text-layer{top:150px}
+.paper[data-template="minimal-journal"] .text-layer,.paper[data-template="pastel-journal"] .text-layer,.paper[data-template="vintage-paper"] .text-layer,.paper[data-template="dark-notebook"] .text-layer,.paper[data-template="luxury-ivory"] .text-layer,.paper[data-template="classic-leather"] .text-layer{top:100px}
+.paper[data-template="meeting-notes"] canvas,.paper[data-template="daily-planner"] canvas,.paper[data-template="bullet-journal"] canvas{clip-path:inset(175px 0 0 0)}
+.paper[data-template="dark-notebook"]{--paper:#252a31;--ink:#eee9df;--rule:#424b55}
+.paper[data-template="dark-notebook"] .template-heading,.paper[data-template="dark-notebook"] .template-fields,.paper[data-template="dark-notebook"] .template-section-label{color:#c5b3dd}
+.paper[data-template="dark-notebook"] .text-block:focus{background:#303944!important}
+#page-template{max-width:165px}
