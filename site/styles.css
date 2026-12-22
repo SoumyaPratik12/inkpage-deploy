@@ -239,3 +239,38 @@ body.tool-select .text-block:active{cursor:grabbing!important}
 }
 .paper .template-layer::before,
 .paper .template-layer::after{pointer-events:none}
+/* Shared NOTES + date notebook format, preserving each template's own paper colour */
+.paper .template-layer{z-index:3;inset:0;pointer-events:none}
+.paper .template-note-header{position:absolute;top:46px;left:7%;right:7%;display:flex;align-items:center;justify-content:space-between;gap:28px;color:var(--template-ink);font-family:Arial,sans-serif}
+.paper .template-note-pill{display:flex;align-items:center;justify-content:center;min-width:230px;height:42px;padding:0 34px;border:1.6px solid var(--template-ink);border-radius:24px;font:600 18px/1 Arial,sans-serif;letter-spacing:7px}
+.paper .template-note-date{display:flex;align-items:center;gap:12px;min-width:34%;font:18px/1 Arial,sans-serif;letter-spacing:3px}
+.paper .template-note-date-line{flex:1;min-width:100px;height:17px;border-bottom:1px dotted var(--template-ink);font:10px/1 Arial,sans-serif;letter-spacing:0;text-align:right;opacity:.72}
+.paper .template-layer .template-fields,.paper .template-layer .template-section-label,.paper .template-layer .template-footer-label,.paper .template-layer .template-ribbon,.paper .template-layer .template-vintage-mark,.paper .template-layer .template-luxury-rule,.paper .template-layer .template-leather-mark{display:none!important}
+.paper[data-template]{
+ background-color:var(--template-paper)!important;
+ background-image:radial-gradient(circle,var(--template-rule) .65px,transparent .9px)!important;
+ background-size:3px 42px!important;
+ background-position:0 178px!important;
+}
+.paper[data-template="bullet-journal"]{background-size:3px 42px!important;background-position:0 178px!important}
+.paper[data-template="minimal-journal"]{box-shadow:inset 0 0 0 1px var(--template-rule),0 5px 24px #37352d12}
+.paper[data-template="meeting-notes"]{box-shadow:inset 0 0 0 1px var(--template-accent),0 5px 24px #37352d12}
+.paper[data-template="daily-planner"]{box-shadow:inset 0 0 0 1px var(--template-accent),0 5px 24px #37352d12}
+.paper[data-template="pastel-journal"]{box-shadow:inset 0 0 0 8px #d9a9bf22,0 5px 24px #37352d12}
+.paper[data-template="vintage-paper"]{box-shadow:inset 0 0 0 8px #b99b7040,0 5px 24px #37352d12}
+.paper[data-template="bullet-journal"]{box-shadow:inset 0 0 0 1px var(--template-accent),0 5px 24px #37352d12}
+.paper[data-template="dark-notebook"]{box-shadow:inset 0 0 0 8px #59616b,0 5px 24px #15191e}
+.paper[data-template="luxury-ivory"]{box-shadow:inset 0 0 0 8px #b4935230,inset 0 0 0 10px #b49352,0 5px 24px #37352d12}
+.paper[data-template="classic-leather"]{box-shadow:inset 0 0 0 10px #9a7650,inset 0 0 0 12px #d2b994,0 5px 24px #37352d20}
+.paper[data-template] canvas{clip-path:inset(160px 0 0 0)}
+.paper[data-template] .text-layer{top:178px}
+.paper[data-template="dark-notebook"] .template-note-pill{border-color:#b4a0ce;color:#eee9df}
+.paper[data-template="dark-notebook"] .template-note-date{color:#eee9df}
+.paper[data-template="classic-leather"] .template-note-pill{border-radius:7px;border-width:2px}
+.paper[data-template="luxury-ivory"] .template-note-pill{border-color:#b49352;color:#8b713e}
+.paper[data-template="pastel-journal"] .template-note-pill{border-color:#c58da9;color:#9d7188}
+.paper[data-template="vintage-paper"] .template-note-pill{border-color:#a77b4f;color:#765536}
+.paper[data-template="meeting-notes"] .template-note-pill{border-radius:7px}
+.paper[data-template="daily-planner"] .template-note-pill{border-radius:7px}
+.paper[data-template="bullet-journal"] .template-note-pill{border-style:dashed}
+.paper .template-layer::before,.paper .template-layer::after{content:none!important}
