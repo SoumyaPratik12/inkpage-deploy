@@ -400,8 +400,3 @@ body.tool-select .text-block:active{cursor:grabbing!important}
   top:178px!important;
   background:transparent!important;
 }
-#paper[data-template="dark-notebook"]{background-color:#343b45!important}
-#paper[data-template="pastel-journal"]{background-color:#f3dce8!important}
-#paper[data-template="vintage-paper"]{background-color:#d9bf96!important}
-#paper[data-template="luxury-ivory"]{background-color:#eee4c9!important}
-#paper[data-template="classic-leather"]{background-color:#805a3e!important}
