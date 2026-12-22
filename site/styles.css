@@ -345,3 +345,29 @@ body.tool-select .text-block:active{cursor:grabbing!important}
   text-align:right!important;
   font:10px/1 Arial,sans-serif!important;
 }
+
+/* Fix dotted guide direction: horizontal dotted rows, never vertical hatch columns */
+.paper[data-template="minimal-journal"],
+.paper[data-template="meeting-notes"],
+.paper[data-template="daily-planner"],
+.paper[data-template="pastel-journal"],
+.paper[data-template="vintage-paper"],
+.paper[data-template="bullet-journal"],
+.paper[data-template="dark-notebook"],
+.paper[data-template="luxury-ivory"],
+.paper[data-template="classic-leather"]{
+  background-image:repeating-linear-gradient(
+    to right,
+    var(--template-rule) 0,
+    var(--template-rule) 1px,
+    transparent 1px,
+    transparent 3px
+  )!important;
+  background-size:100% 1px!important;
+  background-repeat:repeat-y!important;
+  background-position:0 178px!important;
+}
+/* Daily Planner keeps one continuous notes field in the shared reference layout. */
+.paper[data-template="daily-planner"] .template-layer{
+  background:none!important;
+}
