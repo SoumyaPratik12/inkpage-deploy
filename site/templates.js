@@ -43,6 +43,7 @@ function apply(paper,id){
 function draw(ctx,w,h,id){
  const t=get(id);ctx.save();ctx.fillStyle=t.paper;ctx.fillRect(0,0,w,h);
  const pad=36;
+ ctx.fillStyle=t.ink;ctx.font="normal 30px Georgia";ctx.fillText(t.name,36,56);ctx.font="11px Arial";ctx.fillStyle=t.accent;ctx.textAlign="right";ctx.fillText(new Date().toLocaleDateString(),w-36,52);ctx.textAlign="left";
  if(id==="minimal-journal"){ctx.strokeStyle=t.rule;ctx.lineWidth=1;ctx.strokeRect(18,18,w-36,h-36);}
  if(id==="meeting-notes"||id==="daily-planner"||id==="bullet-journal"){
   ctx.strokeStyle=t.accent;ctx.lineWidth=1.2;ctx.strokeRect(22,22,w-44,h-44);
