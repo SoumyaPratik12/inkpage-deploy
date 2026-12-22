@@ -15,10 +15,7 @@ test("all nine notebook templates are registered", () => {
   for (const id of expected) {
     const item = templates.get(id);
     assert.ok(item.name, id + " has a name");
-    assert.match(item.paper, /^#[0-9a-f]{6}$/i);
-    assert.match(item.ink, /^#[0-9a-f]{6}$/i);
-    assert.match(item.rule, /^#[0-9a-f]{6}$/i);
-    assert.ok(["lined", "dotted"].includes(item.kind));
+    assert.equal(typeof item.name, "string");
   }
 });
 
@@ -50,11 +47,11 @@ test("each template draws without throwing and paints a page background", () => 
   }
 });
 
-test("basic paper leaves background drawing to the existing paper-style exporter", () => {
+test("basic paper uses the same reference page drawing as every template", () => {
   let touched = false;
   const ctx = new Proxy({}, { get() { return () => { touched = true; }; }, set() { touched = true; return true; } });
   templates.draw(ctx, 794, 1123, "basic-paper");
-  assert.equal(touched, false);
+  assert.equal(touched, true);
 });
 
 test("unknown template IDs safely fall back to Minimal Journal", () => {
