@@ -23,7 +23,7 @@ test("theme and paper selectors cannot override the reference page",()=>{
 });
 
 test("fit workspace uses portrait reference proportions and suppresses legacy paper backgrounds",()=>{
-  assert.match(css,/\.paper\.size-fit\{width:min\(100%,720px\)!important/);
+  assert.match(css,/#paper\.paper\.size-fit\{[\s\S]*?width:min\(100%,720px\)!important/);
   assert.match(css,/aspect-ratio:3 \/ 4!important/);
   assert.match(css,/#paper\.paper\{[\s\S]*?background-image:none!important/);
   assert.match(css,/#paper\.paper::before\{[\s\S]*?left:7%!important;[\s\S]*?right:7%!important/);
