@@ -194,10 +194,6 @@ body.tool-select .text-block:active{cursor:grabbing!important}
 .paper[data-template="luxury-ivory"]{box-shadow:inset 0 0 0 8px #b4935230, inset 0 0 0 10px #b49352,0 5px 24px #37352d12}
 .paper[data-template="vintage-paper"]{box-shadow:inset 0 0 0 8px #b99b7040,0 5px 24px #37352d12}
 .paper[data-template="pastel-journal"]{box-shadow:inset 0 0 0 1px #ead6e3,0 5px 24px #37352d12}
-.paper[data-template="meeting-notes"] .text-layer{top:185px}
-.paper[data-template="daily-planner"] .text-layer{top:185px}
-.paper[data-template="bullet-journal"] .text-layer{top:150px}
-.paper[data-template="minimal-journal"] .text-layer,.paper[data-template="pastel-journal"] .text-layer,.paper[data-template="vintage-paper"] .text-layer,.paper[data-template="dark-notebook"] .text-layer,.paper[data-template="luxury-ivory"] .text-layer,.paper[data-template="classic-leather"] .text-layer{top:100px}
 .paper[data-template="meeting-notes"] canvas,.paper[data-template="daily-planner"] canvas,.paper[data-template="bullet-journal"] canvas{clip-path:inset(175px 0 0 0)}
 .paper[data-template="dark-notebook"]{--paper:#252a31;--ink:#eee9df;--rule:#424b55}
 .paper[data-template="dark-notebook"] .template-heading,.paper[data-template="dark-notebook"] .template-fields,.paper[data-template="dark-notebook"] .template-section-label{color:#c5b3dd}
