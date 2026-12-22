@@ -274,3 +274,18 @@ body.tool-select .text-block:active{cursor:grabbing!important}
 .paper[data-template="daily-planner"] .template-note-pill{border-radius:7px}
 .paper[data-template="bullet-journal"] .template-note-pill{border-style:dashed}
 .paper .template-layer::before,.paper .template-layer::after{content:none!important}
+
+/* Shared reference-style writing guides across all nine notebook templates */
+.paper[data-template="minimal-journal"],
+.paper[data-template="meeting-notes"],
+.paper[data-template="daily-planner"],
+.paper[data-template="pastel-journal"],
+.paper[data-template="vintage-paper"],
+.paper[data-template="bullet-journal"],
+.paper[data-template="dark-notebook"],
+.paper[data-template="luxury-ivory"],
+.paper[data-template="classic-leather"]{
+  background-image:radial-gradient(var(--template-rule) .55px,transparent .8px)!important;
+  background-size:3px 42px!important;
+  background-position:0 178px!important;
+}
