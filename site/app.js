@@ -12,7 +12,7 @@
   const titleInput = document.getElementById("page-title-input");
   let pages = loadPages();
   let activeId = pages[0]?.id || null;
-  let activeNoteId = null;
+  let activeNoteId = pages.find(p => p.id === activeId)?.noteId || null;
   let tool = "pen", drawing = false, currentStroke = null;
   let penSize = 3, eraserSize = 20, activeTextId = null;
   let selectedStrokeIndex = -1, selectedObject = null, dragState = null;
@@ -30,6 +30,19 @@
     if(pending.length)persist();
   }
   migrateLegacyPages();
+  // Repair placeholder names left by the original single-page starter data.
+  (() => {
+    const groups = noteGroups();
+    groups.forEach((note, index) => {
+      if (["My first page", "Page"].includes(String(note.title || "").trim())) {
+        const title = "Untitled note · " + String(index + 1).padStart(2, "0");
+        note.pages.forEach(p => { p.noteTitle = title; });
+      }
+    });
+    if (groups.some(n => ["My first page", "Page"].includes(String(n.title || "").trim()))) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(pages)); } catch {}
+    }
+  })();
   function persist(){ try { localStorage.setItem(STORAGE_KEY, JSON.stringify(pages)); status.textContent = "All changes saved"; } catch { status.textContent = "Storage full — export your page"; } }
   function scheduleSave(){ status.textContent = "Saving…"; clearTimeout(saveTimer); saveTimer = setTimeout(() => { const p=activePage(); if(p) p.updatedAt=Date.now(); persist(); renderList(); }, 450); }
   function snapshot(){ const p=activePage(); if(!p)return; undoStack.push(JSON.stringify({strokes:p.strokes,texts:p.texts,paper:p.paper,templateId:p.templateId||"basic-paper",pageSize:p.pageSize||"fit"})); if(undoStack.length>60)undoStack.shift(); redoStack=[]; updateHistoryButtons(); }
@@ -48,8 +61,34 @@
       toggle.addEventListener("click",()=>{if(note.id!==activeNoteId)selectNote();else{children.hidden=!children.hidden;toggle.textContent=children.hidden?"▸":"▾";}});name.addEventListener("click",selectNote);
       head.append(toggle,name,stamp);group.append(head);
       const count=document.createElement("span");count.className="tree-page-count";count.textContent=note.pages.length+" pages";children.append(count);
-      const add=document.createElement("button");add.type="button";add.className="tree-add-page";add.textContent="+ New Page";add.setAttribute("aria-label","Add a page to "+note.title);add.addEventListener("click",()=>addPage(note.id));children.append(add);group.append(children);pageList.append(group);
+      const add=document.createElement("button");add.type="button";add.className="tree-add-page";add.textContent="+ New Page";add.setAttribute("aria-label","Add a page to "+note.title);add.addEventListener("click",()=>addPage(note.id));children.append(add);
+      const actions=document.createElement("div");actions.className="tree-note-actions";
+      const deletePage=document.createElement("button");deletePage.type="button";deletePage.className="tree-delete-action";deletePage.textContent="Delete current page";deletePage.disabled=note.id!==activeNoteId||!note.pages.some(p=>p.id===activeId);deletePage.addEventListener("click",()=>deletePageFromNote(note.id));actions.append(deletePage);
+      const deleteNote=document.createElement("button");deleteNote.type="button";deleteNote.className="tree-delete-action danger";deleteNote.textContent="Delete note";deleteNote.addEventListener("click",()=>deleteNoteGroup(note.id));actions.append(deleteNote);
+      children.append(actions);group.append(children);pageList.append(group);
     });
+  }
+  function deletePageFromNote(key){
+    const note=noteGroups().find(n=>n.id===key);if(!note||key!==activeNoteId)return;
+    const current=activePage();if(!current||current.noteId!==key)return;
+    if(!confirm("Delete "+(current.title||"this page")+"? This cannot be undone."))return;
+    const ordered=note.pages.slice().sort((a,b)=>(a.pageNumber||1)-(b.pageNumber||1));
+    const index=ordered.findIndex(p=>p.id===activeId);
+    pages=pages.filter(p=>p.id!==activeId);
+    if(!pages.some(p=>p.noteId===key)){activeId=null;activeNoteId=null;}
+    else{
+      const remaining=ordered.filter(p=>p.id!==current.id);
+      const next=remaining[Math.min(index,remaining.length-1)]||remaining[0];
+      activeId=next.id;activeNoteId=key;
+    }
+    persist();openPage(activeId);
+  }
+  function deleteNoteGroup(key){
+    const note=noteGroups().find(n=>n.id===key);if(!note)return;
+    if(!confirm('Delete "'+note.title+'" and all '+note.pages.length+' pages? This cannot be undone.'))return;
+    pages=pages.filter(p=>p.noteId!==key);
+    if(activeNoteId===key){const next=noteGroups()[0];activeNoteId=next?.id||null;activeId=next?.pages.slice().sort((a,b)=>(a.pageNumber||1)-(b.pageNumber||1))[0]?.id||null;}
+    persist();openPage(activeId);
   }
   function addPage(key){const note=noteGroups().find(n=>n.id===key);if(!note)return;const number=Math.max(0,...note.pages.map(p=>p.pageNumber||0))+1;const p=blankPage("Page "+number);p.noteId=key;p.noteTitle=note.title;p.pageNumber=number;pages.push(p);activeNoteId=key;openPage(p.id);persist();}
   function openPage(nextId){activeId=nextId;activeNoteId=activePage()?.noteId||activeNoteId;undoStack=[];redoStack=[];renderList();renderPage();updateHistoryButtons();}
