@@ -30,3 +30,11 @@ test("larger font sizes preserve guide-aligned baselines",()=>{
     assert.ok(Math.abs((p.baseline-m.origin)/m.step-Math.round((p.baseline-m.origin)/m.step))<1e-9);
   }
 });
+
+test("text caret baseline includes the editor's 6px top padding",()=>{
+  for(const paper of ["lined","dotted","grid"]){
+    const size=20,m=layout.metrics(paper,size),p=layout.place(paper,40,170,size);
+    assert.equal(p.y+m.baselineOffset,p.baseline,paper+" caret baseline");
+    assert.equal(p.lineHeight,m.step);
+  }
+});
