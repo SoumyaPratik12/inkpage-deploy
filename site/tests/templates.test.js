@@ -34,7 +34,7 @@ test("basic paper uses the same reference page drawing as every template", () =>
 });
 
 test("unknown template IDs safely fall back to Minimal Journal", () => {
-  assert.equal(templates.get("not-a-template").name, "Minimal Journal");
+  assert.equal(templates.get("not-a-template").name, "Basic");
 });
 
 test("all three template exports use shared dotted writing guides", () => { for (const id of expected) { const calls=[]; const ctx=new Proxy({}, {set(target,key,value){target[key]=value;return true;},get(target,key){if(key in target)return target[key];return (...args)=>calls.push([key,...args]);}}); templates.draw(ctx,794,1123,id); assert.ok(calls.some(c=>c[0]==="arc"&&c[2]>=160),id+" draws guides below header"); }});
