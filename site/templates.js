@@ -13,7 +13,7 @@ function line(cls){return node("span",cls||"template-line");}
 function section(title,cls){const wrap=node("section","template-section "+(cls||""));wrap.append(node("div","template-section-title",title));return wrap;}
 function checklist(count){const list=node("div","template-checklist");for(let i=0;i<count;i++){const row=node("div","template-check-row");row.append(node("span","template-checkbox"),line());list.append(row);}return list;}
 function addHeader(layer){
- const header=node("div","template-note-header"),pill=node("span","template-note-pill","NOTES"),date=node("span","template-note-date"),label=node("span","template-note-date-label","date"),dateLine=node("span","template-note-date-line",new Date().toLocaleDateString(undefined,{day:"2-digit",month:"short",year:"numeric"}));
+ const header=node("div","template-note-header"),pill=node("span","template-note-pill",key==="daily-planner"?"DAILY":key==="meeting-notes"?"MEETING":"NOTES"),date=node("span","template-note-date"),label=node("span","template-note-date-label","date"),dateLine=node("span","template-note-date-line",new Date().toLocaleDateString(undefined,{day:"2-digit",month:"short",year:"numeric"}));
  date.append(label,dateLine);header.append(pill,date);layer.append(header);
 }
 function apply(paper,id){
@@ -46,7 +46,7 @@ function draw(ctx,w,h,id){
  const left=w*.07,right=w*.93,top=160;ctx.fillStyle=RULE;
  for(let y=top;y<h-h*.065;y+=42)for(let x=left;x<=right;x+=3){ctx.beginPath();ctx.arc(x,y,.48,0,Math.PI*2);ctx.fill();}
  const hx=w*.07,hy=71,hw=w*.322,hh=36;ctx.strokeStyle=INK;ctx.lineWidth=1.5;ctx.beginPath();ctx.roundRect(hx,hy,hw,hh,18);ctx.stroke();
- ctx.fillStyle=INK;ctx.font="500 24px Arial,sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("N O T E S",hx+hw/2,hy+hh/2+1);
+ ctx.fillStyle=INK;ctx.font="500 24px Arial,sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(key==="daily-planner"?"D A I L Y":key==="meeting-notes"?"M E E T I N G":"N O T E S",hx+hw/2,hy+hh/2+1);
  ctx.font="22px Arial,sans-serif";ctx.textAlign="left";ctx.fillText("date",w*.615,hy+hh/2);ctx.setLineDash([1,2]);ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(w*.685,hy+hh/2+8);ctx.lineTo(w*.93,hy+hh/2+8);ctx.stroke();ctx.setLineDash([]);
  if(key==="daily-planner"||key==="meeting-notes"){
   const sx=w*.07,ex=w*.93,contentW=ex-sx,scale=w/720;
