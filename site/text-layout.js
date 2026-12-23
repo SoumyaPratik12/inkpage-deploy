@@ -7,7 +7,7 @@
   const GUIDE={plain:{step:0,origin:0},lined:{step:40,origin:40},dotted:{step:20,origin:10},grid:{step:24,origin:24},template:{step:42,origin:160}};
   function metrics(paper,size){
     const guide=GUIDE[paper]||GUIDE.plain;
-    return {step:guide.step,origin:guide.origin,lineHeight:guide.step||size*1.5,baselineOffset:guide.step?(guide.step-size)/2+size*.8:size*.8};
+    return {step:guide.step,origin:guide.origin,lineHeight:guide.step||size*1.5,baselineOffset:guide.step?(guide.step-size)/2+size*.8+6:size*.8+6};
   }
   function place(paper,x,y,size){
     const m=metrics(paper,size);
