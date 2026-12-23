@@ -724,3 +724,19 @@ body.theme-dark .workspace{background:#111820!important;color:#f8fafc!important}
   touch-action:pan-y!important;
 }
 #paper.paper > .template-layer{display:none!important;pointer-events:none!important}
+
+
+/* Text layout: keep each editable line at the exact paper-guide pitch.
+   Vertical padding adds to line-height and causes multiline drift. */
+#paper.paper > .text-layer .text-block{
+  box-sizing:border-box!important;
+  padding-top:0!important;
+  padding-bottom:0!important;
+  padding-left:5px!important;
+  padding-right:5px!important;
+  max-width:none!important;
+  margin:0!important;
+  white-space:pre-wrap!important;
+  overflow-wrap:anywhere!important;
+  word-break:normal!important;
+}
