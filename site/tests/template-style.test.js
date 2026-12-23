@@ -37,3 +37,6 @@ test("daily and meeting templates render their dedicated sections",()=>{
  assert.match(css,/\.template-daily-columns/);
  assert.match(css,/\.template-meeting-meta/);
 });
+
+test("Creative theme is removed and Dark theme has high contrast",()=>{const html=fs.readFileSync(path.join(__dirname,"..","index.html"),"utf8");const app=fs.readFileSync(path.join(__dirname,"..","app.js"),"utf8");assert.doesNotMatch(html,/value="creative"/);assert.match(app,/allowed=\["modern","dark"\]/);assert.match(css,/body\.theme-dark #paper\.paper\{background-color:#202833!important/);});
+test("paper patterns remain visible beneath selectable text",()=>{assert.match(css,/#paper\.paper\.lined::before/);assert.match(css,/#paper\.paper\.dotted::before/);assert.match(css,/#paper\.paper\.grid::before/);assert.match(css,/user-select:text!important/);});
