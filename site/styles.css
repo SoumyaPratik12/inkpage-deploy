@@ -777,3 +777,93 @@ body.theme-dark .note-tree-parent.active{background:#293543!important}
 .tree-delete-action.danger{margin-left:auto;color:#b44c4c}
 .tree-delete-action.danger:hover{background:#b44c4c18;color:#b44c4c}
 .dial-face{user-select:none;-webkit-user-select:none}
+
+
+/* Sidebar is the only page navigator; no floating page dial on the dashboard. */
+.page-dial{display:none!important}
+.page-list{
+  display:flex!important;
+  flex-direction:column!important;
+  gap:7px!important;
+  min-height:0!important;
+  max-height:calc(100vh - 135px)!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  padding:8px 3px 18px!important;
+  overscroll-behavior:contain;
+}
+.note-tree-group{
+  flex:0 0 auto!important;
+  margin:0 0 3px!important;
+  padding:0!important;
+  border:1px solid var(--line)!important;
+  border-radius:11px!important;
+  background:var(--surface)!important;
+  overflow:hidden!important;
+}
+.note-tree-parent{
+  min-height:43px!important;
+  padding:9px 10px!important;
+  grid-template-columns:18px minmax(0,1fr) auto!important;
+  gap:7px!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+}
+.note-tree-parent.active{background:color-mix(in srgb,var(--accent) 8%,var(--surface))!important}
+.tree-note-name{
+  min-width:0!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  white-space:nowrap!important;
+  text-align:left!important;
+  font-weight:600!important;
+}
+.note-tree-parent small{white-space:nowrap!important;font-size:10px!important;color:var(--muted)!important}
+.note-tree-children{
+  display:flex!important;
+  flex-direction:column!important;
+  gap:3px!important;
+  padding:4px 8px 9px 28px!important;
+  border-top:1px solid var(--line)!important;
+}
+.note-tree-children[hidden]{display:none!important}
+.note-page-list{
+  display:flex!important;
+  flex-direction:column!important;
+  gap:2px!important;
+  max-height:min(42vh,360px)!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain;
+  padding:1px 0 4px!important;
+}
+.note-page-row{
+  display:block!important;
+  width:100%!important;
+  min-height:29px!important;
+  padding:6px 9px!important;
+  border:0!important;
+  border-radius:6px!important;
+  background:transparent!important;
+  color:var(--ink)!important;
+  text-align:left!important;
+  font:500 12px/1.35 inherit!important;
+  cursor:pointer!important;
+}
+.note-page-row:hover{background:color-mix(in srgb,var(--accent) 8%,var(--surface-soft))!important}
+.note-page-row.active{
+  background:color-mix(in srgb,var(--accent) 15%,var(--surface-soft))!important;
+  color:var(--ink)!important;
+  font-weight:650!important;
+}
+.tree-add-page{margin-top:3px!important}
+.tree-note-actions{margin-top:5px!important}
+body.theme-dark .note-tree-group{background:var(--surface)!important;border-color:var(--line)!important}
+body.theme-dark .note-tree-parent.active{background:#293543!important}
+body.theme-dark .note-page-row{color:var(--ink)!important}
+body.theme-dark .note-page-row.active{background:#35404d!important;color:#fff!important}
+@media(max-width:720px){
+ .page-list{max-height:34vh!important;flex-direction:row!important;overflow-x:auto!important;overflow-y:hidden!important}
+ .note-tree-group{min-width:220px!important;max-width:260px!important;align-self:flex-start!important}
+ .note-tree-children{max-height:30vh!important;overflow-y:auto!important}
+}
