@@ -867,3 +867,17 @@ body.theme-dark .note-page-row.active{background:#35404d!important;color:#fff!im
  .note-tree-group{min-width:220px!important;max-width:260px!important;align-self:flex-start!important}
  .note-tree-children{max-height:30vh!important;overflow-y:auto!important}
 }
+
+
+/* Final sidebar hierarchy: expandable note folders with compact nested pages. */
+#page-list.page-list{display:block;overflow-y:auto;overflow-x:hidden}
+.note-tree-group{border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;margin:0 0 5px!important;padding:0 0 5px!important}
+.note-tree-parent{border:0!important;border-radius:7px!important;box-shadow:none!important;background:transparent!important;padding:10px 5px!important}
+.note-tree-parent.active{background:color-mix(in srgb,var(--accent) 10%,var(--surface))!important}
+.note-tree-children{padding:4px 0 8px 25px!important}
+.note-page-list{display:flex;flex-direction:column;gap:3px;margin:0 0 7px}
+.note-page-row{width:100%;text-align:left;border:0!important;border-radius:6px!important;background:transparent!important;color:var(--ink)!important;padding:7px 10px!important;font-size:12px;cursor:pointer}
+.note-page-row:hover{background:color-mix(in srgb,var(--accent) 8%,var(--surface))!important}
+.note-page-row.active{background:color-mix(in srgb,var(--accent) 14%,var(--surface))!important;font-weight:600}
+.tree-add-page{margin-top:2px}
+.page-dial{display:none!important}
