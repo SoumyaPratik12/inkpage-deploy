@@ -42,7 +42,7 @@ test("Creative theme is removed and Dark theme has high contrast",()=>{const htm
 test("paper patterns remain visible beneath selectable text",()=>{assert.match(css,/#paper\.paper\.lined::before/);assert.match(css,/#paper\.paper\.dotted::before/);assert.match(css,/#paper\.paper\.grid::before/);assert.match(css,/user-select:text!important/);});
 
 test("navigation uses New Note and Your Note labels",()=>{const html=fs.readFileSync(path.join(__dirname,"..","index.html"),"utf8");assert.match(html,/New Note/);assert.match(html,/YOUR NOTE/);assert.match(html,/placeholder="Untitled note"/);});
-test("page navigation is a nested note tree with a rotatable page dial",()=>{const css=fs.readFileSync(path.join(__dirname,"..","styles.css"),"utf8");const app=fs.readFileSync(path.join(__dirname,"..","app.js"),"utf8");const html=fs.readFileSync(path.join(__dirname,"..","index.html"),"utf8");assert.match(html,/id="page-dial"/);assert.match(css,/\.note-tree-children/);assert.match(css,/\.dial-face/);assert.match(app,/function noteGroups\(/);assert.match(app,/function stepPage\(/);assert.match(app,/pageNumber/);});
+test("page navigation lives in expandable note subdirectories",()=>{const css=fs.readFileSync(path.join(__dirname,"..","styles.css"),"utf8");const app=fs.readFileSync(path.join(__dirname,"..","app.js"),"utf8");const html=fs.readFileSync(path.join(__dirname,"..","index.html"),"utf8");assert.doesNotMatch(html,/id="page-dial"/);assert.match(css,/\.note-tree-children/);assert.match(css,/\.note-page-list/);assert.match(app,/function noteGroups\(/);assert.match(app,/className="note-page-row"/);assert.match(app,/item\.addEventListener\("click",\(\)=>openPage\(page\.id\)\)/);});
 test("template sections do not draw a second paper-guide layer",()=>{const css=fs.readFileSync(path.join(__dirname,"..","styles.css"),"utf8");assert.match(css,/\.template-writing-lines\{background:none!important/);});
 
 test("template dropdown exposes all four named templates while paper defaults to Plain",()=>{const html=fs.readFileSync(path.join(__dirname,"..","index.html"),"utf8");const app=fs.readFileSync(path.join(__dirname,"..","app.js"),"utf8");const select=html.match(/<select id="page-template"[\s\S]*?<\/select>/)?.[0]||"";for(const label of ["Basic","Minimal","Meeting","Daily"])assert.match(select,new RegExp(">"+label+"<"));assert.match(html,/<select id="paper-style"[\s\S]*?<option value="plain">Plain<\/option>/);assert.doesNotMatch(app,/activePage\(\)\.templateId="basic-paper"/);});
@@ -106,11 +106,4 @@ test("sidebar repairs starter labels and exposes note and current-page deletion"
  assert.match(app,/function deleteNoteGroup\(/);
  assert.match(app,/Delete current page/);
  assert.match(app,/Delete note/);
-});
-test("page dial supports drag, wheel and keyboard navigation",()=>{
- const app=fs.readFileSync(path.join(__dirname,"..","app.js"),"utf8");
- assert.match(app,/dial\.addEventListener\("pointerdown"/);
- assert.match(app,/dial\.addEventListener\("pointermove"/);
- assert.match(app,/dial\.addEventListener\("wheel"/);
- assert.match(app,/dial\.addEventListener\("keydown"/);
 });
