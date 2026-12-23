@@ -12,6 +12,7 @@
   const titleInput = document.getElementById("page-title-input");
   let pages = loadPages();
   let activeId = pages[0]?.id || null;
+  let activeNoteId = null;
   let tool = "pen", drawing = false, currentStroke = null;
   let penSize = 3, eraserSize = 20, activeTextId = null;
   let selectedStrokeIndex = -1, selectedObject = null, dragState = null;
