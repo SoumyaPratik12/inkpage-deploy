@@ -13,7 +13,7 @@ test("every template and theme uses the exact shared reference page geometry",()
  assert.ok(source.includes("const left=w*.07,right=w*.93,top=160"));
 });
 test("all templates use the same NOTES and date header",()=>{
- assert.ok(source.includes('pill.textContent="NOTES"'));
+ assert.ok(source.includes('key==="daily-planner"?"DAILY":key==="meeting-notes"?"MEETING":"NOTES"'));
  assert.ok(source.includes('label.textContent="date"'));
  assert.doesNotMatch(source,/insertAdjacentHTML|template-fields|template-section-label/);
 });
