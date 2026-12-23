@@ -386,9 +386,7 @@ body.tool-select .text-block:active{cursor:grabbing!important}
   background:none!important;
   background-image:none!important;
 }
-#paper[data-template]:not([data-template="basic-paper"]) > .template-layer > :not(.template-note-header){
-  display:none!important;
-}
+
 #paper[data-template]:not([data-template="basic-paper"]) canvas{
   clip-path:inset(160px 0 0 0)!important;
 }
@@ -487,4 +485,53 @@ body.tool-select .text-block:active{cursor:grabbing!important}
 }
 @media(max-width:720px){
   #paper.paper.size-fit{width:100%!important;max-width:540px!important}
+}
+
+/* Approved three-template content layouts: shared reference page and header */
+#paper.paper .template-content{
+  position:absolute!important;left:7%!important;right:7%!important;top:160px!important;
+  bottom:6.5%!important;z-index:1!important;color:#171717!important;
+  font-family:Arial,sans-serif!important;font-size:clamp(9px,1.15vw,13px)!important;
+  pointer-events:none!important;display:flex;flex-direction:column;
+}
+#paper.paper .template-section{min-width:0;display:flex;flex-direction:column;gap:10px}
+#paper.paper .template-section-title{
+  min-height:25px;display:flex;align-items:center;padding:3px 9px;
+  border-radius:7px;background:#eeeae3;color:#171717;font:500 14px/1.2 Arial,sans-serif;
+}
+#paper.paper .template-line{display:block;min-width:0;flex:1;height:15px;border-bottom:1px dotted #555}
+#paper.paper .template-checklist{display:flex;flex-direction:column;gap:10px;padding:2px 4px}
+#paper.paper .template-check-row{height:17px;display:flex;align-items:center;gap:9px}
+#paper.paper .template-checkbox{width:14px;height:14px;flex:0 0 14px;border:1.2px solid #171717;border-radius:3px;display:inline-block}
+#paper.paper .template-daily-columns{display:grid;grid-template-columns:1fr 1fr;gap:14px;min-height:0;flex:1}
+#paper.paper .template-daily-left,#paper.paper .template-daily-right{min-width:0;display:flex;flex-direction:column;gap:24px}
+#paper.paper .template-daily-right{border-left:1px solid #c9c2b8;padding-left:12px}
+#paper.paper .template-daily .template-section-title{margin-bottom:2px}
+#paper.paper .template-schedule{display:flex;flex-direction:column;gap:5px}
+#paper.paper .template-schedule-row{display:flex;align-items:center;gap:9px;min-height:20px}
+#paper.paper .template-time{width:34px;flex:0 0 34px;font:12px Arial,sans-serif}
+#paper.paper .template-daily-notes{margin-top:12px;min-height:115px}
+#paper.paper .template-writing-lines{flex:1;min-height:90px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 20px,#555 20px,#555 20.7px);opacity:.8}
+#paper.paper .template-meeting{gap:13px}
+#paper.paper .template-meeting-meta{min-height:60px;display:grid;grid-template-columns:1.35fr 1fr;border:1px solid #c9c2b8;border-radius:8px;overflow:hidden}
+#paper.paper .template-meta-column{display:flex;flex-direction:column;justify-content:space-evenly;padding:5px 9px;gap:7px}
+#paper.paper .template-meta-column+ .template-meta-column{border-left:1px solid #c9c2b8}
+#paper.paper .template-meta-row{display:flex;align-items:center;gap:6px;min-width:0}
+#paper.paper .template-meta-label{white-space:nowrap;font-size:11px}
+#paper.paper .template-meeting .template-section{gap:7px}
+#paper.paper .template-meeting .template-checklist{gap:7px}
+#paper.paper .template-meeting-notes{min-height:130px;flex:1}
+#paper.paper .template-action-section{gap:6px}
+#paper.paper .template-action-table{display:flex;flex-direction:column;gap:6px}
+#paper.paper .template-action-head,#paper.paper .template-action-row{display:grid;grid-template-columns:1.65fr .65fr .65fr;gap:10px;align-items:center}
+#paper.paper .template-action-head span{background:#eeeae3;border-radius:7px;padding:6px 8px;font-size:12px}
+#paper.paper .template-action-row{min-height:19px}
+#paper.paper .template-action-task{display:flex;align-items:center;gap:8px}
+#paper.paper[data-template="basic-paper"] .template-content{display:none!important}
+@media(max-width:640px){
+ #paper.paper .template-content{font-size:9px!important}
+ #paper.paper .template-daily-columns{gap:8px}
+ #paper.paper .template-daily-right{padding-left:7px}
+ #paper.paper .template-meeting-meta{grid-template-columns:1fr 1fr}
+ #paper.paper .template-meta-label{font-size:9px}
 }
