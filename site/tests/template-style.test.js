@@ -85,19 +85,18 @@ test("canvas and text input remain interactive across the full blank page",()=>{
 });
 
 
-test("sidebar shows note-title cards without a vertical page list and keeps Add Page",()=>{
+test("sidebar nests page rows under note cards and retains New Page",()=>{
  const app=fs.readFileSync(path.join(__dirname,"..","app.js"),"utf8");
  const css=fs.readFileSync(path.join(__dirname,"..","styles.css"),"utf8");
+ const html=fs.readFileSync(path.join(__dirname,"..","index.html"),"utf8");
  assert.match(app,/title:p\.noteTitle\|\|"Untitled note"/);
- assert.match(app,/tree-page-count/);
+ assert.match(app,/className="note-page-list"/);
+ assert.match(app,/className="note-page-row"/);
  assert.match(app,/add\.textContent="\+ New Page"/);
- assert.doesNotMatch(app,/note\.pages\.sort\([\s\S]*?children\.append\(b\)/);
- assert.match(css,/\.note-tree-group\{[\s\S]*?border:0!important/);
- assert.match(css,/\.tree-add-page\{/);
- assert.match(css,/\.page-dial\{/);
+ assert.match(css,/\.note-page-list/);
+ assert.match(css,/\.note-page-row\.active/);
+ assert.doesNotMatch(html,/id="page-dial"/);
 });
-
-
 test("sidebar repairs starter labels and exposes note and current-page deletion",()=>{
  const app=fs.readFileSync(path.join(__dirname,"..","app.js"),"utf8");
  assert.match(app,/let activeNoteId = pages\.find\(p => p\.id === activeId\)\?\.noteId \|\| null/);
