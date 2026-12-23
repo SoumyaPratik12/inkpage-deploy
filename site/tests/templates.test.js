@@ -4,11 +4,11 @@ const assert = require("node:assert/strict");
 global.window = {};
 const templates = require("../templates.js");
 
-const expected = ["basic-paper", "daily-planner", "meeting-notes"];
+const expected = ["basic-paper", "minimal-journal", "daily-planner", "meeting-notes"];
 
-test("only Basic, Daily and Meeting templates are registered", () => { assert.deepEqual(templates.ids.slice().sort(), expected.slice().sort()); for (const id of expected) assert.ok(templates.get(id).name); });
+test("only Basic, Minimal, Daily and Meeting templates are registered", () => { assert.deepEqual(templates.ids.slice().sort(), expected.slice().sort()); for (const id of expected) assert.ok(templates.get(id).name); });
 
-test("all three templates start content below the shared header", () => { for (const id of expected) assert.equal(templates.contentTop(id),160); });
+test("all four templates start content below the shared header", () => { for (const id of expected) assert.equal(templates.contentTop(id),160); });
 
 test("each template draws without throwing and paints a page background", () => {
   for (const id of expected) {
@@ -37,7 +37,7 @@ test("unknown template IDs safely fall back to Minimal Journal", () => {
   assert.equal(templates.get("not-a-template").name, "Basic");
 });
 
-test("all three template exports use shared dotted writing guides", () => { for (const id of expected) { const calls=[]; const ctx=new Proxy({}, {set(target,key,value){target[key]=value;return true;},get(target,key){if(key in target)return target[key];return (...args)=>calls.push([key,...args]);}}); templates.draw(ctx,794,1123,id); assert.ok(calls.some(c=>c[0]==="arc"&&c[2]>=160),id+" draws guides below header"); }});
+test("all four template exports use shared dotted writing guides", () => { for (const id of expected) { const calls=[]; const ctx=new Proxy({}, {set(target,key,value){target[key]=value;return true;},get(target,key){if(key in target)return target[key];return (...args)=>calls.push([key,...args]);}}); templates.draw(ctx,794,1123,id); assert.ok(calls.some(c=>c[0]==="arc"&&c[2]>=160),id+" draws guides below header"); }});
 
 test("template text baselines align with the shared 42px dotted guides", () => {
   const layout = require("../text-layout.js");
