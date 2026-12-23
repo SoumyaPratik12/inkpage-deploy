@@ -42,20 +42,23 @@ function apply(paper,id){
  }
  return layer;
 }
-function draw(ctx,w,h,id){
- const key=normalize(id);ctx.save();ctx.fillStyle=PAPER;ctx.fillRect(0,0,w,h);
- const left=w*.07,right=w*.93,top=160;ctx.fillStyle=RULE;
- for(let y=top;y<h-h*.065;y+=42)for(let x=left;x<=right;x+=3){ctx.beginPath();ctx.arc(x,y,.48,0,Math.PI*2);ctx.fill();}
- const hx=w*.07,hy=71,hw=w*.322,hh=36;ctx.strokeStyle=INK;ctx.lineWidth=1.5;ctx.beginPath();ctx.roundRect(hx,hy,hw,hh,18);ctx.stroke();
- ctx.fillStyle=INK;ctx.font="500 24px Arial,sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(key==="daily-planner"?"D A I L Y":key==="meeting-notes"?"M E E T I N G":"N O T E S",hx+hw/2,hy+hh/2+1);
+function draw(ctx,w,h,id,paperStyle="dotted",dark=false){
+ const key=normalize(id);const paperColor=dark?"#202833":PAPER,inkColor=dark?"#f8fafc":INK,ruleColor=dark?"#64748b":RULE;
+ ctx.save();ctx.fillStyle=paperColor;ctx.fillRect(0,0,w,h);
+ const left=w*.07,right=w*.93,top=160;ctx.fillStyle=ruleColor;ctx.strokeStyle=ruleColor;
+ if(paperStyle==="lined"){for(let y=top;y<h-h*.065;y+=40){ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(right,y);ctx.stroke();}}
+ else if(paperStyle==="dotted"){for(let y=top;y<h-h*.065;y+=20)for(let x=left;x<=right;x+=20){ctx.beginPath();ctx.arc(x,y,.75,0,Math.PI*2);ctx.fill();}}
+ else if(paperStyle==="grid"){for(let y=top;y<h-h*.065;y+=24){ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(right,y);ctx.stroke();}for(let x=left;x<=right;x+=24){ctx.beginPath();ctx.moveTo(x,top);ctx.lineTo(x,h-h*.065);ctx.stroke();}}
+ const hx=w*.07,hy=71,hw=w*.322,hh=36;ctx.strokeStyle=inkColor;ctx.lineWidth=1.5;ctx.beginPath();ctx.roundRect(hx,hy,hw,hh,18);ctx.stroke();
+ ctx.fillStyle=inkColor;ctx.font="500 24px Arial,sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(key==="daily-planner"?"D A I L Y":key==="meeting-notes"?"M E E T I N G":"N O T E S",hx+hw/2,hy+hh/2+1);
  ctx.font="22px Arial,sans-serif";ctx.textAlign="left";ctx.fillText("date",w*.615,hy+hh/2);ctx.setLineDash([1,2]);ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(w*.685,hy+hh/2+8);ctx.lineTo(w*.93,hy+hh/2+8);ctx.stroke();ctx.setLineDash([]);
  if(key==="daily-planner"||key==="meeting-notes"){
   const sx=w*.07,ex=w*.93,contentW=ex-sx,scale=w/720;
-  function label(x,y,width,text){ctx.fillStyle="#eeeae3";ctx.beginPath();ctx.roundRect(x,y,width,25*scale,7*scale);ctx.fill();ctx.fillStyle=INK;ctx.font=(14*scale)+"px Arial";ctx.textAlign="left";ctx.fillText(text,x+9*scale,y+17*scale);}
+  function label(x,y,width,text){ctx.fillStyle=dark?"#303b49":"#eeeae3";ctx.beginPath();ctx.roundRect(x,y,width,25*scale,7*scale);ctx.fill();ctx.fillStyle=inkColor;ctx.font=(14*scale)+"px Arial";ctx.textAlign="left";ctx.fillText(text,x+9*scale,y+17*scale);}
   function checks(x,y,width,n,gap){ctx.strokeStyle=INK;ctx.lineWidth=1;for(let i=0;i<n;i++){ctx.beginPath();ctx.roundRect(x,y+i*gap,11*scale,11*scale,2*scale);ctx.stroke();ctx.setLineDash([1,2]);ctx.beginPath();ctx.moveTo(x+20*scale,y+9*scale+i*gap);ctx.lineTo(x+width,y+9*scale+i*gap);ctx.stroke();ctx.setLineDash([]);}}
   if(key==="daily-planner"){
    const gap=22*scale,mid=sx+contentW*.49;label(sx,181*scale,contentW*.45,"Priorities");checks(sx+5*scale,216*scale,mid-sx-12*scale,3,gap);label(sx,300*scale,contentW*.45,"To Do");checks(sx+5*scale,335*scale,mid-sx-12*scale,4,gap);
-   ctx.strokeStyle="#b8b0a4";ctx.beginPath();ctx.moveTo(mid,181*scale);ctx.lineTo(mid,640*scale);ctx.stroke();label(mid+10*scale,181*scale,ex-mid-10*scale,"Schedule");
+   ctx.strokeStyle=dark?"#64748b":"#b8b0a4";ctx.beginPath();ctx.moveTo(mid,181*scale);ctx.lineTo(mid,640*scale);ctx.stroke();label(mid+10*scale,181*scale,ex-mid-10*scale,"Schedule");
    for(let hr=7;hr<=21;hr++){const y=(216+(hr-7)*25)*scale;ctx.fillStyle=INK;ctx.font=(12*scale)+"px Arial";ctx.textAlign="left";ctx.fillText(String(hr).padStart(2,"0")+":00",mid+12*scale,y+8*scale);ctx.setLineDash([1,2]);ctx.beginPath();ctx.moveTo(mid+58*scale,y+9*scale);ctx.lineTo(ex-5*scale,y+9*scale);ctx.stroke();ctx.setLineDash([]);}
    label(sx,650*scale,contentW,"Notes");ctx.setLineDash([1,2]);for(let y=690*scale;y<h-h*.065;y+=42*scale){ctx.beginPath();ctx.moveTo(sx,y);ctx.lineTo(ex,y);ctx.stroke();}ctx.setLineDash([]);
   }else{
