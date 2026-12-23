@@ -740,3 +740,30 @@ body.theme-dark .workspace{background:#111820!important;color:#f8fafc!important}
   overflow-wrap:anywhere!important;
   word-break:normal!important;
 }
+
+
+/* Clean note cards: page switching is handled by the workspace dial. */
+.note-tree-group{
+  margin:0 0 8px!important;
+  border:0!important;
+  border-radius:0!important;
+  border-bottom:1px solid var(--line)!important;
+  background:transparent!important;
+  overflow:visible!important;
+}
+.note-tree-parent{
+  display:grid!important;
+  grid-template-columns:22px minmax(0,1fr) auto!important;
+  gap:6px!important;
+  padding:10px 5px!important;
+  border:0!important;
+  border-radius:7px!important;
+  background:transparent!important;
+}
+.note-tree-parent.active{background:color-mix(in srgb,var(--accent) 10%,var(--surface))!important}
+.note-tree-children{padding:3px 5px 9px 28px!important;gap:7px!important}
+.tree-page-count{font-size:10px;color:var(--muted);padding:2px 0}
+.tree-add-page{width:100%;border:0!important;border-radius:5px!important;padding:7px 8px!important;background:color-mix(in srgb,var(--accent) 8%,var(--surface))!important;color:var(--ink)!important;font-size:10px!important}
+body.theme-dark .note-tree-group{background:transparent!important;border-bottom-color:var(--line)!important}
+body.theme-dark .note-tree-parent{background:transparent!important;color:var(--ink)!important}
+body.theme-dark .note-tree-parent.active{background:#293543!important}
