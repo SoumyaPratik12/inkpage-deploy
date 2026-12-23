@@ -34,7 +34,7 @@
   function scheduleSave(){ status.textContent = "Saving…"; clearTimeout(saveTimer); saveTimer = setTimeout(() => { const p=activePage(); if(p) p.updatedAt=Date.now(); persist(); renderList(); }, 450); }
   function snapshot(){ const p=activePage(); if(!p)return; undoStack.push(JSON.stringify({strokes:p.strokes,texts:p.texts,paper:p.paper,templateId:p.templateId||"basic-paper",pageSize:p.pageSize||"fit"})); if(undoStack.length>60)undoStack.shift(); redoStack=[]; updateHistoryButtons(); }
   function updateHistoryButtons(){ document.getElementById("undo").disabled=!undoStack.length; document.getElementById("redo").disabled=!redoStack.length; }
-  function noteGroups(){const map=new Map();pages.forEach(p=>{const key=p.noteId||"legacy";if(!map.has(key))map.set(key,{id:key,title:p.noteTitle||"My first note",pages:[]});map.get(key).pages.push(p);});return [...map.values()];}
+  function noteGroups(){const map=new Map();pages.forEach(p=>{const key=p.noteId||"legacy";if(!map.has(key))map.set(key,{id:key,title:p.noteTitle||"Untitled note",pages:[]});map.get(key).pages.push(p);});return [...map.values()];}
   function renderList(){
     pageList.replaceChildren();
     noteGroups().forEach(note=>{
@@ -47,8 +47,8 @@
       const selectNote=()=>{activeNoteId=note.id;if(!note.pages.some(p=>p.id===activeId))activeId=note.pages[0].id;renderList();renderPage();};
       toggle.addEventListener("click",()=>{if(note.id!==activeNoteId)selectNote();else{children.hidden=!children.hidden;toggle.textContent=children.hidden?"▸":"▾";}});name.addEventListener("click",selectNote);
       head.append(toggle,name,stamp);group.append(head);
-      note.pages.sort((a,b)=>(a.pageNumber||1)-(b.pageNumber||1)).forEach((p,i)=>{const b=document.createElement("button");b.type="button";b.className="tree-page"+(p.id===activeId?" active":"");b.textContent=p.title||("Page "+(i+1));b.addEventListener("click",()=>{activeNoteId=note.id;openPage(p.id);});children.append(b);});
-      const add=document.createElement("button");add.type="button";add.className="tree-add-page";add.textContent="+ New Page";add.addEventListener("click",()=>addPage(note.id));children.append(add);group.append(children);pageList.append(group);
+      const count=document.createElement("span");count.className="tree-page-count";count.textContent=note.pages.length+" pages";children.append(count);
+      const add=document.createElement("button");add.type="button";add.className="tree-add-page";add.textContent="+ New Page";add.setAttribute("aria-label","Add a page to "+note.title);add.addEventListener("click",()=>addPage(note.id));children.append(add);group.append(children);pageList.append(group);
     });
   }
   function addPage(key){const note=noteGroups().find(n=>n.id===key);if(!note)return;const number=Math.max(0,...note.pages.map(p=>p.pageNumber||0))+1;const p=blankPage("Page "+number);p.noteId=key;p.noteTitle=note.title;p.pageNumber=number;pages.push(p);activeNoteId=key;openPage(p.id);persist();}
