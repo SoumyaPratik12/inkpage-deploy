@@ -578,3 +578,16 @@ body.theme-dark #paper.paper.plain::before{background:none!important}
 body.theme-dark #paper.paper.lined::before{background:repeating-linear-gradient(to bottom,transparent 0,transparent 39px,#64748b 40px)!important}
 body.theme-dark #paper.paper.dotted::before{background-image:radial-gradient(circle,#94a3b8 .85px,transparent 1px)!important}
 body.theme-dark #paper.paper.grid::before{background-image:linear-gradient(to right,#64748b 1px,transparent 1px),linear-gradient(to bottom,#64748b 1px,transparent 1px)!important}
+
+
+/* Horizontal wheel-rotatable note carousel */
+.layout{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto 1fr!important}
+.sidebar{min-width:0;min-height:76px;max-height:104px;flex-direction:row!important;align-items:center;gap:18px;padding:12px clamp(14px,2vw,30px)!important;border-right:0!important;border-bottom:1px solid var(--line)!important}
+.sidebar-heading{flex:0 0 auto;padding:0!important;min-width:112px}
+.page-list{display:flex!important;flex:1 1 auto;min-width:0;gap:8px!important;overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x mandatory;scrollbar-width:thin;overscroll-behavior-x:contain;padding:5px 2px 9px}
+.page-item{flex:0 0 148px;width:148px;min-width:148px;scroll-snap-align:center;padding:9px 11px!important;border:1px solid var(--line)!important;background:var(--surface)!important;color:var(--ink)!important}
+.page-item strong{font-size:12px!important}.page-item.active{background:color-mix(in srgb,var(--accent) 13%,var(--surface))!important;border-color:var(--accent)!important}.sidebar-note{display:none!important}
+body.theme-dark .sidebar{background:var(--surface-soft)!important}body.theme-dark .page-item{background:#202832!important;border-color:#3b4653!important;color:#f8fafc!important}body.theme-dark .page-item.active{background:#354354!important;border-color:#a8b9ce!important}
+@media(max-width:720px){.sidebar{min-height:72px;max-height:90px;gap:8px;padding:8px 12px!important}.sidebar-heading{min-width:88px;font-size:9px!important;letter-spacing:1px!important}.page-item{flex-basis:132px;min-width:132px;width:132px}.workspace{padding-top:22px}}
+/* Only the selected paper option paints page guides; template sections never add a second rule layer. */
+#paper.paper .template-writing-lines{background:none!important;opacity:1!important}#paper.paper>.template-layer,#paper.paper .template-content{background:none!important;background-image:none!important}
