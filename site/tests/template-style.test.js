@@ -106,3 +106,13 @@ test("sidebar repairs starter labels and exposes note and current-page deletion"
  assert.match(app,/Delete current page/);
  assert.match(app,/Delete note/);
 });
+
+test("main workspace no longer renders the rotary page dial",()=>{
+ const html=fs.readFileSync(path.join(__dirname,"..","index.html"),"utf8");
+ assert.doesNotMatch(html,/page-dial|dial-face|dial-readout/);
+});
+test("legacy starter note names are migrated to distinct Untitled note titles",()=>{
+ const app=fs.readFileSync(path.join(__dirname,"..","app.js"),"utf8");
+ assert.match(app,/Untitled note · /);
+ assert.match(app,/note\.pages\.forEach\(p => \{ p\.noteTitle = title; \}\)/);
+});
