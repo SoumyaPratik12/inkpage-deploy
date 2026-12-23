@@ -23,10 +23,11 @@
   function activePage(){ return pages.find(p => p.id === activeId) || null; }
   function blankPage(title){ return {id:id(),title:title || "Untitled page",paper:"plain",templateId:"basic-paper",pageSize:"fit",strokes:[],texts:[],updatedAt:Date.now()}; }
   function migrateLegacyPages(){
+    const pending=pages.filter(p=>!p.noteId),groups=new Map();
     pending.forEach(p=>{const raw=String(p.title||"Untitled note");const m=raw.match(/^(.*?)(?:\s*[·-]\s*|\s+)(0?[1-9]|10)$/);const title=m?m[1].trim():raw;const key=m?"group:"+title:"single:"+p.id;if(!groups.has(key))groups.set(key,{id:"n_"+Math.random().toString(36).slice(2,9),title,items:[]});groups.get(key).items.push({p,index:m?Number(m[2]):1});});
-    pending.forEach(p=>{const raw=String(p.title||"Untitled note");const m=raw.match(/^(.*?)(?:\\s*[·-]\\s*|\\s+)(0?[1-9]|10)$/);const title=m?m[1].trim():raw;const key=m?"group:"+title:"single:"+p.id;if(!groups.has(key))groups.set(key,{id:"n_"+Math.random().toString(36).slice(2,9),title,items:[]});groups.get(key).items.push({p,index:m?Number(m[2]):1});});
-    groups.forEach(g=>{g.items.sort((a,b)=>a.index-b.index);g.items.forEach((entry,i)=>{entry.p.noteId=g.id;entry.p.noteTitle=g.title;entry.p.pageNumber=i+1;entry.p.title="Page "+(i+1);});const existing=g.items.length;for(let i=existing+1;i<=10;i++){const p=blankPage("Page "+i);p.noteId=g.id;p.noteTitle=g.title;p.pageNumber=i;pages.push(p);}});
-    if(pages.length){activeNoteId=pages[0].noteId;activeId=pages[0].id;}if(pending.length)persist();
+    groups.forEach(g=>{g.items.sort((a,b)=>a.index-b.index);g.items.forEach((entry,i)=>{entry.p.noteId=g.id;entry.p.noteTitle=g.title;entry.p.pageNumber=i+1;entry.p.title="Page "+(i+1);});for(let i=g.items.length+1;i<=10;i++){const p=blankPage("Page "+i);p.noteId=g.id;p.noteTitle=g.title;p.pageNumber=i;pages.push(p);}});
+    if(pages.length){activeNoteId=pages[0].noteId;activeId=pages[0].id;}
+    if(pending.length)persist();
   }
   migrateLegacyPages();
   function persist(){ try { localStorage.setItem(STORAGE_KEY, JSON.stringify(pages)); status.textContent = "All changes saved"; } catch { status.textContent = "Storage full — export your page"; } }
