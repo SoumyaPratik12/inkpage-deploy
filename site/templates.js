@@ -20,7 +20,7 @@ function addHeader(layer,key){
 function apply(paper,id){
  const key=normalize(id);paper.dataset.template=key;
  paper.style.setProperty("--template-paper",PAPER);paper.style.setProperty("--template-ink",INK);paper.style.setProperty("--template-rule",RULE);
- let layer=paper.querySelector(".template-layer");if(!layer){layer=node("div","template-layer");paper.prepend(layer);}layer.replaceChildren();addHeader(layer,key);
+ let layer=paper.querySelector(".template-layer");if(!layer){layer=node("div","template-layer");paper.prepend(layer);}layer.replaceChildren();
  if(key==="daily-planner"){
   const body=node("div","template-content template-daily"),columns=node("div","template-daily-columns"),left=node("div","template-daily-left"),right=node("div","template-daily-right");
   const priorities=section("Priorities");priorities.append(checklist(3));
