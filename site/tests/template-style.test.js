@@ -48,3 +48,13 @@ test("template sections do not draw a second paper-guide layer",()=>{const css=f
 test("template dropdown exposes all four named templates while paper defaults to Plain",()=>{const html=fs.readFileSync(path.join(__dirname,"..","index.html"),"utf8");const app=fs.readFileSync(path.join(__dirname,"..","app.js"),"utf8");const select=html.match(/<select id="page-template"[\s\S]*?<\/select>/)?.[0]||"";for(const label of ["Basic","Minimal","Meeting","Daily"])assert.match(select,new RegExp(">"+label+"<"));assert.match(html,/<select id="paper-style"[\s\S]*?<option value="plain">Plain<\/option>/);assert.doesNotMatch(app,/activePage\(\)\.templateId="basic-paper"/);});
 
 test("Minimal, Daily and Meeting templates never paint duplicate horizontal writing guides",()=>{assert.match(css,/#paper\\.paper \\.template-writing-lines\\{display:none!important;background:none!important/);assert.match(css,/#paper\\.paper \\.template-line\\{border-bottom:0!important/);assert.match(css,/#paper\\.paper \\.template-schedule-row::after/);});
+
+test("template-specific CSS cannot leak guides over the selected paper format",()=>{
+ const tail=css.slice(css.lastIndexOf("/* Single source of truth for paper guides."));
+ assert.match(tail,/#paper\\.paper\\.plain[\\s\\S]*?background-image:none!important/);
+ assert.match(tail,/#paper\\.paper\\.lined[\\s\\S]*?repeating-linear-gradient/);
+ assert.match(tail,/#paper\\.paper\\.dotted[\\s\\S]*?radial-gradient/);
+ assert.match(tail,/#paper\\.paper\\.grid[\\s\\S]*?linear-gradient/);
+ assert.match(tail,/overflow:hidden!important/);
+ assert.match(tail,/\.template-writing-lines\\{display:none!important/);
+});
