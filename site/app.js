@@ -60,8 +60,8 @@
   const handwriting=window.InkPageHandwriting;
   const textLayout=window.InkPageTextLayout;
   const templates=window.InkPageTemplates;
-  function textLineHeight(p,t){return textLayout.metrics("template",t.size||20).lineHeight+"px";}
-  function snapTextPosition(pt,p,size){return textLayout.place("template",pt.x,pt.y,size);}
+  function textLineHeight(p,t){return textLayout.metrics(p.paper||"plain",t.size||20).lineHeight+"px";}
+  function snapTextPosition(pt,p,size){return textLayout.place(p.paper||"plain",pt.x,pt.y,size);}
   function renderTexts(){
     textLayer.innerHTML="";
     const p=activePage(); if(!p)return;
