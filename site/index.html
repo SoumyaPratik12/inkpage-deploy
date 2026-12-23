@@ -12,13 +12,13 @@
     <a class="brand" href="#" aria-label="InkPage home"><span class="brand-mark">i</span> inkpage</a>
     <div class="top-actions">
       <span id="save-status" class="save-status" role="status">All changes saved</span>
-      <button id="new-page" class="button button-dark">＋ New page</button>
+      <button id="new-page" class="button button-dark">＋ New Note</button>
     </div>
   </header>
 
   <main class="layout">
     <aside class="sidebar">
-      <div class="sidebar-heading"><span>YOUR PAGES</span><button id="sidebar-new" class="icon-button" aria-label="Create page">＋</button></div>
+      <div class="sidebar-heading"><span>YOUR NOTE</span><button id="sidebar-new" class="icon-button" aria-label="Create page">＋</button></div>
       <div id="page-list" class="page-list"></div>
       <p class="sidebar-note">Your pages are saved in this browser.</p>
     </aside>
@@ -67,9 +67,9 @@
 
   <dialog id="page-dialog" class="page-dialog">
     <form method="dialog" id="page-form">
-      <p class="eyebrow">NEW PAGE</p><h2>Give this page a name</h2>
-      <input id="page-title-input" maxlength="80" placeholder="Untitled page" autocomplete="off">
-      <div class="dialog-actions"><button class="button button-light" value="cancel">Cancel</button><button id="create-page" class="button button-dark" value="create">Create page</button></div>
+      <p class="eyebrow">NEW NOTE</p><h2>Name your note</h2>
+      <input id="page-title-input" maxlength="80" placeholder="New Page" autocomplete="off">
+      <div class="dialog-actions"><button class="button button-light" value="cancel">Cancel</button><button id="create-page" class="button button-dark" value="create">Create note</button></div>
     </form>
   </dialog>
   <script src="text-layout.js"></script>
