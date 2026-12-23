@@ -535,3 +535,23 @@ body.tool-select .text-block:active{cursor:grabbing!important}
  #paper.paper .template-meeting-meta{grid-template-columns:1fr 1fr}
  #paper.paper .template-meta-label{font-size:9px}
 }
+
+/* Header date: compact field with readable typography, matching reference proportions. */
+#paper.paper .template-note-date{
+  width:auto!important;max-width:34%!important;flex:0 1 34%!important;
+  gap:9px!important;font:600 20px/1.15 Arial,sans-serif!important;
+  letter-spacing:2px!important;white-space:nowrap!important;
+}
+#paper.paper .template-note-date-label{font-size:20px!important;font-weight:500!important}
+#paper.paper .template-note-date-line{
+  flex:0 1 185px!important;width:185px!important;max-width:185px!important;
+  height:21px!important;font:12px/1.2 Arial,sans-serif!important;
+  letter-spacing:0!important;overflow:hidden!important;text-overflow:clip!important;
+}
+#paper.paper .template-note-pill{font-size:25px!important;letter-spacing:7px!important}
+@media(max-width:650px){
+ #paper.paper .template-note-date{font-size:15px!important;gap:6px!important;max-width:42%!important}
+ #paper.paper .template-note-date-label{font-size:15px!important}
+ #paper.paper .template-note-date-line{width:110px!important;max-width:110px!important;flex-basis:110px!important;font-size:10px!important}
+ #paper.paper .template-note-pill{font-size:17px!important;letter-spacing:4px!important}
+}
