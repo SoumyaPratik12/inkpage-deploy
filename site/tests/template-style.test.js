@@ -96,3 +96,21 @@ test("sidebar shows note-title cards without a vertical page list and keeps Add 
  assert.match(css,/\.tree-add-page\{/);
  assert.match(css,/\.page-dial\{/);
 });
+
+
+test("sidebar repairs starter labels and exposes note and current-page deletion",()=>{
+ const app=fs.readFileSync(path.join(__dirname,"..","app.js"),"utf8");
+ assert.match(app,/let activeNoteId = pages\.find\(p => p\.id === activeId\)\?\.noteId \|\| null/);
+ assert.match(app,/\["My first page", "Page"\]/);
+ assert.match(app,/function deletePageFromNote\(/);
+ assert.match(app,/function deleteNoteGroup\(/);
+ assert.match(app,/Delete current page/);
+ assert.match(app,/Delete note/);
+});
+test("page dial supports drag, wheel and keyboard navigation",()=>{
+ const app=fs.readFileSync(path.join(__dirname,"..","app.js"),"utf8");
+ assert.match(app,/dial\.addEventListener\("pointerdown"/);
+ assert.match(app,/dial\.addEventListener\("pointermove"/);
+ assert.match(app,/dial\.addEventListener\("wheel"/);
+ assert.match(app,/dial\.addEventListener\("keydown"/);
+});
