@@ -14,7 +14,7 @@ test("every template and theme uses the exact shared reference page geometry",()
 });
 test("all templates use the same NOTES and date header",()=>{
  assert.ok(source.includes('key==="daily-planner"?"DAILY":key==="meeting-notes"?"MEETING":"NOTES"'));
- assert.ok(source.includes('label.textContent="date"'));
+ assert.ok(source.includes('label=node("span","template-note-date-label","date")'));
  assert.doesNotMatch(source,/insertAdjacentHTML|template-fields|template-section-label/);
 });
 test("theme and paper selectors cannot override the reference page",()=>{
