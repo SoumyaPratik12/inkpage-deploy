@@ -28,3 +28,12 @@ test("fit workspace uses portrait reference proportions and suppresses legacy pa
   assert.match(css,/#paper\.paper\{[\s\S]*?background-image:none!important/);
   assert.match(css,/#paper\.paper::before\{[\s\S]*?left:7%!important;[\s\S]*?right:7%!important/);
 });
+
+test("daily and meeting templates render their dedicated sections",()=>{
+ assert.match(source,/Priorities/);
+ assert.match(source,/Schedule/);
+ assert.match(source,/Discussion \/ Notes/);
+ assert.match(source,/Action Items/);
+ assert.match(css,/\.template-daily-columns/);
+ assert.match(css,/\.template-meeting-meta/);
+});
