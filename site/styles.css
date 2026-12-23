@@ -555,3 +555,26 @@ body.tool-select .text-block:active{cursor:grabbing!important}
  #paper.paper .template-note-date-line{width:110px!important;max-width:110px!important;flex-basis:110px!important;font-size:10px!important}
  #paper.paper .template-note-pill{font-size:17px!important;letter-spacing:4px!important}
 }
+
+/* Paper patterns are kept beneath both ink and selectable typed text. */
+#paper.paper{background-color:var(--paper,#fff)!important;background-image:none!important}
+#paper.paper::before{z-index:0!important;left:7%!important;right:7%!important;top:160px!important;bottom:6.5%!important;background-image:none!important;background-size:auto!important}
+#paper.paper.plain::before{background:none!important}
+#paper.paper.lined::before{background:repeating-linear-gradient(to bottom,transparent 0,transparent 39px,var(--rule,#d9e0df) 40px)!important;background-size:100% 40px!important}
+#paper.paper.dotted::before{background-image:radial-gradient(circle,var(--rule,#777) .85px,transparent 1px)!important;background-size:20px 20px!important}
+#paper.paper.grid::before{background-image:linear-gradient(to right,var(--rule,#dfe2dc) 1px,transparent 1px),linear-gradient(to bottom,var(--rule,#dfe2dc) 1px,transparent 1px)!important;background-size:24px 24px!important}
+#paper.paper>.template-layer{z-index:2!important}
+#paper.paper>.text-layer{z-index:4!important;user-select:text!important;-webkit-user-select:text!important}
+#paper.paper .text-block{background:transparent!important;background-color:transparent!important;color:var(--ink,#171717)!important;user-select:text!important;-webkit-user-select:text!important;pointer-events:auto!important}
+#paper.paper .text-block:focus{background:transparent!important}
+body.theme-dark{--paper:#202833;--ink:#f8fafc;--rule:#64748b;--accent:#c4a7e7;background:#111820;color:#f8fafc}
+body.theme-dark #paper.paper{background-color:#202833!important;--template-paper:#202833;--template-ink:#f8fafc;--template-rule:#64748b}
+body.theme-dark #paper.paper .template-note-header,body.theme-dark #paper.paper .template-note-pill,body.theme-dark #paper.paper .template-note-date,body.theme-dark #paper.paper .template-note-date-label,body.theme-dark #paper.paper .template-note-date-line,body.theme-dark #paper.paper .template-content,body.theme-dark #paper.paper .template-section-title,body.theme-dark #paper.paper .template-meta-label,body.theme-dark #paper.paper .template-time,body.theme-dark #paper.paper .template-action-head span{color:#f8fafc!important}
+body.theme-dark #paper.paper .template-note-pill{border-color:#f8fafc!important}
+body.theme-dark #paper.paper .template-section-title,body.theme-dark #paper.paper .template-action-head span{background:#303b49!important}
+body.theme-dark #paper.paper .template-checkbox{border-color:#f8fafc!important}
+body.theme-dark #paper.paper .text-block{color:#f8fafc!important}
+body.theme-dark #paper.paper.plain::before{background:none!important}
+body.theme-dark #paper.paper.lined::before{background:repeating-linear-gradient(to bottom,transparent 0,transparent 39px,#64748b 40px)!important}
+body.theme-dark #paper.paper.dotted::before{background-image:radial-gradient(circle,#94a3b8 .85px,transparent 1px)!important}
+body.theme-dark #paper.paper.grid::before{background-image:linear-gradient(to right,#64748b 1px,transparent 1px),linear-gradient(to bottom,#64748b 1px,transparent 1px)!important}
