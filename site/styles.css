@@ -654,3 +654,49 @@ body.theme-dark .workspace{background:#111820!important;color:#f8fafc!important}
 #paper.paper .template-line{border:0!important;border-bottom:0!important}
 #paper.paper .template-schedule-row::before,#paper.paper .template-schedule-row::after,
 #paper.paper .template-meta-row::before,#paper.paper .template-meta-row::after{content:none!important;display:none!important}
+
+
+/* Final guide-layer isolation: template IDs are layout-only, never paper backgrounds.
+   The selected paper class is the sole source of ruled/dotted/grid pixels. */
+#paper.paper[data-template]{
+  background-image:none!important;
+  background-repeat:no-repeat!important;
+  background-clip:padding-box!important;
+}
+#paper.paper[data-template].plain{background-image:none!important}
+#paper.paper[data-template].lined{
+  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 39px,var(--rule,#d9e0df) 39px,var(--rule,#d9e0df) 40px)!important;
+  background-size:100% 40px!important;
+  background-repeat:repeat!important;
+}
+#paper.paper[data-template].dotted{
+  background-image:radial-gradient(circle,var(--rule,#c9cec7) .8px,transparent .9px)!important;
+  background-size:20px 20px!important;
+  background-repeat:repeat!important;
+}
+#paper.paper[data-template].grid{
+  background-image:linear-gradient(to right,var(--rule,#dfe2dc) 1px,transparent 1px),linear-gradient(to bottom,var(--rule,#dfe2dc) 1px,transparent 1px)!important;
+  background-size:24px 24px!important;
+  background-repeat:repeat!important;
+}
+#paper.paper[data-template]>.template-layer,
+#paper.paper[data-template] .template-writing-lines,
+#paper.paper[data-template] .template-line,
+#paper.paper[data-template] .template-schedule-row,
+#paper.paper[data-template] .template-meta-row{
+  display:none!important;
+  background:none!important;
+  background-image:none!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+#paper.paper[data-template] .template-layer::before,
+#paper.paper[data-template] .template-layer::after,
+#paper.paper[data-template] .template-schedule-row::before,
+#paper.paper[data-template] .template-schedule-row::after,
+#paper.paper[data-template] .template-meta-row::before,
+#paper.paper[data-template] .template-meta-row::after{
+  content:none!important;
+  display:none!important;
+  background:none!important;
+}
