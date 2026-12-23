@@ -83,3 +83,16 @@ test("canvas and text input remain interactive across the full blank page",()=>{
  assert.match(css,/#paper\\.paper > #text-layer,[\\s\\S]*?pointer-events:none!important/);
  assert.match(css,/#paper\\.paper > \\.text-layer > \\.text-block[\\s\\S]*?pointer-events:auto!important/);
 });
+
+
+test("sidebar shows note-title cards without a vertical page list and keeps Add Page",()=>{
+ const app=fs.readFileSync(path.join(__dirname,"..","app.js"),"utf8");
+ const css=fs.readFileSync(path.join(__dirname,"..","styles.css"),"utf8");
+ assert.match(app,/title:p\.noteTitle\|\|"Untitled note"/);
+ assert.match(app,/tree-page-count/);
+ assert.match(app,/add\.textContent="\+ New Page"/);
+ assert.doesNotMatch(app,/note\.pages\.sort\([\s\S]*?children\.append\(b\)/);
+ assert.match(css,/\.note-tree-group\{[\s\S]*?border:0!important/);
+ assert.match(css,/\.tree-add-page\{/);
+ assert.match(css,/\.page-dial\{/);
+});
