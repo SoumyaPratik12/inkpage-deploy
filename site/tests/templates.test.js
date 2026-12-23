@@ -49,3 +49,7 @@ test("template text baselines align with the shared 42px dotted guides", () => {
     assert.equal(baseline, 160 + line * 42);
   }
 });
+
+test("new pages default to Plain and new notes create ten pages",()=>{const app=fs.readFileSync(path.join(__dirname,"..","app.js"),"utf8");assert.match(app,/paper:"plain"/);assert.match(app,/Array\.from\(\{length:10\}/);assert.match(app,/pages\.length<10/);});
+test("paper selector changes are applied immediately",()=>{const app=fs.readFileSync(path.join(__dirname,"..","app.js"),"utf8");assert.match(app,/getElementById\("paper-style"\)\.addEventListener\("change"/);});
+test("recognised handwriting uses a cursive font",()=>{const app=fs.readFileSync(path.join(__dirname,"..","app.js"),"utf8");assert.match(app,/Segoe Script, Comic Sans MS, cursive/);});
