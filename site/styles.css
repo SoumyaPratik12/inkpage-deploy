@@ -767,3 +767,13 @@ body.theme-dark .workspace{background:#111820!important;color:#f8fafc!important}
 body.theme-dark .note-tree-group{background:transparent!important;border-bottom-color:var(--line)!important}
 body.theme-dark .note-tree-parent{background:transparent!important;color:var(--ink)!important}
 body.theme-dark .note-tree-parent.active{background:#293543!important}
+
+
+/* Sidebar note actions remain compact and never compete with the page dial. */
+.tree-note-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px;padding-top:6px;border-top:1px solid var(--line)}
+.tree-delete-action{border:0;border-radius:5px;padding:6px 8px;background:transparent;color:var(--muted);font-size:10px;cursor:pointer}
+.tree-delete-action:hover:not(:disabled){background:color-mix(in srgb,var(--accent) 10%,var(--surface));color:var(--ink)}
+.tree-delete-action:disabled{opacity:.38;cursor:not-allowed}
+.tree-delete-action.danger{margin-left:auto;color:#b44c4c}
+.tree-delete-action.danger:hover{background:#b44c4c18;color:#b44c4c}
+.dial-face{user-select:none;-webkit-user-select:none}
