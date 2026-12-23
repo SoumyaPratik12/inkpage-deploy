@@ -608,3 +608,8 @@ body.theme-dark .sidebar{background:var(--surface-soft)!important}body.theme-dar
 body.theme-dark .workspace{background:#111820!important;color:#f8fafc!important}body.theme-dark .sidebar{background:#171e27!important}body.theme-dark .note-tree-group,body.theme-dark .note-tree-parent,body.theme-dark .dial-face,body.theme-dark .page-dial>button{background:#202833!important;color:#f8fafc!important;border-color:#465364!important}
 #paper.paper{height:84vh!important;min-height:900px!important;aspect-ratio:auto!important;width:min(100%,720px)!important}#paper.paper .template-layer{display:none!important}#paper.paper .text-layer{user-select:text!important;-webkit-user-select:text!important}#paper.paper .text-block{user-select:text!important;-webkit-user-select:text!important}
 @media(max-width:720px){.layout{grid-template-columns:1fr!important}.sidebar{min-height:140px!important;max-height:240px!important;border-right:0!important;border-bottom:1px solid var(--line)!important}.page-list{max-height:170px!important}.workspace{padding:20px 12px!important}}
+
+/* Prevent duplicate template guide strokes: the selected paper format is the sole writing-guide layer. */
+#paper.paper .template-writing-lines{display:none!important;background:none!important;background-image:none!important;border:0!important;box-shadow:none!important;}
+#paper.paper .template-line{border-bottom:0!important;background:none!important;box-shadow:none!important;}
+#paper.paper .template-schedule-row::after,#paper.paper .template-meta-row::after{content:none!important;display:none!important;}
