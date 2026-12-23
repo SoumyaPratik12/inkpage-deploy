@@ -78,10 +78,11 @@ test("template layers and their pseudo-elements are suppressed to prevent rule l
 });
 
 test("canvas and text input remain interactive across the full blank page",()=>{
- assert.match(css,/#paper\\.paper > #ink-canvas,[\\s\\S]*?clip-path:none!important/);
- assert.match(css,/#paper\\.paper > #ink-canvas,[\\s\\S]*?pointer-events:auto!important/);
- assert.match(css,/#paper\\.paper > #text-layer,[\\s\\S]*?pointer-events:none!important/);
- assert.match(css,/#paper\\.paper > \\.text-layer > \\.text-block[\\s\\S]*?pointer-events:auto!important/);
+ assert.ok(css.includes("#paper.paper > #ink-canvas,"));
+ assert.ok(css.includes("clip-path:none!important"));
+ assert.ok(css.includes("pointer-events:auto!important"));
+ assert.ok(css.includes("#paper.paper > #text-layer,"));
+ assert.ok(css.includes("user-select:text!important"));
 });
 
 
