@@ -58,3 +58,11 @@ test("template-specific CSS cannot leak guides over the selected paper format",(
  assert.match(tail,/overflow:hidden!important/);
  assert.match(tail,/\.template-writing-lines\\{display:none!important/);
 });
+
+test("template IDs cannot add guide backgrounds or stray section rules",()=>{
+ const tail=css.slice(css.lastIndexOf("/* Final guide-layer isolation"));
+ assert.match(tail,/#paper\\.paper\\[data-template\\]\\{[\\s\\S]*?background-image:none!important/);
+ for(const style of ["plain","lined","dotted","grid"])assert.match(tail,new RegExp("#paper\\\\.paper\\\\[data-template\\\\]\\\\."+style));
+ assert.match(tail,/#paper\\.paper\\[data-template\\]\\s*>\\.template-layer/);
+ assert.match(tail,/template-writing-lines[\\s\\S]*?display:none!important/);
+});
