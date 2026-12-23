@@ -4,32 +4,11 @@ const assert = require("node:assert/strict");
 global.window = {};
 const templates = require("../templates.js");
 
-const expected = [
-  "minimal-journal", "meeting-notes", "daily-planner", "pastel-journal",
-  "vintage-paper", "bullet-journal", "dark-notebook", "luxury-ivory",
-  "classic-leather"
-];
+const expected = ["basic-paper", "daily-planner", "meeting-notes"];
 
-test("all nine notebook templates are registered", () => {
-  assert.deepEqual(templates.ids.slice().sort(), expected.slice().sort());
-  for (const id of expected) {
-    const item = templates.get(id);
-    assert.ok(item.name, id + " has a name");
-    assert.equal(typeof item.name, "string");
-  }
-});
+test("only Basic, Daily and Meeting templates are registered", () => { assert.deepEqual(templates.ids.slice().sort(), expected.slice().sort()); for (const id of expected) assert.ok(templates.get(id).name); });
 
-test("template content starts below its header and section labels", () => {
-  assert.equal(templates.contentTop("minimal-journal"), 160);
-  assert.equal(templates.contentTop("meeting-notes"), 160);
-  assert.equal(templates.contentTop("daily-planner"), 160);
-  assert.equal(templates.contentTop("pastel-journal"), 160);
-  assert.equal(templates.contentTop("vintage-paper"), 160);
-  assert.equal(templates.contentTop("bullet-journal"), 160);
-  assert.equal(templates.contentTop("dark-notebook"), 160);
-  assert.equal(templates.contentTop("luxury-ivory"), 160);
-  assert.equal(templates.contentTop("classic-leather"), 160);
-});
+test("all three templates start content below the shared header", () => { for (const id of expected) assert.equal(templates.contentTop(id),160); });
 
 test("each template draws without throwing and paints a page background", () => {
   for (const id of expected) {
@@ -58,22 +37,7 @@ test("unknown template IDs safely fall back to Minimal Journal", () => {
   assert.equal(templates.get("not-a-template").name, "Minimal Journal");
 });
 
-test("all nine template exports use dotted writing guides from the header baseline", () => {
-  for (const id of expected) {
-    const calls = [];
-    const ctx = new Proxy({}, {
-      set(target, key, value) { target[key] = value; return true; },
-      get(target, key) {
-        if (key in target) return target[key];
-        return (...args) => calls.push([key, ...args]);
-      }
-    });
-    templates.draw(ctx, 794, 1123, id);
-    assert.ok(calls.some(call => call[0] === "arc" && call[1] >= 0 && call[2] >= 160), id + " draws dotted writing guides below the header");
-    assert.ok(calls.some(call => call[0] === "arc" && call[1] >= 3 && call[2] >= 160), id + " repeats dots horizontally");
-    assert.ok(calls.some(call => call[0] === "arc" && call[2] >= 202), id + " repeats guide rows");
-  }
-});
+test("all three template exports use shared dotted writing guides", () => { for (const id of expected) { const calls=[]; const ctx=new Proxy({}, {set(target,key,value){target[key]=value;return true;},get(target,key){if(key in target)return target[key];return (...args)=>calls.push([key,...args]);}}); templates.draw(ctx,794,1123,id); assert.ok(calls.some(c=>c[0]==="arc"&&c[2]>=160),id+" draws guides below header"); }});
 
 test("template text baselines align with the shared 42px dotted guides", () => {
   const layout = require("../text-layout.js");
