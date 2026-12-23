@@ -613,3 +613,44 @@ body.theme-dark .workspace{background:#111820!important;color:#f8fafc!important}
 #paper.paper .template-writing-lines{display:none!important;background:none!important;background-image:none!important;border:0!important;box-shadow:none!important;}
 #paper.paper .template-line{border-bottom:0!important;background:none!important;box-shadow:none!important;}
 #paper.paper .template-schedule-row::after,#paper.paper .template-meta-row::after{content:none!important;display:none!important;}
+
+
+/* Single source of truth for paper guides. Template IDs never paint their own background. */
+#paper.paper,
+#paper.paper[data-template]{
+  background-repeat:repeat!important;
+  background-position:0 0!important;
+  background-clip:padding-box!important;
+  overflow:hidden!important;
+  isolation:isolate!important;
+}
+#paper.paper.plain,
+#paper.paper[data-template].plain{
+  background-image:none!important;
+}
+#paper.paper.lined,
+#paper.paper[data-template].lined{
+  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 39px,var(--rule,#d9e0df) 39px,var(--rule,#d9e0df) 40px)!important;
+  background-size:100% 40px!important;
+}
+#paper.paper.dotted,
+#paper.paper[data-template].dotted{
+  background-image:radial-gradient(circle,var(--rule,#c9cec7) .8px,transparent .9px)!important;
+  background-size:20px 20px!important;
+}
+#paper.paper.grid,
+#paper.paper[data-template].grid{
+  background-image:linear-gradient(to right,var(--rule,#dfe2dc) 1px,transparent 1px),linear-gradient(to bottom,var(--rule,#dfe2dc) 1px,transparent 1px)!important;
+  background-size:24px 24px!important;
+}
+#paper.paper::before,#paper.paper::after{content:none!important;display:none!important;background:none!important;box-shadow:none!important}
+#paper.paper .template-layer,
+#paper.paper .template-content,
+#paper.paper .template-writing-lines,
+#paper.paper .template-line,
+#paper.paper .template-schedule-row,
+#paper.paper .template-meta-row{background:none!important;background-image:none!important;box-shadow:none!important}
+#paper.paper .template-writing-lines{display:none!important}
+#paper.paper .template-line{border:0!important;border-bottom:0!important}
+#paper.paper .template-schedule-row::before,#paper.paper .template-schedule-row::after,
+#paper.paper .template-meta-row::before,#paper.paper .template-meta-row::after{content:none!important;display:none!important}
