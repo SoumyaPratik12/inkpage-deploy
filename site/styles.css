@@ -700,3 +700,27 @@ body.theme-dark .workspace{background:#111820!important;color:#f8fafc!important}
   display:none!important;
   background:none!important;
 }
+
+
+/* Restore full-page input after removing the old template header mask.
+   The canvas must receive pointer events across the entire blank page. */
+#paper.paper > #ink-canvas,
+#paper.paper > canvas{
+  clip-path:none!important;
+  -webkit-clip-path:none!important;
+  pointer-events:auto!important;
+  z-index:1!important;
+}
+#paper.paper > #text-layer,
+#paper.paper > .text-layer{
+  inset:0!important;
+  z-index:2!important;
+  pointer-events:none!important;
+}
+#paper.paper > .text-layer > .text-block{
+  pointer-events:auto!important;
+  user-select:text!important;
+  -webkit-user-select:text!important;
+  touch-action:pan-y!important;
+}
+#paper.paper > .template-layer{display:none!important;pointer-events:none!important}
