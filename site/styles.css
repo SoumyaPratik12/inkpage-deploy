@@ -881,3 +881,8 @@ body.theme-dark .note-page-row.active{background:#35404d!important;color:#fff!im
 .note-page-row.active{background:color-mix(in srgb,var(--accent) 14%,var(--surface))!important;font-weight:600}
 .tree-add-page{margin-top:2px}
 .page-dial{display:none!important}
+
+/* Editable notebook title */
+#page-heading[contenteditable="true"]{cursor:text;border-radius:5px;outline:0;min-width:5ch}
+#page-heading[contenteditable="true"]:hover{background:color-mix(in srgb,var(--accent) 7%,transparent)}
+#page-heading[contenteditable="true"]:focus{background:color-mix(in srgb,var(--accent) 9%,transparent);box-shadow:0 2px 0 var(--accent);padding:2px 5px;margin-left:-5px}
