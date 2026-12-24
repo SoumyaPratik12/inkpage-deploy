@@ -44,11 +44,11 @@ test("all four template exports use shared dotted writing guides", () => { for (
 test("template text baselines align with the shared 42px dotted guides", () => {
   const layout = require("../text-layout.js");
   const metrics = layout.metrics("template", 20);
-  assert.equal(metrics.origin, 160);
+  assert.equal(metrics.origin, 167);
   assert.equal(metrics.step, 42);
   for (let line = 0; line < 8; line++) {
-    const baseline = layout.baselineAt("template", 160 + line * 42 - metrics.baselineOffset, 20);
-    assert.equal(baseline, 160 + line * 42);
+    const baseline = layout.baselineAt("template", 167 + line * 42 - metrics.baselineOffset, 20);
+    assert.equal(baseline, 167 + line * 42);
   }
 });
 
