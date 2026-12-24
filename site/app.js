@@ -171,6 +171,7 @@
       move.addEventListener("pointerdown",e=>startManipulation("move",e));
       resize.addEventListener("pointerdown",e=>startManipulation("resize",e));
       el.append(move,resize);textLayer.append(el);
+      const initial=textBoxBounds(t,el);t.x=initial.x;t.y=initial.y;t.width=initial.width;el.style.left=t.x+"px";el.style.top=t.y+"px";el.style.width=t.width+"px";
       // Keep legacy overlapping blocks readable without discarding their text.
       if(t.text.trim())placed.push({t,el});
     });
