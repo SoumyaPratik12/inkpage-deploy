@@ -976,3 +976,36 @@ body.tool-select #paper.paper > .text-layer > .text-block{cursor:text!important}
 #paper.paper .text-move-handle,#paper.paper .text-resize-handle{display:none!important}
 
 body.tool-text #paper.paper > #text-layer{pointer-events:auto!important}
+
+
+/* Notebook guide system: visible 42px grid, with a clean header zone. */
+#paper.paper{--rule:#b7b2a8!important;background-color:#fff!important}
+#paper.paper.plain{background-image:none!important}
+#paper.paper.lined{
+  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 40px,#b7b2a8 40px,#b7b2a8 41px,transparent 41px,transparent 42px)!important;
+  background-size:100% 42px!important;background-position:0 160px!important;
+}
+#paper.paper.dotted{
+  background-image:radial-gradient(circle,#969187 1.15px,transparent 1.45px)!important;
+  background-size:42px 42px!important;background-position:21px 181px!important;
+}
+#paper.paper.grid{
+  background-image:linear-gradient(to right,#c2bdb3 1px,transparent 1px),linear-gradient(to bottom,#c2bdb3 1px,transparent 1px)!important;
+  background-size:42px 42px!important;background-position:0 160px!important;
+}
+#paper.paper > .notebook-page-header{
+  position:absolute!important;top:64px!important;left:7%!important;right:7%!important;
+  z-index:5!important;display:block!important;height:54px!important;
+  padding:0!important;margin:0!important;border:0!important;background:transparent!important;
+  color:#252720!important;font:600 25px/1.2 Georgia,serif!important;letter-spacing:.2px!important;
+  pointer-events:none!important;user-select:none!important;
+}
+body.theme-dark #paper.paper{--rule:#778496!important;background-color:#202833!important}
+body.theme-dark #paper.paper.lined{background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 40px,#778496 40px,#778496 41px,transparent 41px,transparent 42px)!important}
+body.theme-dark #paper.paper.dotted{background-image:radial-gradient(circle,#a0adbd 1.2px,transparent 1.5px)!important}
+body.theme-dark #paper.paper.grid{background-image:linear-gradient(to right,#778496 1px,transparent 1px),linear-gradient(to bottom,#778496 1px,transparent 1px)!important}
+#paper.paper > #text-layer{inset:160px 7% 24px!important}
+#paper.paper > #text-layer .writing-paragraph{
+  font-size:22px!important;line-height:42px!important;min-height:42px!important;
+}
+#paper.paper > #text-layer .writing-paragraph[style*="font-size"]{font-size:var(--inkpage-font-size,22px)!important}
