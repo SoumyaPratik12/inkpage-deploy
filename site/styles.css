@@ -1071,7 +1071,7 @@ body.theme-dark #paper.paper[data-template].lined{
 #paper.paper>#text-layer [data-placeholder]:empty:before{line-height:42px!important}
 
 
-/* Align the 30px Georgia text baseline with the next 42px notebook rule. */
+/* Lower the text line box visibly toward the rule below; keep the 42px rhythm. */
 #paper.paper>#text-layer{
-  padding:12px 0 0!important;
+  padding:17px 0 0!important;
 }
