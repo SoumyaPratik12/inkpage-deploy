@@ -108,80 +108,84 @@
   const templates=window.InkPageTemplates;
   function textLineHeight(p,t){return textLayout.metrics(p.paper||"plain",t.size||20).lineHeight+"px";}
   function snapTextPosition(pt,p,size){return textLayout.place(p.paper||"plain",pt.x,pt.y,size);}
+  function textBoxBounds(t,el){
+    const maxW=Math.max(120,paper.clientWidth-48),maxH=Math.max(160,paper.clientHeight-178);
+    const rect=el.getBoundingClientRect(),paperRect=paper.getBoundingClientRect();
+    const width=Math.min(maxW,Math.max(120,Number(t.width)||rect.width||240));
+    const height=Math.max(32,rect.height||32);
+    return {x:Math.max(24,Math.min(Number(t.x)||24,paper.clientWidth-24-width)),y:Math.max(178,Math.min(Number(t.y)||178,paper.clientHeight-height-12)),width,height,maxW,maxH};
+  }
   function renderTexts(){
     textLayer.replaceChildren();
     const p=activePage(); if(!p)return;
-    let repaired=false;
     const placed=[];
-    const blocks=Array.isArray(p.texts)?p.texts:[];
-    blocks.forEach((t,index)=>{
+    (Array.isArray(p.texts)?p.texts:[]).forEach(t=>{
       if(!t||typeof t!=="object")return;
-      t.text=String(t.text??"").replace(/\r\n?/g,"\n");
-      t.x=Number.isFinite(Number(t.x))?Math.max(0,Number(t.x)):24;
-      t.y=Number.isFinite(Number(t.y))?Math.max(0,Number(t.y)):178;
+      t.text=String(t.text??"").replace(/\\r\\n?/g,"\\n");
       t.size=Math.min(72,Math.max(10,Number(t.size)||20));
-      t.width=Math.min(Math.max(100,Number(t.width)||paper.clientWidth-t.x-24),Math.max(100,paper.clientWidth-t.x-12));
+      t.x=Number.isFinite(Number(t.x))?Number(t.x):24;
+      t.y=Number.isFinite(Number(t.y))?Number(t.y):178;
+      t.width=Number.isFinite(Number(t.width))?Number(t.width):Math.max(120,paper.clientWidth-t.x-24);
       const el=document.createElement("div");
-      el.className="text-block";
-      el.contentEditable="true";
-      el.spellcheck=false;
-      el.setAttribute("role","textbox");
-      el.setAttribute("aria-multiline","true");
-      el.textContent=t.text;
-      el.style.left=t.x+"px";
-      el.style.top=t.y+"px";
-      el.style.width=t.width+"px";
-      el.style.fontSize=t.size+"px";
-      el.style.fontFamily=t.fontFamily||"Georgia, serif";
-      el.style.textAlign=t.textAlign||"left";
-      el.style.fontWeight=t.bold?"700":"400";
-      el.style.fontStyle=t.italic?"italic":"normal";
-      el.style.textDecoration=t.underline?"underline":"none";
-      el.style.lineHeight=textLineHeight(p,t);
-      el.dataset.id=t.id;
+      el.className="text-block";el.contentEditable="true";el.spellcheck=false;
+      el.setAttribute("role","textbox");el.setAttribute("aria-multiline","true");
+      el.textContent=t.text;el.dataset.id=t.id;
+      Object.assign(el.style,{left:t.x+"px",top:t.y+"px",width:t.width+"px",fontSize:t.size+"px",fontFamily:t.fontFamily||"Georgia, serif",textAlign:t.textAlign||"left",fontWeight:t.bold?"700":"400",fontStyle:t.italic?"italic":"normal",textDecoration:t.underline?"underline":"none",lineHeight:textLineHeight(p,t)});
       if(selectedObject?.type==="text"&&selectedObject.id===t.id)el.classList.add("ink-selected");
       el.setAttribute("aria-label",t.recognized?"Recognised handwriting text":"Typed text");
-      el.addEventListener("focus",()=>{
-        activeTextId=t.id;
-        document.getElementById("text-font").value=t.fontFamily||"Georgia, serif";
-        document.getElementById("text-size").value=t.size||20;
-        document.getElementById("text-size-value").textContent=t.size||20;
-        document.getElementById("text-align").value=t.textAlign||"left";
-        syncFormatButtons(t);
-      });
+      el.addEventListener("focus",()=>{activeTextId=t.id;document.getElementById("text-font").value=t.fontFamily||"Georgia, serif";document.getElementById("text-size").value=t.size||20;document.getElementById("text-size-value").textContent=t.size||20;document.getElementById("text-align").value=t.textAlign||"left";syncFormatButtons(t);});
       el.addEventListener("input",()=>{
-        const value=(el.innerText??el.textContent??"").replace(/\u00a0/g," ").replace(/\r\n?/g,"\n").replace(/\n+$/,"");
-        t.text=value;
-        t.width=el.getBoundingClientRect().width;
+        t.text=(el.innerText??el.textContent??"").replace(/\\u00a0/g," ").replace(/\\r\\n?/g,"\\n").replace(/\\n+$/,"");
+        const bounds=textBoxBounds(t,el);t.x=bounds.x;t.y=bounds.y;t.width=bounds.width;
+        el.style.left=t.x+"px";el.style.top=t.y+"px";el.style.width=t.width+"px";
         scheduleSave();
       });
       el.addEventListener("blur",()=>scheduleSave());
-      el.addEventListener("pointerdown",e=>{
-        activeTextId=t.id;
-        if(tool!=="select")return;
-        e.stopPropagation();
-        textLayer.querySelectorAll(".text-block.ink-selected").forEach(node=>node.classList.remove("ink-selected"));
-        selectedObject={type:"text",id:t.id};selectedStrokeIndex=-1;
-        el.classList.add("ink-selected");
-        status.textContent=t.recognized?"Recognised text focused — select words normally and type to correct.":"Text focused — select, copy, paste or edit normally.";
-      });
-      textLayer.append(el);
-      // Repair legacy saved blocks that occupy the same visual area. Keep their
-      // content and ordering, but move later colliding blocks below earlier ones.
-      if(t.text.trim()){
-        let box=el.getBoundingClientRect();
-        for(const prior of placed){
-          const prev=prior.el.getBoundingClientRect();
-          const overlaps=box.left<prev.right-2&&box.right>prev.left+2&&box.top<prev.bottom-2&&box.bottom>prev.top+2;
-          if(overlaps){
-            const nextY=prior.t.y+prior.el.offsetHeight+8;
-            if(t.y<nextY){t.y=nextY;el.style.top=t.y+"px";repaired=true;box=el.getBoundingClientRect();}
+      el.addEventListener("pointerdown",e=>{activeTextId=t.id;if(tool!=="select")return;e.stopPropagation();textLayer.querySelectorAll(".text-block.ink-selected").forEach(node=>node.classList.remove("ink-selected"));selectedObject={type:"text",id:t.id};selectedStrokeIndex=-1;el.classList.add("ink-selected");status.textContent="Text selected — use the move grip to reposition or the corner grip to resize.";});
+      const move=document.createElement("button");move.type="button";move.className="text-move-handle";move.contentEditable="false";move.textContent="↕";move.title="Move text block";move.setAttribute("aria-label","Move text block");
+      const resize=document.createElement("button");resize.type="button";resize.className="text-resize-handle";resize.contentEditable="false";resize.textContent="↘";resize.title="Resize text block";resize.setAttribute("aria-label","Resize text block");
+      const startManipulation=(kind,e)=>{
+        e.preventDefault();e.stopPropagation();snapshot();activeTextId=t.id;selectedObject={type:"text",id:t.id};el.classList.add("ink-selected");
+        const b=el.getBoundingClientRect();const pr=paper.getBoundingClientRect();
+        const state={kind,id:t.id,startX:e.clientX,startY:e.clientY,x:t.x,y:t.y,width:b.width,height:b.height,offsetX:t.x,offsetY:t.y};
+        const movePointer=ev=>{
+          if(state.kind==="move"){
+            const maxX=paper.clientWidth-24-Math.min(120,state.width);
+            const maxY=paper.clientHeight-32;
+            t.x=Math.max(24,Math.min(maxX,state.x+ev.clientX-state.startX));
+            t.y=Math.max(178,Math.min(maxY,state.y+ev.clientY-state.startY));
+            el.style.left=t.x+"px";el.style.top=t.y+"px";
+          }else{
+            const maxWidth=paper.clientWidth-t.x-24;
+            t.width=Math.max(120,Math.min(maxWidth,state.width+ev.clientX-state.startX));
+            el.style.width=t.width+"px";
           }
-        }
-        placed.push({t,el});
-      }
+        };
+        const finish=()=>{
+          window.removeEventListener("pointermove",movePointer);window.removeEventListener("pointerup",finish);window.removeEventListener("pointercancel",finish);
+          t.width=Math.min(t.width,paper.clientWidth-t.x-24);
+          avoidTextCollisions(p,t.id);scheduleSave();renderTexts();
+        };
+        window.addEventListener("pointermove",movePointer);window.addEventListener("pointerup",finish,{once:true});window.addEventListener("pointercancel",finish,{once:true});
+      };
+      move.addEventListener("pointerdown",e=>startManipulation("move",e));
+      resize.addEventListener("pointerdown",e=>startManipulation("resize",e));
+      el.append(move,resize);textLayer.append(el);
+      // Keep legacy overlapping blocks readable without discarding their text.
+      if(t.text.trim())placed.push({t,el});
     });
-    if(repaired){status.textContent="Repaired overlapping saved text blocks";scheduleSave();}
+    if(placed.length>1){let changed=false;for(let i=1;i<placed.length;i++){const current=placed[i],box=current.el.getBoundingClientRect();for(let j=0;j<i;j++){const prev=placed[j],r=prev.el.getBoundingClientRect();if(box.left<r.right-4&&box.right>r.left+4&&box.top<r.bottom-3&&box.bottom>r.top+3){current.t.y=Math.min(paper.clientHeight-current.el.offsetHeight-12,Math.max(current.t.y,prev.t.y+prev.el.offsetHeight+8));current.el.style.top=current.t.y+"px";changed=true;}}}if(changed)scheduleSave();}
+  }
+  function avoidTextCollisions(p,movingId){
+    const moving=p.texts.find(t=>t.id===movingId);if(!moving)return;
+    const el=textLayer.querySelector('[data-id="'+movingId+'"]');if(!el)return;
+    let y=moving.y,guard=0;
+    while(guard++<p.texts.length+2){
+      const box=el.getBoundingClientRect();let collision=null;
+      for(const other of p.texts){if(other.id===movingId)continue;const node=textLayer.querySelector('[data-id="'+other.id+'"]');if(!node)continue;const r=node.getBoundingClientRect();if(box.left<r.right-4&&box.right>r.left+4&&box.top<r.bottom-3&&box.bottom>r.top+3){collision={other,node};break;}}
+      if(!collision)break;
+      y=collision.other.y+collision.node.offsetHeight+8;moving.y=Math.min(y,paper.clientHeight-el.offsetHeight-12);el.style.top=moving.y+"px";
+    }
   }
   function point(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};}
   function strokeBounds(stroke){const xs=stroke.points.map(p=>p.x),ys=stroke.points.map(p=>p.y);return{x:Math.min(...xs),y:Math.min(...ys),right:Math.max(...xs),bottom:Math.max(...ys)};}
