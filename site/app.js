@@ -108,14 +108,14 @@
   const handwriting=window.InkPageHandwriting;
   const textLayout=window.InkPageTextLayout;
   const templates=window.InkPageTemplates;
-  function textLineHeight(p,t){return textLayout.metrics(p.paper||"plain",t.size||22).lineHeight+"px";}
+  function textLineHeight(p,t){return textLayout.metrics(p.paper||"plain",t.size||30).lineHeight+"px";}
   function snapTextPosition(pt,p,size){return textLayout.place(p.paper||"plain",pt.x,pt.y,size);}
   function renderTexts(){
     textLayer.replaceChildren();const p=activePage();if(!p)return;
     textLayer.contentEditable="true";textLayer.spellcheck=false;textLayer.setAttribute("role","textbox");textLayer.setAttribute("aria-label","Notebook writing area");textLayer.setAttribute("aria-multiline","true");
-    (Array.isArray(p.texts)?p.texts:[]).forEach(t=>{if(!t||typeof t!=="object")return;const el=document.createElement("div");el.className="writing-paragraph";el.dataset.paragraphId=t.id||id();el.textContent=String(t.text??"").replace(/\r\n?/g,"\n");Object.assign(el.style,{fontSize:(t.size||22)+"px",fontFamily:t.fontFamily||"Georgia, serif",textAlign:t.textAlign||"left",fontWeight:t.bold?"700":"400",fontStyle:t.italic?"italic":"normal",textDecoration:t.underline?"underline":"none","--inkpage-line-height":textLineHeight(p,t)});el.addEventListener("pointerup",()=>{activeTextId=el.dataset.paragraphId;});textLayer.append(el);});
-    if(!textLayer.children.length){const el=document.createElement("div");el.className="writing-paragraph";el.dataset.paragraphId=id();el.dataset.placeholder="Start writing here…";el.style.setProperty("--inkpage-line-height",textLineHeight(p,{size:22}));el.style.fontSize="22px";el.style.fontFamily="Georgia, serif";textLayer.append(el);}
-    textLayer.oninput=()=>{const nodes=[...textLayer.children];p.texts=nodes.map((el,i)=>{const old=p.texts.find(x=>x.id===el.dataset.paragraphId)||{};const st=getComputedStyle(el);return{id:old.id||el.dataset.paragraphId,x:24,y:160+i*textLayout.metrics(p.paper||"lined",parseFloat(st.fontSize)||22).lineHeight,width:paper.clientWidth-48,text:(el.innerText||el.textContent||"").replace(/\u00a0/g," ").replace(/\r\n?/g,"\n").replace(/\n+$/,""),size:parseFloat(st.fontSize)||22,fontFamily:st.fontFamily,textAlign:st.textAlign,bold:parseInt(st.fontWeight,10)>=600,italic:st.fontStyle==="italic",underline:st.textDecorationLine.includes("underline")};}).filter(x=>x.text||nodes.length===1);scheduleSave();};
+    (Array.isArray(p.texts)?p.texts:[]).forEach(t=>{if(!t||typeof t!=="object")return;const el=document.createElement("div");el.className="writing-paragraph";el.dataset.paragraphId=t.id||id();el.textContent=String(t.text??"").replace(/\r\n?/g,"\n");Object.assign(el.style,{fontSize:(t.size||30)+"px",fontFamily:t.fontFamily||"Georgia, serif",textAlign:t.textAlign||"left",fontWeight:t.bold?"700":"400",fontStyle:t.italic?"italic":"normal",textDecoration:t.underline?"underline":"none","--inkpage-line-height":textLineHeight(p,t)});el.addEventListener("pointerup",()=>{activeTextId=el.dataset.paragraphId;});textLayer.append(el);});
+    if(!textLayer.children.length){const el=document.createElement("div");el.className="writing-paragraph";el.dataset.paragraphId=id();el.dataset.placeholder="Start writing here…";el.style.setProperty("--inkpage-line-height",textLineHeight(p,{size:30}));el.style.fontSize="30px";el.style.fontFamily="Georgia, serif";textLayer.append(el);}
+    textLayer.oninput=()=>{const nodes=[...textLayer.children];p.texts=nodes.map((el,i)=>{const old=p.texts.find(x=>x.id===el.dataset.paragraphId)||{};const st=getComputedStyle(el);return{id:old.id||el.dataset.paragraphId,x:24,y:160+i*textLayout.metrics(p.paper||"lined",parseFloat(st.fontSize)||30).lineHeight,width:paper.clientWidth-48,text:(el.innerText||el.textContent||"").replace(/\u00a0/g," ").replace(/\r\n?/g,"\n").replace(/\n+$/,""),size:parseFloat(st.fontSize)||30,fontFamily:st.fontFamily,textAlign:st.textAlign,bold:parseInt(st.fontWeight,10)>=600,italic:st.fontStyle==="italic",underline:st.textDecorationLine.includes("underline")};}).filter(x=>x.text||nodes.length===1);scheduleSave();};
   }
   function point(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};}
   function strokeBounds(stroke){const xs=stroke.points.map(p=>p.x),ys=stroke.points.map(p=>p.y);return{x:Math.min(...xs),y:Math.min(...ys),right:Math.max(...xs),bottom:Math.max(...ys)};}
@@ -134,7 +134,7 @@
       const result=await handwriting.recognize(p.strokes,message=>{status.textContent=message;});
       if(!result){status.textContent="No readable handwriting found. Try a clearer, larger sample.";return;}
       snapshot();
-      const size=Number(document.getElementById("text-size").value)||22;
+      const size=Number(document.getElementById("text-size").value)||30;
       const position=snapTextPosition({x:24,y:186},p,size);
       const text={id:id(),x:position.x,y:position.y,width:Math.max(100,paper.clientWidth-position.x-24),text:result,size,fontFamily:"Segoe Script, Comic Sans MS, cursive",textAlign:"left",lineHeight:position.lineHeight,recognized:true};
       p.texts.push(text);activeTextId=text.id;renderTexts();
