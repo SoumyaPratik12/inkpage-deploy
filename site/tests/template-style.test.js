@@ -157,3 +157,13 @@ test("notebook guides are stronger, 42px spaced, and leave a clear Notes header 
  assert.match(css,/#paper\.paper\.grid\{[\s\S]*?background-size:42px 42px!important/);
  assert.match(html,/<div class="notebook-page-header"[^>]*>Notes<\/div>/);
 });
+
+test("default typed text size is 22px with a 42px baseline pitch",()=>{
+ const app=fs.readFileSync(path.join(__dirname,"..","app.js"),"utf8");
+ const html=fs.readFileSync(path.join(__dirname,"..","index.html"),"utf8");
+ assert.match(html,/id="text-size"[^>]*value="22"/);
+ assert.match(html,/<output id="text-size-value">22<\/output>/);
+ assert.match(app,/el\.style\.fontSize="22px"/);
+ assert.match(app,/size:parseFloat\(st\.fontSize\)\|\|22/);
+ assert.match(app,/textLineHeight\(p,\{size:22\}\)/);
+});
