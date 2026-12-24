@@ -886,3 +886,9 @@ body.theme-dark .note-page-row.active{background:#35404d!important;color:#fff!im
 #page-heading[contenteditable="true"]{cursor:text;border-radius:5px;outline:0;min-width:5ch}
 #page-heading[contenteditable="true"]:hover{background:color-mix(in srgb,var(--accent) 7%,transparent)}
 #page-heading[contenteditable="true"]:focus{background:color-mix(in srgb,var(--accent) 9%,transparent);box-shadow:0 2px 0 var(--accent);padding:2px 5px;margin-left:-5px}
+
+/* Native text selection must remain available in every editor tool mode. */
+#paper.paper > .text-layer{pointer-events:none!important;user-select:text!important;-webkit-user-select:text!important}
+#paper.paper > .text-layer > .text-block{pointer-events:auto!important;user-select:text!important;-webkit-user-select:text!important;cursor:text!important;touch-action:pan-y!important}
+#paper.paper > .text-layer > .text-block::selection{background:rgba(93,137,205,.32)!important;color:inherit!important}
+body.tool-select #paper.paper > .text-layer > .text-block{cursor:text!important}
