@@ -136,7 +136,7 @@
       const position=snapTextPosition({x:24,y:186},p,size);
       const text={id:id(),x:position.x,y:position.y,width:Math.max(100,paper.clientWidth-position.x-24),text:result,size,fontFamily:"Segoe Script, Comic Sans MS, cursive",textAlign:"left",lineHeight:position.lineHeight,recognized:true};
       p.texts.push(text);activeTextId=text.id;renderTexts();
-      const el=textLayer.querySelector('[data-id="'+text.id+'"]');
+      const el=textLayer.querySelector('[data-paragraph-id="'+text.id+'"]');
       el?.focus();scheduleSave();
       status.textContent="Recognition complete — review and correct the editable text.";
     }catch(error){
@@ -150,12 +150,12 @@
     document.querySelectorAll("[data-tool]").forEach(b=>b.classList.toggle("active",b.dataset.tool==="text"));
     document.body.classList.remove("tool-select");
     canvas.style.cursor="text";
-    status.textContent="Click anywhere on the page to start typing";
+    canvas.style.pointerEvents="none";textLayer.style.pointerEvents="auto";status.textContent="Click on the notebook and start writing";
   });
-  function alignSelected(mode){const p=activePage();if(!p||!selectedObject)return;snapshot();const width=paper.clientWidth;if(selectedObject.type==="text"){const t=p.texts.find(x=>x.id===selectedObject.id);if(!t)return;const el=textLayer.querySelector('[data-id="'+t.id+'"]');const box=el?el.getBoundingClientRect().width:120;t.x=mode==="left"?24:mode==="center"?(width-box)/2:width-box-24;if(el)el.style.left=t.x+"px";}else if(selectedObject.type==="stroke"){const s=p.strokes[selectedObject.index];if(!s||!s.points.length)return;const b=strokeBounds(s),dx=mode==="left"?24-b.x:mode==="center"?(width-(b.right-b.x))/2-b.x:width-24-b.right;s.points=s.points.map(q=>({x:q.x+dx,y:q.y}));drawAll();}scheduleSave();}
+  function alignSelected(mode){const p=activePage();if(!p||!selectedObject)return;snapshot();const width=paper.clientWidth;if(selectedObject.type==="text"){const t=p.texts.find(x=>x.id===selectedObject.id);if(!t)return;const el=textLayer.querySelector('[data-paragraph-id="'+t.id+'"]');const box=el?el.getBoundingClientRect().width:120;t.x=mode==="left"?24:mode==="center"?(width-box)/2:width-box-24;if(el)el.style.left=t.x+"px";}else if(selectedObject.type==="stroke"){const s=p.strokes[selectedObject.index];if(!s||!s.points.length)return;const b=strokeBounds(s),dx=mode==="left"?24-b.x:mode==="center"?(width-(b.right-b.x))/2-b.x:width-24-b.right;s.points=s.points.map(q=>({x:q.x+dx,y:q.y}));drawAll();}scheduleSave();}
   document.getElementById("align-left").addEventListener("click",()=>alignSelected("left"));document.getElementById("align-center").addEventListener("click",()=>alignSelected("center"));document.getElementById("align-right").addEventListener("click",()=>alignSelected("right"));
   function syncFormatButtons(t){document.getElementById("format-bold").classList.toggle("active",!!t?.bold);document.getElementById("format-italic").classList.toggle("active",!!t?.italic);document.getElementById("format-underline").classList.toggle("active",!!t?.underline);}
-  function toggleTextFormat(field){const p=activePage();if(!p||!activeTextId)return;const t=p.texts.find(x=>x.id===activeTextId);if(!t)return;snapshot();t[field]=!t[field];const el=textLayer.querySelector('[data-id="'+activeTextId+'"]');if(el){if(field==="bold")el.style.fontWeight=t.bold?"700":"400";if(field==="italic")el.style.fontStyle=t.italic?"italic":"normal";if(field==="underline")el.style.textDecoration=t.underline?"underline":"none";}syncFormatButtons(t);scheduleSave();}
+  function toggleTextFormat(field){const p=activePage();if(!p||!activeTextId)return;const t=p.texts.find(x=>x.id===activeTextId);if(!t)return;snapshot();t[field]=!t[field];const el=textLayer.querySelector('[data-paragraph-id="'+activeTextId+'"]');if(el){if(field==="bold")el.style.fontWeight=t.bold?"700":"400";if(field==="italic")el.style.fontStyle=t.italic?"italic":"normal";if(field==="underline")el.style.textDecoration=t.underline?"underline":"none";}syncFormatButtons(t);scheduleSave();}
   document.getElementById("format-bold").addEventListener("click",()=>toggleTextFormat("bold"));document.getElementById("format-italic").addEventListener("click",()=>toggleTextFormat("italic"));document.getElementById("format-underline").addEventListener("click",()=>toggleTextFormat("underline"));
   document.getElementById("paper-style").addEventListener("change",e=>{snapshot();activePage().paper=e.target.value;paper.className="paper "+e.target.value+" size-"+(activePage().pageSize||"fit");templates.apply(paper,activePage().templateId||"basic-paper");scheduleSave();});
   document.getElementById("page-template").addEventListener("change",e=>{
@@ -166,7 +166,7 @@
     scheduleSave();
   });
   document.getElementById("page-size").addEventListener("change",e=>{const p=activePage();if(!p)return;snapshot();p.pageSize=e.target.value;paper.className="paper "+p.paper+" size-"+p.pageSize;requestAnimationFrame(()=>{resizeCanvas();renderTexts();});scheduleSave();});
-  function updateSelectedText(field,value){const p=activePage();if(!p||!activeTextId)return;const t=p.texts.find(x=>x.id===activeTextId);if(!t)return;snapshot();t[field]=value;const el=textLayer.querySelector('[data-id="'+activeTextId+'"]');if(el){if(field==="size")el.style.fontSize=value+"px";else if(field==="fontFamily")el.style.fontFamily=value;else if(field==="textAlign")el.style.textAlign=value;}scheduleSave();}
+  function updateSelectedText(field,value){const p=activePage();if(!p||!activeTextId)return;const t=p.texts.find(x=>x.id===activeTextId);if(!t)return;snapshot();t[field]=value;const el=textLayer.querySelector('[data-paragraph-id="'+activeTextId+'"]');if(el){if(field==="size")el.style.fontSize=value+"px";else if(field==="fontFamily")el.style.fontFamily=value;else if(field==="textAlign")el.style.textAlign=value;}scheduleSave();}
   document.getElementById("text-font").addEventListener("change",e=>updateSelectedText("fontFamily",e.target.value));
   document.getElementById("text-size").addEventListener("input",e=>{document.getElementById("text-size-value").textContent=e.target.value;updateSelectedText("size",Number(e.target.value));});
   document.getElementById("text-align").addEventListener("change",e=>updateSelectedText("textAlign",e.target.value));
