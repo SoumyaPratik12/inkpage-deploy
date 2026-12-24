@@ -109,18 +109,29 @@
   function textLineHeight(p,t){return textLayout.metrics(p.paper||"plain",t.size||20).lineHeight+"px";}
   function snapTextPosition(pt,p,size){return textLayout.place(p.paper||"plain",pt.x,pt.y,size);}
   function renderTexts(){
-    textLayer.innerHTML="";
+    textLayer.replaceChildren();
     const p=activePage(); if(!p)return;
-    p.texts.forEach(t=>{
+    let repaired=false;
+    const placed=[];
+    const blocks=Array.isArray(p.texts)?p.texts:[];
+    blocks.forEach((t,index)=>{
+      if(!t||typeof t!=="object")return;
+      t.text=String(t.text??"").replace(/\\r\\n?/g,"\\n");
+      t.x=Number.isFinite(Number(t.x))?Math.max(0,Number(t.x)):24;
+      t.y=Number.isFinite(Number(t.y))?Math.max(0,Number(t.y)):178;
+      t.size=Math.min(72,Math.max(10,Number(t.size)||20));
+      t.width=Math.min(Math.max(100,Number(t.width)||paper.clientWidth-t.x-24),Math.max(100,paper.clientWidth-t.x-12));
       const el=document.createElement("div");
       el.className="text-block";
       el.contentEditable="true";
       el.spellcheck=false;
+      el.setAttribute("role","textbox");
+      el.setAttribute("aria-multiline","true");
       el.textContent=t.text;
-      el.style.left=(t.x||0)+"px";
-      el.style.top=(t.y||0)+"px";
-      el.style.width=Math.max(80,paper.clientWidth-(t.x||0)-24)+"px";
-      el.style.fontSize=(t.size||20)+"px";
+      el.style.left=t.x+"px";
+      el.style.top=t.y+"px";
+      el.style.width=t.width+"px";
+      el.style.fontSize=t.size+"px";
       el.style.fontFamily=t.fontFamily||"Georgia, serif";
       el.style.textAlign=t.textAlign||"left";
       el.style.fontWeight=t.bold?"700":"400";
@@ -138,28 +149,39 @@
         document.getElementById("text-align").value=t.textAlign||"left";
         syncFormatButtons(t);
       });
-      el.addEventListener("input",()=>{t.text=(el.innerText||el.textContent||"").replace(/\\u00a0/g," ").replace(/\\r/g,"");scheduleSave();});
+      el.addEventListener("input",()=>{
+        const value=(el.innerText??el.textContent??"").replace(/\\u00a0/g," ").replace(/\\r\\n?/g,"\\n").replace(/\\n+$/,"");
+        t.text=value;
+        t.width=el.getBoundingClientRect().width;
+        scheduleSave();
+      });
       el.addEventListener("blur",()=>scheduleSave());
       el.addEventListener("pointerdown",e=>{
         activeTextId=t.id;
         if(tool!=="select")return;
-        // Preserve the browser's native contentEditable selection/caret behaviour.
-        // The previous preventDefault + pointer capture blocked click-and-drag text selection.
         e.stopPropagation();
         textLayer.querySelectorAll(".text-block.ink-selected").forEach(node=>node.classList.remove("ink-selected"));
         selectedObject={type:"text",id:t.id};selectedStrokeIndex=-1;
         el.classList.add("ink-selected");
         status.textContent=t.recognized?"Recognised text focused — select words normally and type to correct.":"Text focused — select, copy, paste or edit normally.";
       });
-      el.addEventListener("pointermove",e=>{
-        if(!dragState||dragState.type!=="text"||dragState.id!==t.id)return;
-        const dx=e.clientX-dragState.startX,dy=e.clientY-dragState.startY;
-        t.x=Math.max(0,dragState.originX+dx);t.y=Math.max(0,dragState.originY+dy);
-        el.style.left=t.x+"px";el.style.top=t.y+"px";
-      });
-      el.addEventListener("pointerup",()=>{if(dragState&&dragState.type==="text"&&dragState.id===t.id){dragState=null;scheduleSave();}});
       textLayer.append(el);
+      // Repair legacy saved blocks that occupy the same visual area. Keep their
+      // content and ordering, but move later colliding blocks below earlier ones.
+      if(t.text.trim()){
+        let box=el.getBoundingClientRect();
+        for(const prior of placed){
+          const prev=prior.el.getBoundingClientRect();
+          const overlaps=box.left<prev.right-2&&box.right>prev.left+2&&box.top<prev.bottom-2&&box.bottom>prev.top+2;
+          if(overlaps){
+            const nextY=prior.t.y+prior.el.offsetHeight+8;
+            if(t.y<nextY){t.y=nextY;el.style.top=t.y+"px";repaired=true;box=el.getBoundingClientRect();}
+          }
+        }
+        placed.push({t,el});
+      }
     });
+    if(repaired){status.textContent="Repaired overlapping saved text blocks";scheduleSave();}
   }
   function point(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};}
   function strokeBounds(stroke){const xs=stroke.points.map(p=>p.x),ys=stroke.points.map(p=>p.y);return{x:Math.min(...xs),y:Math.min(...ys),right:Math.max(...xs),bottom:Math.max(...ys)};}
