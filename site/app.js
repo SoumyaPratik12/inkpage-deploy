@@ -143,14 +143,13 @@
       el.addEventListener("pointerdown",e=>{
         activeTextId=t.id;
         if(tool!=="select")return;
-        e.preventDefault();e.stopPropagation();
+        // Preserve the browser's native contentEditable selection/caret behaviour.
+        // The previous preventDefault + pointer capture blocked click-and-drag text selection.
+        e.stopPropagation();
         textLayer.querySelectorAll(".text-block.ink-selected").forEach(node=>node.classList.remove("ink-selected"));
         selectedObject={type:"text",id:t.id};selectedStrokeIndex=-1;
         el.classList.add("ink-selected");
-        snapshot();
-        dragState={type:"text",id:t.id,startX:e.clientX,startY:e.clientY,originX:t.x||0,originY:t.y||0};
-        el.setPointerCapture(e.pointerId);
-        status.textContent=t.recognized?"Recognised handwriting selected — drag to move or type to correct.":"Text selected — drag to move or type to edit.";
+        status.textContent=t.recognized?"Recognised text focused — select words normally and type to correct.":"Text focused — select, copy, paste or edit normally.";
       });
       el.addEventListener("pointermove",e=>{
         if(!dragState||dragState.type!=="text"||dragState.id!==t.id)return;
