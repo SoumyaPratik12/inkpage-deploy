@@ -142,12 +142,12 @@ test("floating text box move and resize handles are disabled",()=>{
 test("all paper styles share a 42px baseline grid beginning below the Notes header",()=>{
  const layout=require("../text-layout.js");
  for(const style of ["plain","lined","dotted","grid"]){
-   const metrics=layout.metrics(style,22);
+   const metrics=layout.metrics(style,30);
    assert.equal(metrics.step,42);
    assert.equal(metrics.lineHeight,42);
-   assert.equal(metrics.origin,160);
+   assert.equal(metrics.origin,167);
  }
- assert.equal(layout.metrics("plain",22).baselineOffset,layout.metrics("lined",22).baselineOffset);
+ assert.equal(layout.metrics("plain",30).baselineOffset,layout.metrics("lined",30).baselineOffset);
 });
 test("notebook guides are stronger, 42px spaced, and leave a clear Notes header area",()=>{
  const css=fs.readFileSync(path.join(__dirname,"..","styles.css"),"utf8");
