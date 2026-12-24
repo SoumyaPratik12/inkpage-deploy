@@ -118,28 +118,23 @@ test("legacy starter note names are migrated to distinct Untitled note titles",(
  assert.match(app,/note\.pages\.forEach\(p => \{ p\.noteTitle = title; \}\)/);
 });
 
-test("text blocks retain native editable selection and do not hijack caret input",()=>{
+
+test("continuous notebook editor preserves native selection and multiline input",()=>{
  const app=fs.readFileSync(path.join(__dirname,"..","app.js"),"utf8");
- assert.match(app,/el\.contentEditable="true"/);
- assert.match(app,/Preserve the browser's native contentEditable selection\/caret behaviour/);
- assert.match(app,/el\.addEventListener\("input",\(\)=>\{/);
- assert.doesNotMatch(app,/el\.addEventListener\("input",[\s\S]{0,500}renderTexts\(\)/);
+ assert.match(app,/textLayer\.contentEditable="true"/);
+ assert.match(app,/textLayer\.oninput/);
+ assert.match(app,/className="writing-paragraph"/);
+ assert.match(app,/Notebook writing area/);
 });
-test("editable text preserves whitespace and clamps its geometry to the page",()=>{
- const app=fs.readFileSync(path.join(__dirname,"..","app.js"),"utf8");
- assert.match(app,/el\.innerText\|\|el\.textContent\|\|""/);
- assert.ok(app.includes(String.raw`replace(/\u00a0/g," ")`));
- assert.match(app,/function textBoxBounds\(t,el\)/);
- assert.match(app,/pageWidth-24-width/);
- assert.match(app,/pageHeight-height-12/);
-});
-test("multiline text uses per-paper guide metrics without CSS overriding its line height",()=>{
+test("continuous writing paragraphs use the active paper guide line height",()=>{
  const app=fs.readFileSync(path.join(__dirname,"..","app.js"),"utf8");
  const css=fs.readFileSync(path.join(__dirname,"..","styles.css"),"utf8");
  assert.match(app,/function textLineHeight\(p,t\)/);
  assert.match(app,/"--inkpage-line-height":textLineHeight\(p,t\)/);
- assert.ok(app.includes(String.raw`replace(/\r\n?/g,"\n")`));
- assert.match(css,/line-height:var\(--inkpage-line-height,1\.5\)!important/);
- assert.match(css,/white-space:pre-wrap!important/);
- assert.match(css,/word-break:normal!important/);
+ assert.match(css,/#paper\.paper > #text-layer \.writing-paragraph/);
+ assert.match(css,/line-height:var\(--inkpage-line-height,42px\)!important/);
+});
+test("floating text box move and resize handles are disabled",()=>{
+ const css=fs.readFileSync(path.join(__dirname,"..","styles.css"),"utf8");
+ assert.match(css,/#paper\.paper \.text-move-handle,#paper\.paper \.text-resize-handle\{display:none!important/);
 });
