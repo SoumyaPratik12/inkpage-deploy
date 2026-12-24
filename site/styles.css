@@ -1071,7 +1071,7 @@ body.theme-dark #paper.paper[data-template].lined{
 #paper.paper>#text-layer [data-placeholder]:empty:before{line-height:42px!important}
 
 
-/* Fine vertical adjustment: bring typed text closer to the rule beneath it. */
+/* Align the 30px Georgia text baseline with the next 42px notebook rule. */
 #paper.paper>#text-layer{
-  padding:5px 0 0!important;
+  padding:12px 0 0!important;
 }
