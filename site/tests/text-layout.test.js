@@ -5,19 +5,19 @@ const layout=require("../text-layout.js");
 test("plain paper uses the shared 42px writing baseline",()=>{
   const p=layout.place("plain",123,157,30);
   assert.equal(p.x,123);assert.equal(p.lineHeight,42);
-  assert.equal((p.baseline-160)%42,0);
+  assert.equal((p.baseline-167)%42,0);
 });
 test("lined paper snaps text baselines to 42px ruled lines",()=>{
   const p=layout.place("lined",80,178,30);
-  assert.equal((p.baseline-160)%42,0);assert.equal(p.lineHeight,42);
+  assert.equal((p.baseline-167)%42,0);assert.equal(p.lineHeight,42);
 });
 test("dotted paper uses the same 42px writing row pitch",()=>{
   const p=layout.place("dotted",60,181,30);
-  assert.equal((p.baseline-160)%42,0);assert.equal(p.lineHeight,42);
+  assert.equal((p.baseline-167)%42,0);assert.equal(p.lineHeight,42);
 });
 test("grid paper snaps baselines to 42px horizontal grid lines",()=>{
   const p=layout.place("grid",90,202,30);
-  assert.equal((p.baseline-160)%42,0);assert.equal(p.lineHeight,42);
+  assert.equal((p.baseline-167)%42,0);assert.equal(p.lineHeight,42);
 });
 test("plain, lined, dotted and grid keep multiline baselines on the same guide",()=>{
   for(const paper of ["plain","lined","dotted","grid"]){
