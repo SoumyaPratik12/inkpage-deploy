@@ -158,12 +158,27 @@ test("notebook guides are stronger, 42px spaced, and leave a clear Notes header 
  assert.match(html,/<div class="notebook-page-header"[^>]*>Notes<\/div>/);
 });
 
-test("default typed text size is 22px with a 42px baseline pitch",()=>{
+test("default typed text size is 30px with a 42px baseline pitch",()=>{
  const app=fs.readFileSync(path.join(__dirname,"..","app.js"),"utf8");
  const html=fs.readFileSync(path.join(__dirname,"..","index.html"),"utf8");
- assert.match(html,/id="text-size"[^>]*value="22"/);
+ assert.match(html,/id="text-size"[^>]*value="30"/);
  assert.match(html,/<output id="text-size-value">22<\/output>/);
- assert.match(app,/el\.style\.fontSize="22px"/);
+ assert.match(app,/el\.style\.fontSize="30px"/);
  assert.match(app,/size:parseFloat\(st\.fontSize\)\|\|22/);
- assert.match(app,/textLineHeight\(p,\{size:22\}\)/);
+ assert.match(app,/textLineHeight\(p,\{size:30\}\)/);
+});
+
+test("30px notebook typography keeps exact 42px editor rhythm and baseline padding",()=>{
+ const css=fs.readFileSync(path.join(__dirname,"..","styles.css"),"utf8");
+ const app=fs.readFileSync(path.join(__dirname,"..","app.js"),"utf8");
+ const html=fs.readFileSync(path.join(__dirname,"..","index.html"),"utf8");
+ assert.match(html,/id="text-size"[^>]*value="30"/);
+ assert.match(html,/<output id="text-size-value">30<\/output>/);
+ assert.match(app,/el\.style\.fontSize="30px"/);
+ assert.ok(css.includes("padding:11px 0 0!important"));
+ assert.ok(css.includes("font-size:30px!important"));
+ assert.ok(css.includes("line-height:42px!important"));
+ assert.ok(css.includes("background-position:0 0!important"));
+ assert.ok(css.includes("-webkit-text-size-adjust:100%!important"));
+ assert.ok(!css.includes("translateY("));
 });
