@@ -138,7 +138,7 @@
         document.getElementById("text-align").value=t.textAlign||"left";
         syncFormatButtons(t);
       });
-      el.addEventListener("input",()=>{t.text=el.innerText.replace(/\\u00a0/g," ");scheduleSave();});
+      el.addEventListener("input",()=>{t.text=(el.innerText||el.textContent||"").replace(/\\u00a0/g," ").replace(/\\r/g,"");scheduleSave();});
       el.addEventListener("blur",()=>scheduleSave());
       el.addEventListener("pointerdown",e=>{
         activeTextId=t.id;
