@@ -128,7 +128,7 @@
     const placed=[];
     (Array.isArray(p.texts)?p.texts:[]).forEach(t=>{
       if(!t||typeof t!=="object")return;
-      t.text=String(t.text??"").replace(/\\r\\n?/g,"\\n");
+      t.text=String(t.text??"").replace(/\r\n?/g,"\n");
       t.size=Math.min(72,Math.max(10,Number(t.size)||20));
       t.x=Number.isFinite(Number(t.x))?Number(t.x):24;
       t.y=Number.isFinite(Number(t.y))?Number(t.y):178;
@@ -143,7 +143,7 @@
       el.addEventListener("focus",()=>{activeTextId=t.id;document.getElementById("text-font").value=t.fontFamily||"Georgia, serif";document.getElementById("text-size").value=t.size||20;document.getElementById("text-size-value").textContent=t.size||20;document.getElementById("text-align").value=t.textAlign||"left";syncFormatButtons(t);});
       // Preserve the browser's native contentEditable selection/caret behaviour.
       el.addEventListener("input",()=>{
-        t.text=(el.innerText||el.textContent||"").replace(/\\u00a0/g," ").replace(/\\r\\n?/g,"\\n").replace(/\\n+$/,"");
+        t.text=(el.innerText||el.textContent||"").replace(/\u00a0/g," ").replace(/\r\n?/g,"\n").replace(/\\n+$/,"");
         const bounds=textBoxBounds(t,el);t.x=bounds.x;t.y=bounds.y;t.width=bounds.width;
         el.style.left=t.x+"px";el.style.top=t.y+"px";el.style.width=t.width+"px";
         scheduleSave();
