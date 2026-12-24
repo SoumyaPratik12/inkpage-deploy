@@ -43,32 +43,22 @@ function apply(paper,id){
  return layer;
 }
 function draw(ctx,w,h,id,paperStyle="dotted",dark=false){
- const key=normalize(id);const paperColor=dark?"#202833":PAPER,inkColor=dark?"#f8fafc":INK,ruleColor=dark?"#64748b":RULE;
+ const key=normalize(id),paperColor=dark?"#202833":"#ffffff",inkColor=dark?"#f8fafc":"#252720";
+ const ruleColor=dark?"#778496":"#b7b2a8";
  ctx.save();ctx.fillStyle=paperColor;ctx.fillRect(0,0,w,h);
- const left=w*.07,right=w*.93,top=160;ctx.fillStyle=ruleColor;ctx.strokeStyle=ruleColor;
- if(paperStyle==="lined"){for(let y=top;y<h-h*.065;y+=40){ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(right,y);ctx.stroke();}}
- else if(paperStyle==="dotted"){for(let y=top;y<h-h*.065;y+=20)for(let x=left;x<=right;x+=20){ctx.beginPath();ctx.arc(x,y,.75,0,Math.PI*2);ctx.fill();}}
- else if(paperStyle==="grid"){for(let y=top;y<h-h*.065;y+=24){ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(right,y);ctx.stroke();}for(let x=left;x<=right;x+=24){ctx.beginPath();ctx.moveTo(x,top);ctx.lineTo(x,h-h*.065);ctx.stroke();}}
- const hx=w*.07,hy=71,hw=w*.322,hh=36;ctx.strokeStyle=inkColor;ctx.lineWidth=1.5;ctx.beginPath();ctx.roundRect(hx,hy,hw,hh,18);ctx.stroke();
- ctx.fillStyle=inkColor;ctx.font="500 24px Arial,sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(key==="daily-planner"?"D A I L Y":key==="meeting-notes"?"M E E T I N G":"N O T E S",hx+hw/2,hy+hh/2+1);
- ctx.font="22px Arial,sans-serif";ctx.textAlign="left";ctx.fillText("date",w*.615,hy+hh/2);ctx.setLineDash([1,2]);ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(w*.685,hy+hh/2+8);ctx.lineTo(w*.93,hy+hh/2+8);ctx.stroke();ctx.setLineDash([]);
+ const left=w*.07,right=w*.93,top=160,bottom=h-h*.065;
+ ctx.strokeStyle=ruleColor;ctx.fillStyle=ruleColor;ctx.lineWidth=1;
+ if(paperStyle==="lined"){
+   for(let y=top;y<bottom;y+=42){ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(right,y);ctx.stroke();}
+ }else if(paperStyle==="dotted"){
+   for(let y=top+21;y<bottom;y+=42)for(let x=left+21;x<right;x+=42){ctx.beginPath();ctx.arc(x,y,1.15,0,Math.PI*2);ctx.fill();}
+ }else if(paperStyle==="grid"){
+   for(let y=top;y<bottom;y+=42){ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(right,y);ctx.stroke();}
+   for(let x=left;x<right;x+=42){ctx.beginPath();ctx.moveTo(x,top);ctx.lineTo(x,bottom);ctx.stroke();}
+ }
+ ctx.fillStyle=inkColor;ctx.font="600 25px Georgia,serif";ctx.textAlign="left";ctx.textBaseline="alphabetic";ctx.fillText("Notes",left,108);
  if(key==="daily-planner"||key==="meeting-notes"){
-  const sx=w*.07,ex=w*.93,contentW=ex-sx,scale=w/720;
-  function label(x,y,width,text){ctx.fillStyle=dark?"#303b49":"#eeeae3";ctx.beginPath();ctx.roundRect(x,y,width,25*scale,7*scale);ctx.fill();ctx.fillStyle=inkColor;ctx.font=(14*scale)+"px Arial";ctx.textAlign="left";ctx.fillText(text,x+9*scale,y+17*scale);}
-  function checks(x,y,width,n,gap){ctx.strokeStyle=INK;ctx.lineWidth=1;for(let i=0;i<n;i++){ctx.beginPath();ctx.roundRect(x,y+i*gap,11*scale,11*scale,2*scale);ctx.stroke();ctx.setLineDash([1,2]);ctx.beginPath();ctx.moveTo(x+20*scale,y+9*scale+i*gap);ctx.lineTo(x+width,y+9*scale+i*gap);ctx.stroke();ctx.setLineDash([]);}}
-  if(key==="daily-planner"){
-   const gap=22*scale,mid=sx+contentW*.49;label(sx,181*scale,contentW*.45,"Priorities");checks(sx+5*scale,216*scale,mid-sx-12*scale,3,gap);label(sx,300*scale,contentW*.45,"To Do");checks(sx+5*scale,335*scale,mid-sx-12*scale,4,gap);
-   ctx.strokeStyle=dark?"#64748b":"#b8b0a4";ctx.beginPath();ctx.moveTo(mid,181*scale);ctx.lineTo(mid,640*scale);ctx.stroke();label(mid+10*scale,181*scale,ex-mid-10*scale,"Schedule");
-   for(let hr=7;hr<=21;hr++){const y=(216+(hr-7)*25)*scale;ctx.fillStyle=INK;ctx.font=(12*scale)+"px Arial";ctx.textAlign="left";ctx.fillText(String(hr).padStart(2,"0")+":00",mid+12*scale,y+8*scale);ctx.setLineDash([1,2]);ctx.beginPath();ctx.moveTo(mid+58*scale,y+9*scale);ctx.lineTo(ex-5*scale,y+9*scale);ctx.stroke();ctx.setLineDash([]);}
-   label(sx,650*scale,contentW,"Notes");ctx.setLineDash([1,2]);for(let y=690*scale;y<h-h*.065;y+=42*scale){ctx.beginPath();ctx.moveTo(sx,y);ctx.lineTo(ex,y);ctx.stroke();}ctx.setLineDash([]);
-  }else{
-   const y=181*scale;ctx.strokeStyle="#c9c2b8";ctx.beginPath();ctx.roundRect(sx,y,contentW,60*scale,8*scale);ctx.stroke();ctx.beginPath();ctx.moveTo(sx+contentW*.62,y);ctx.lineTo(sx+contentW*.62,y+60*scale);ctx.stroke();
-   [["Meeting Title","Attendees"],["Time","Location"]].forEach((group,col)=>group.forEach((v,row)=>{const x=sx+col*contentW*.62+(col?8:8)*scale,yy=y+(row?39:18)*scale;ctx.fillStyle=INK;ctx.font=(11*scale)+"px Arial";ctx.textAlign="left";ctx.fillText(v+":",x,yy);ctx.setLineDash([1,2]);ctx.beginPath();ctx.moveTo(x+75*scale,yy+2*scale);ctx.lineTo(col?ex-8*scale:sx+contentW*.6,yy+2*scale);ctx.stroke();ctx.setLineDash([]);}));
-   label(sx,260*scale,contentW,"Agenda");checks(sx+6*scale,296*scale,contentW-8*scale,3,24*scale);
-   label(sx,390*scale,contentW,"Discussion / Notes");ctx.setLineDash([1,2]);for(let y=430*scale;y<570*scale;y+=32*scale){ctx.beginPath();ctx.moveTo(sx,y);ctx.lineTo(ex,y);ctx.stroke();}ctx.setLineDash([]);
-   label(sx,590*scale,contentW,"Action Items");ctx.fillStyle=INK;ctx.font=(11*scale)+"px Arial";ctx.fillText("Action",sx+8*scale,630*scale);ctx.fillText("Owner",sx+contentW*.67,630*scale);ctx.fillText("Due Date",sx+contentW*.84,630*scale);
-   ctx.setLineDash([1,2]);for(let y=650*scale;y<790*scale;y+=30*scale){ctx.beginPath();ctx.moveTo(sx,y);ctx.lineTo(ex,y);ctx.stroke();}ctx.setLineDash([]);
-  }
+   ctx.font="600 14px Arial,sans-serif";ctx.fillStyle=inkColor;ctx.fillText(key==="daily-planner"?"Priorities":"Agenda",left,190);
  }
  ctx.restore();
 }
