@@ -1069,3 +1069,9 @@ body.theme-dark #paper.paper[data-template].lined{
  white-space:pre-wrap!important;overflow-wrap:anywhere!important;
 }
 #paper.paper>#text-layer [data-placeholder]:empty:before{line-height:42px!important}
+
+
+/* Fine vertical adjustment: bring typed text closer to the rule beneath it. */
+#paper.paper>#text-layer{
+  padding:5px 0 0!important;
+}
