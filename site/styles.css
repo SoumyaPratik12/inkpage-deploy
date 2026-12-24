@@ -983,7 +983,7 @@ body.tool-text #paper.paper > #text-layer{pointer-events:auto!important}
 #paper.paper.plain{background-image:none!important}
 #paper.paper.lined{
   background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 40px,#b7b2a8 40px,#b7b2a8 41px,transparent 41px,transparent 42px)!important;
-  background-size:100% 42px!important;background-position:0 160px!important;
+  background-size:100% 42px!important;background-position:0 120px!important;
 }
 #paper.paper.dotted{
   background-image:radial-gradient(circle,#969187 1.15px,transparent 1.45px)!important;
@@ -1006,6 +1006,5 @@ body.theme-dark #paper.paper.dotted{background-image:radial-gradient(circle,#a0a
 body.theme-dark #paper.paper.grid{background-image:linear-gradient(to right,#778496 1px,transparent 1px),linear-gradient(to bottom,#778496 1px,transparent 1px)!important}
 #paper.paper > #text-layer{inset:160px 7% 24px!important}
 #paper.paper > #text-layer .writing-paragraph{
-  font-size:22px!important;line-height:42px!important;min-height:42px!important;
+  line-height:42px!important;min-height:42px!important;
 }
-#paper.paper > #text-layer .writing-paragraph[style*="font-size"]{font-size:var(--inkpage-font-size,22px)!important}
