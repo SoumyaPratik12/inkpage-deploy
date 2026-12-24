@@ -133,3 +133,16 @@ test("editable text uses non-overlapping line metrics and preserves entered whit
  assert.match(css,/white-space:pre-wrap!important/);
  assert.match(css,/word-break:normal!important/);
 });
+
+test("editable text blocks preserve multiline input and guide-specific line height",()=>{
+ const app=fs.readFileSync(path.join(__dirname,"..","app.js"),"utf8");
+ const css=fs.readFileSync(path.join(__dirname,"..","styles.css"),"utf8");
+ assert.match(app,/el\.contentEditable="true"/);
+ assert.match(app,/el\.setAttribute\("aria-multiline","true"\)/);
+ assert.match(app,/el\.style\.lineHeight=textLineHeight\(p,t\)/);
+ assert.match(app,/replace\(\/\\r\\n\?\/g,"\\n"\)/);
+ assert.match(app,/replace\(\/\\u00a0\/g," "\)/);
+ assert.match(app,/const overlaps=box\.left<prev\.right/);
+ assert.doesNotMatch(css,/line-height:1\.8!important/);
+ assert.match(css,/white-space:pre-wrap!important/);
+});
