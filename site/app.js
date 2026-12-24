@@ -109,11 +109,18 @@
   function textLineHeight(p,t){return textLayout.metrics(p.paper||"plain",t.size||20).lineHeight+"px";}
   function snapTextPosition(pt,p,size){return textLayout.place(p.paper||"plain",pt.x,pt.y,size);}
   function textBoxBounds(t,el){
-    const maxW=Math.max(120,paper.clientWidth-48),maxH=Math.max(160,paper.clientHeight-178);
-    const rect=el.getBoundingClientRect(),paperRect=paper.getBoundingClientRect();
-    const width=Math.min(maxW,Math.max(120,Number(t.width)||rect.width||240));
+    const pageWidth=Math.max(1,paper.clientWidth),pageHeight=Math.max(1,paper.clientHeight);
+    const minWidth=Math.min(120,Math.max(1,pageWidth-48));
+    const maxWidth=Math.max(minWidth,pageWidth-48);
+    const rect=el.getBoundingClientRect();
+    const requestedWidth=Number.isFinite(Number(t.width))&&Number(t.width)>0?Number(t.width):(rect.width||Math.min(320,maxWidth));
+    const width=Math.max(minWidth,Math.min(maxWidth,requestedWidth));
     const height=Math.max(32,rect.height||32);
-    return {x:Math.max(24,Math.min(Number(t.x)||24,paper.clientWidth-24-width)),y:Math.max(178,Math.min(Number(t.y)||178,paper.clientHeight-height-12)),width,height,maxW,maxH};
+    const requestedX=Number.isFinite(Number(t.x))?Number(t.x):24;
+    const requestedY=Number.isFinite(Number(t.y))?Number(t.y):178;
+    const maxX=Math.max(24,pageWidth-24-width);
+    const maxY=Math.max(178,pageHeight-height-12);
+    return {x:Math.max(24,Math.min(maxX,requestedX)),y:Math.max(178,Math.min(maxY,requestedY)),width,height,maxWidth};
   }
   function renderTexts(){
     textLayer.replaceChildren();
@@ -130,17 +137,18 @@
       el.className="text-block";el.contentEditable="true";el.spellcheck=false;
       el.setAttribute("role","textbox");el.setAttribute("aria-multiline","true");
       el.textContent=t.text;el.dataset.id=t.id;
-      Object.assign(el.style,{left:t.x+"px",top:t.y+"px",width:t.width+"px",fontSize:t.size+"px",fontFamily:t.fontFamily||"Georgia, serif",textAlign:t.textAlign||"left",fontWeight:t.bold?"700":"400",fontStyle:t.italic?"italic":"normal",textDecoration:t.underline?"underline":"none",lineHeight:textLineHeight(p,t)});
+      Object.assign(el.style,{left:t.x+"px",top:t.y+"px",width:t.width+"px",fontSize:t.size+"px",fontFamily:t.fontFamily||"Georgia, serif",textAlign:t.textAlign||"left",fontWeight:t.bold?"700":"400",fontStyle:t.italic?"italic":"normal",textDecoration:t.underline?"underline":"none","--inkpage-line-height":textLineHeight(p,t)});
       if(selectedObject?.type==="text"&&selectedObject.id===t.id)el.classList.add("ink-selected");
       el.setAttribute("aria-label",t.recognized?"Recognised handwriting text":"Typed text");
       el.addEventListener("focus",()=>{activeTextId=t.id;document.getElementById("text-font").value=t.fontFamily||"Georgia, serif";document.getElementById("text-size").value=t.size||20;document.getElementById("text-size-value").textContent=t.size||20;document.getElementById("text-align").value=t.textAlign||"left";syncFormatButtons(t);});
+      // Preserve the browser's native contentEditable selection/caret behaviour.
       el.addEventListener("input",()=>{
-        t.text=(el.innerText??el.textContent??"").replace(/\\u00a0/g," ").replace(/\\r\\n?/g,"\\n").replace(/\\n+$/,"");
+        t.text=(el.innerText||el.textContent||"").replace(/\\u00a0/g," ").replace(/\\r\\n?/g,"\\n").replace(/\\n+$/,"");
         const bounds=textBoxBounds(t,el);t.x=bounds.x;t.y=bounds.y;t.width=bounds.width;
         el.style.left=t.x+"px";el.style.top=t.y+"px";el.style.width=t.width+"px";
-        avoidTextCollisions(p,t.id);scheduleSave();
+        scheduleSave();
       });
-      el.addEventListener("blur",()=>scheduleSave());
+      el.addEventListener("blur",()=>{avoidTextCollisions(p,t.id);scheduleSave();});
       el.addEventListener("pointerdown",e=>{activeTextId=t.id;if(tool!=="select")return;e.stopPropagation();textLayer.querySelectorAll(".text-block.ink-selected").forEach(node=>node.classList.remove("ink-selected"));selectedObject={type:"text",id:t.id};selectedStrokeIndex=-1;el.classList.add("ink-selected");status.textContent="Text selected — use the move grip to reposition or the corner grip to resize.";});
       const move=document.createElement("button");move.type="button";move.className="text-move-handle";move.contentEditable="false";move.textContent="";move.title="Move text block";move.setAttribute("aria-label","Move text block");
       const resize=document.createElement("button");resize.type="button";resize.className="text-resize-handle";resize.contentEditable="false";resize.textContent="";resize.title="Resize text block";resize.setAttribute("aria-label","Resize text block");
