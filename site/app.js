@@ -116,7 +116,7 @@
     const blocks=Array.isArray(p.texts)?p.texts:[];
     blocks.forEach((t,index)=>{
       if(!t||typeof t!=="object")return;
-      t.text=String(t.text??"").replace(/\\r\\n?/g,"\\n");
+      t.text=String(t.text??"").replace(/\r\n?/g,"\n");
       t.x=Number.isFinite(Number(t.x))?Math.max(0,Number(t.x)):24;
       t.y=Number.isFinite(Number(t.y))?Math.max(0,Number(t.y)):178;
       t.size=Math.min(72,Math.max(10,Number(t.size)||20));
@@ -150,7 +150,7 @@
         syncFormatButtons(t);
       });
       el.addEventListener("input",()=>{
-        const value=(el.innerText??el.textContent??"").replace(/\\u00a0/g," ").replace(/\\r\\n?/g,"\\n").replace(/\\n+$/,"");
+        const value=(el.innerText??el.textContent??"").replace(/\u00a0/g," ").replace(/\r\n?/g,"\n").replace(/\n+$/,"");
         t.text=value;
         t.width=el.getBoundingClientRect().width;
         scheduleSave();
