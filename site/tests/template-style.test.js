@@ -128,7 +128,7 @@ test("text blocks retain native editable selection and do not hijack caret input
 test("editable text preserves whitespace and clamps its geometry to the page",()=>{
  const app=fs.readFileSync(path.join(__dirname,"..","app.js"),"utf8");
  assert.match(app,/el\.innerText\|\|el\.textContent\|\|""/);
- assert.match(app,/replace\(\/\\u00a0\/g," "/);
+ assert.ok(app.includes(String.raw`replace(/\u00a0/g," ")`));
  assert.match(app,/function textBoxBounds\(t,el\)/);
  assert.match(app,/pageWidth-24-width/);
  assert.match(app,/pageHeight-height-12/);
@@ -138,7 +138,7 @@ test("multiline text uses per-paper guide metrics without CSS overriding its lin
  const css=fs.readFileSync(path.join(__dirname,"..","styles.css"),"utf8");
  assert.match(app,/function textLineHeight\(p,t\)/);
  assert.match(app,/"--inkpage-line-height":textLineHeight\(p,t\)/);
- assert.match(app,/replace\(\/\\r\\n\?\/g,"\\n"\)/);
+ assert.ok(app.includes(String.raw`replace(/\r\n?/g,"\n")`));
  assert.match(css,/line-height:var\(--inkpage-line-height,1\.5\)!important/);
  assert.match(css,/white-space:pre-wrap!important/);
  assert.match(css,/word-break:normal!important/);
