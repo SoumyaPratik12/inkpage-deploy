@@ -21,7 +21,7 @@
   function id(){ return "p_" + Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
   function loadPages(){ try { const value = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); return Array.isArray(value) ? value : []; } catch { return []; } }
   function activePage(){ return pages.find(p => p.id === activeId) || null; }
-  function blankPage(title){ return {id:id(),title:title || "Untitled page",paper:"plain",templateId:"basic-paper",pageSize:"fit",strokes:[],texts:[],updatedAt:Date.now()}; }
+  function blankPage(title){ return {id:id(),title:title || "Untitled page",paper:"lined",templateId:"basic-paper",pageSize:"fit",strokes:[],texts:[],updatedAt:Date.now()}; }
   function migrateLegacyPages(){
     const pending=pages.filter(p=>!p.noteId),groups=new Map();
     pending.forEach(p=>{const raw=String(p.title||"Untitled note");const m=raw.match(/^(.*?)(?:\s*[·-]\s*|\s+)(0?[1-9]|10)$/);const title=m?m[1].trim():raw;const key=m?"group:"+title:"single:"+p.id;if(!groups.has(key))groups.set(key,{id:"n_"+Math.random().toString(36).slice(2,9),title,items:[]});groups.get(key).items.push({p,index:m?Number(m[2]):1});});
@@ -30,6 +30,8 @@
     if(pending.length)persist();
   }
   migrateLegacyPages();
+  // Apply the preferred lined default only to legacy pages with no saved paper choice.
+  pages.forEach(p=>{if(!p.paper)p.paper="lined";});
   // Repair placeholder names left by the original single-page starter data.
   (() => {
     const groups = noteGroups();
