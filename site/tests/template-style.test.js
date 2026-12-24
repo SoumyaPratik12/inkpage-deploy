@@ -138,3 +138,22 @@ test("floating text box move and resize handles are disabled",()=>{
  const css=fs.readFileSync(path.join(__dirname,"..","styles.css"),"utf8");
  assert.match(css,/#paper\.paper \.text-move-handle,#paper\.paper \.text-resize-handle\{display:none!important/);
 });
+
+test("all paper styles share a 42px baseline grid beginning below the Notes header",()=>{
+ const layout=require("../text-layout.js");
+ for(const style of ["plain","lined","dotted","grid"]){
+   const metrics=layout.metrics(style,22);
+   assert.equal(metrics.step,42);
+   assert.equal(metrics.lineHeight,42);
+   assert.equal(metrics.origin,160);
+ }
+ assert.equal(layout.metrics("plain",22).baselineOffset,layout.metrics("lined",22).baselineOffset);
+});
+test("notebook guides are stronger, 42px spaced, and leave a clear Notes header area",()=>{
+ const css=fs.readFileSync(path.join(__dirname,"..","styles.css"),"utf8");
+ const html=fs.readFileSync(path.join(__dirname,"..","index.html"),"utf8");
+ assert.match(css,/#paper\.paper\.lined\{[\s\S]*?background-size:100% 42px!important;[\s\S]*?background-position:0 160px!important/);
+ assert.match(css,/#paper\.paper\.dotted\{[\s\S]*?background-size:42px 42px!important/);
+ assert.match(css,/#paper\.paper\.grid\{[\s\S]*?background-size:42px 42px!important/);
+ assert.match(html,/<div class="notebook-page-header"[^>]*>Notes<\/div>/);
+});
