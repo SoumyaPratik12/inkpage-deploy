@@ -6,10 +6,10 @@
   "use strict";
   // Every paper style shares the same 42px baseline grid. This keeps text
   // in exactly the same position when a page changes from plain to ruled.
-  const GUIDE={plain:{step:42,origin:160},lined:{step:42,origin:160},dotted:{step:42,origin:160},grid:{step:42,origin:160},template:{step:42,origin:160}};
+  const GUIDE={plain:{step:42,origin:167},lined:{step:42,origin:167},dotted:{step:42,origin:167},grid:{step:42,origin:167},template:{step:42,origin:167}};
   function metrics(paper,size){
     const guide=GUIDE[paper]||GUIDE.plain;
-    const fontSize=Math.max(12,Math.min(48,Number(size)||22));
+    const fontSize=Math.max(12,Math.min(48,Number(size)||30));
     return {step:guide.step,origin:guide.origin,lineHeight:guide.step,baselineOffset:(guide.step-fontSize)/2+fontSize*.8,fontSize};
   }
   function place(paper,x,y,size){
