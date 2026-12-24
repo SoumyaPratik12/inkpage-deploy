@@ -117,3 +117,10 @@ test("legacy starter note names are migrated to distinct Untitled note titles",(
  assert.match(app,/Untitled note · /);
  assert.match(app,/note\.pages\.forEach\(p => \{ p\.noteTitle = title; \}\)/);
 });
+
+test("text blocks preserve native mouse and keyboard text selection",()=>{
+ const app=fs.readFileSync(path.join(__dirname,"..","app.js"),"utf8");
+ assert.match(app,/el\.contentEditable="true"/);
+ assert.match(app,/Preserve the browser's native contentEditable selection\/caret behaviour/);
+ assert.doesNotMatch(app,/e\.preventDefault\(\);e\.stopPropagation\(\);[\s\S]{0,500}dragState=\{type:"text"/);
+});
