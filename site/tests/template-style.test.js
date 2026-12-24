@@ -124,3 +124,12 @@ test("text blocks preserve native mouse and keyboard text selection",()=>{
  assert.match(app,/Preserve the browser's native contentEditable selection\/caret behaviour/);
  assert.doesNotMatch(app,/e\.preventDefault\(\);e\.stopPropagation\(\);[\s\S]{0,500}dragState=\{type:"text"/);
 });
+
+test("editable text uses non-overlapping line metrics and preserves entered whitespace",()=>{
+ const app=fs.readFileSync(path.join(__dirname,"..","app.js"),"utf8");
+ const css=fs.readFileSync(path.join(__dirname,"..","styles.css"),"utf8");
+ assert.match(app,/el\.addEventListener\("input",\(\)=>\{t\.text=\(el\.innerText\|\|el\.textContent\|\|""\)/);
+ assert.match(css,/line-height:1\.8!important/);
+ assert.match(css,/white-space:pre-wrap!important/);
+ assert.match(css,/word-break:normal!important/);
+});
