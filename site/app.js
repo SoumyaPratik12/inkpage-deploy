@@ -138,12 +138,12 @@
         t.text=(el.innerText??el.textContent??"").replace(/\\u00a0/g," ").replace(/\\r\\n?/g,"\\n").replace(/\\n+$/,"");
         const bounds=textBoxBounds(t,el);t.x=bounds.x;t.y=bounds.y;t.width=bounds.width;
         el.style.left=t.x+"px";el.style.top=t.y+"px";el.style.width=t.width+"px";
-        scheduleSave();
+        avoidTextCollisions(p,t.id);scheduleSave();
       });
       el.addEventListener("blur",()=>scheduleSave());
       el.addEventListener("pointerdown",e=>{activeTextId=t.id;if(tool!=="select")return;e.stopPropagation();textLayer.querySelectorAll(".text-block.ink-selected").forEach(node=>node.classList.remove("ink-selected"));selectedObject={type:"text",id:t.id};selectedStrokeIndex=-1;el.classList.add("ink-selected");status.textContent="Text selected — use the move grip to reposition or the corner grip to resize.";});
-      const move=document.createElement("button");move.type="button";move.className="text-move-handle";move.contentEditable="false";move.textContent="↕";move.title="Move text block";move.setAttribute("aria-label","Move text block");
-      const resize=document.createElement("button");resize.type="button";resize.className="text-resize-handle";resize.contentEditable="false";resize.textContent="↘";resize.title="Resize text block";resize.setAttribute("aria-label","Resize text block");
+      const move=document.createElement("button");move.type="button";move.className="text-move-handle";move.contentEditable="false";move.textContent="";move.title="Move text block";move.setAttribute("aria-label","Move text block");
+      const resize=document.createElement("button");resize.type="button";resize.className="text-resize-handle";resize.contentEditable="false";resize.textContent="";resize.title="Resize text block";resize.setAttribute("aria-label","Resize text block");
       const startManipulation=(kind,e)=>{
         e.preventDefault();e.stopPropagation();snapshot();activeTextId=t.id;selectedObject={type:"text",id:t.id};el.classList.add("ink-selected");
         const b=el.getBoundingClientRect();const pr=paper.getBoundingClientRect();
