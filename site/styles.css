@@ -1033,3 +1033,39 @@ body.theme-dark #paper.paper[data-template].dotted{
 body.theme-dark #paper.paper[data-template].grid{
  background-image:linear-gradient(to right,#778496 1px,transparent 1px),linear-gradient(to bottom,#778496 1px,transparent 1px)!important;
 }
+
+
+/* 30px notebook typography calibrated to the fixed 42px writing rhythm. */
+:root{--grid-step:42px;--editor-font-size:30px;--baseline-shift:11px}
+#paper.paper.lined,
+#paper.paper[data-template].lined{
+ background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 41px,#b7b2a8 41px,#b7b2a8 42px)!important;
+ background-size:100% 42px!important;background-position:0 0!important;
+}
+body.theme-dark #paper.paper.lined,
+body.theme-dark #paper.paper[data-template].lined{
+ background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 41px,#778496 41px,#778496 42px)!important;
+ background-size:100% 42px!important;background-position:0 0!important;
+}
+#paper.paper>#text-layer{
+ inset:167px 7% 24px!important;box-sizing:border-box!important;
+ padding:11px 0 0!important;padding-bottom:0!important;
+ margin:0!important;border:0!important;background:transparent!important;
+ font-family:Georgia,"Times New Roman",serif!important;font-size:30px!important;
+ line-height:42px!important;-webkit-text-size-adjust:100%!important;
+ font-kerning:normal!important;vertical-align:baseline!important;
+}
+#paper.paper>#text-layer,
+#paper.paper>#text-layer p,
+#paper.paper>#text-layer div,
+#paper.paper>#text-layer .writing-paragraph{
+ box-sizing:border-box!important;margin:0!important;padding:0!important;
+ line-height:42px!important;min-height:42px!important;
+ border:0!important;background:transparent!important;
+ font-kerning:normal!important;vertical-align:baseline!important;
+}
+#paper.paper>#text-layer .writing-paragraph{
+ font-size:var(--editor-font-size,30px)!important;
+ white-space:pre-wrap!important;overflow-wrap:anywhere!important;
+}
+#paper.paper>#text-layer [data-placeholder]:empty:before{line-height:42px!important}
