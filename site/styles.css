@@ -932,3 +932,26 @@ body.tool-select #paper.paper > .text-layer > .text-block{cursor:text!important}
 #paper.paper .text-block:focus .text-move-handle,
 #paper.paper .text-block:focus .text-resize-handle{opacity:1!important}
 #paper.paper .text-block{overflow-wrap:anywhere!important;word-break:normal!important;min-width:120px!important}
+
+
+/* Priority 1: predictable editable text geometry and guide-aligned multiline spacing. */
+#paper.paper > .text-layer > .text-block{
+  line-height:var(--inkpage-line-height,1.5)!important;
+  min-width:0!important;
+  max-width:calc(100% - 48px)!important;
+  padding:0 6px!important;
+  margin:0!important;
+  white-space:pre-wrap!important;
+  overflow-wrap:anywhere!important;
+  word-break:normal!important;
+  box-sizing:border-box!important;
+}
+#paper.paper > .text-layer > .text-block:focus{
+  outline:1px dashed var(--accent,#9b7854)!important;
+  outline-offset:2px!important;
+}
+#paper.paper > .text-layer > .text-block .text-move-handle,
+#paper.paper > .text-layer > .text-block .text-resize-handle{
+  user-select:none!important;
+  -webkit-user-select:none!important;
+}
