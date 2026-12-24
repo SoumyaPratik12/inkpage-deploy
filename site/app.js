@@ -108,93 +108,12 @@
   const templates=window.InkPageTemplates;
   function textLineHeight(p,t){return textLayout.metrics(p.paper||"plain",t.size||20).lineHeight+"px";}
   function snapTextPosition(pt,p,size){return textLayout.place(p.paper||"plain",pt.x,pt.y,size);}
-  function textBoxBounds(t,el){
-    const pageWidth=Math.max(1,paper.clientWidth),pageHeight=Math.max(1,paper.clientHeight);
-    const minWidth=Math.min(120,Math.max(1,pageWidth-48));
-    const maxWidth=Math.max(minWidth,pageWidth-48);
-    const rect=el.getBoundingClientRect();
-    const requestedWidth=Number.isFinite(Number(t.width))&&Number(t.width)>0?Number(t.width):(rect.width||Math.min(320,maxWidth));
-    const width=Math.max(minWidth,Math.min(maxWidth,requestedWidth));
-    const height=Math.max(32,rect.height||32);
-    const requestedX=Number.isFinite(Number(t.x))?Number(t.x):24;
-    const requestedY=Number.isFinite(Number(t.y))?Number(t.y):178;
-    const maxX=Math.max(24,pageWidth-24-width);
-    const maxY=Math.max(178,pageHeight-height-12);
-    return {x:Math.max(24,Math.min(maxX,requestedX)),y:Math.max(178,Math.min(maxY,requestedY)),width,height,maxWidth};
-  }
   function renderTexts(){
-    textLayer.replaceChildren();
-    const p=activePage(); if(!p)return;
-    const placed=[];
-    (Array.isArray(p.texts)?p.texts:[]).forEach(t=>{
-      if(!t||typeof t!=="object")return;
-      t.text=String(t.text??"").replace(/\r\n?/g,"\n");
-      t.size=Math.min(72,Math.max(10,Number(t.size)||20));
-      t.x=Number.isFinite(Number(t.x))?Number(t.x):24;
-      t.y=Number.isFinite(Number(t.y))?Number(t.y):178;
-      t.width=Number.isFinite(Number(t.width))?Number(t.width):Math.max(120,paper.clientWidth-t.x-24);
-      const el=document.createElement("div");
-      el.className="text-block";el.contentEditable="true";el.spellcheck=false;
-      el.setAttribute("role","textbox");el.setAttribute("aria-multiline","true");
-      el.textContent=t.text;el.dataset.id=t.id;
-      Object.assign(el.style,{left:t.x+"px",top:t.y+"px",width:t.width+"px",fontSize:t.size+"px",fontFamily:t.fontFamily||"Georgia, serif",textAlign:t.textAlign||"left",fontWeight:t.bold?"700":"400",fontStyle:t.italic?"italic":"normal",textDecoration:t.underline?"underline":"none","--inkpage-line-height":textLineHeight(p,t)});
-      if(selectedObject?.type==="text"&&selectedObject.id===t.id)el.classList.add("ink-selected");
-      el.setAttribute("aria-label",t.recognized?"Recognised handwriting text":"Typed text");
-      el.addEventListener("focus",()=>{activeTextId=t.id;document.getElementById("text-font").value=t.fontFamily||"Georgia, serif";document.getElementById("text-size").value=t.size||20;document.getElementById("text-size-value").textContent=t.size||20;document.getElementById("text-align").value=t.textAlign||"left";syncFormatButtons(t);});
-      // Preserve the browser's native contentEditable selection/caret behaviour.
-      el.addEventListener("input",()=>{
-        t.text=(el.innerText||el.textContent||"").replace(/\u00a0/g," ").replace(/\r\n?/g,"\n").replace(/\\n+$/,"");
-        const bounds=textBoxBounds(t,el);t.x=bounds.x;t.y=bounds.y;t.width=bounds.width;
-        el.style.left=t.x+"px";el.style.top=t.y+"px";el.style.width=t.width+"px";
-        scheduleSave();
-      });
-      el.addEventListener("blur",()=>{avoidTextCollisions(p,t.id);scheduleSave();});
-      el.addEventListener("pointerdown",e=>{activeTextId=t.id;if(tool!=="select")return;e.stopPropagation();textLayer.querySelectorAll(".text-block.ink-selected").forEach(node=>node.classList.remove("ink-selected"));selectedObject={type:"text",id:t.id};selectedStrokeIndex=-1;el.classList.add("ink-selected");status.textContent="Text selected — use the move grip to reposition or the corner grip to resize.";});
-      const move=document.createElement("button");move.type="button";move.className="text-move-handle";move.contentEditable="false";move.textContent="";move.title="Move text block";move.setAttribute("aria-label","Move text block");
-      const resize=document.createElement("button");resize.type="button";resize.className="text-resize-handle";resize.contentEditable="false";resize.textContent="";resize.title="Resize text block";resize.setAttribute("aria-label","Resize text block");
-      const startManipulation=(kind,e)=>{
-        e.preventDefault();e.stopPropagation();snapshot();activeTextId=t.id;selectedObject={type:"text",id:t.id};el.classList.add("ink-selected");
-        const b=el.getBoundingClientRect();const pr=paper.getBoundingClientRect();
-        const state={kind,id:t.id,startX:e.clientX,startY:e.clientY,x:t.x,y:t.y,width:b.width,height:b.height,offsetX:t.x,offsetY:t.y};
-        const movePointer=ev=>{
-          if(state.kind==="move"){
-            const maxX=paper.clientWidth-24-Math.min(120,state.width);
-            const maxY=paper.clientHeight-32;
-            t.x=Math.max(24,Math.min(maxX,state.x+ev.clientX-state.startX));
-            t.y=Math.max(178,Math.min(maxY,state.y+ev.clientY-state.startY));
-            el.style.left=t.x+"px";el.style.top=t.y+"px";
-          }else{
-            const maxWidth=paper.clientWidth-t.x-24;
-            t.width=Math.max(120,Math.min(maxWidth,state.width+ev.clientX-state.startX));
-            el.style.width=t.width+"px";
-          }
-        };
-        const finish=()=>{
-          window.removeEventListener("pointermove",movePointer);window.removeEventListener("pointerup",finish);window.removeEventListener("pointercancel",finish);
-          t.width=Math.min(t.width,paper.clientWidth-t.x-24);
-          avoidTextCollisions(p,t.id);scheduleSave();renderTexts();
-        };
-        window.addEventListener("pointermove",movePointer);window.addEventListener("pointerup",finish,{once:true});window.addEventListener("pointercancel",finish,{once:true});
-      };
-      move.addEventListener("pointerdown",e=>startManipulation("move",e));
-      resize.addEventListener("pointerdown",e=>startManipulation("resize",e));
-      el.append(move,resize);textLayer.append(el);
-      const initial=textBoxBounds(t,el);t.x=initial.x;t.y=initial.y;t.width=initial.width;el.style.left=t.x+"px";el.style.top=t.y+"px";el.style.width=t.width+"px";
-      // Keep legacy overlapping blocks readable without discarding their text.
-      if(t.text.trim())placed.push({t,el});
-    });
-    if(placed.length>1){let changed=false;for(let i=1;i<placed.length;i++){const current=placed[i],box=current.el.getBoundingClientRect();for(let j=0;j<i;j++){const prev=placed[j],r=prev.el.getBoundingClientRect();if(box.left<r.right-4&&box.right>r.left+4&&box.top<r.bottom-3&&box.bottom>r.top+3){current.t.y=Math.min(paper.clientHeight-current.el.offsetHeight-12,Math.max(current.t.y,prev.t.y+prev.el.offsetHeight+8));current.el.style.top=current.t.y+"px";changed=true;}}}if(changed)scheduleSave();}
-  }
-  function avoidTextCollisions(p,movingId){
-    const moving=p.texts.find(t=>t.id===movingId);if(!moving)return;
-    const el=textLayer.querySelector('[data-id="'+movingId+'"]');if(!el)return;
-    let y=moving.y,guard=0;
-    while(guard++<p.texts.length+2){
-      const box=el.getBoundingClientRect();let collision=null;
-      for(const other of p.texts){if(other.id===movingId)continue;const node=textLayer.querySelector('[data-id="'+other.id+'"]');if(!node)continue;const r=node.getBoundingClientRect();if(box.left<r.right-4&&box.right>r.left+4&&box.top<r.bottom-3&&box.bottom>r.top+3){collision={other,node};break;}}
-      if(!collision)break;
-      y=collision.other.y+collision.node.offsetHeight+8;moving.y=Math.min(y,paper.clientHeight-el.offsetHeight-12);el.style.top=moving.y+"px";
-    }
+    textLayer.replaceChildren();const p=activePage();if(!p)return;
+    textLayer.contentEditable="true";textLayer.spellcheck=false;textLayer.setAttribute("role","textbox");textLayer.setAttribute("aria-label","Notebook writing area");textLayer.setAttribute("aria-multiline","true");
+    (Array.isArray(p.texts)?p.texts:[]).forEach(t=>{if(!t||typeof t!=="object")return;const el=document.createElement("div");el.className="writing-paragraph";el.dataset.paragraphId=t.id||id();el.textContent=String(t.text??"").replace(/\r\n?/g,"\n");Object.assign(el.style,{fontSize:(t.size||20)+"px",fontFamily:t.fontFamily||"Georgia, serif",textAlign:t.textAlign||"left",fontWeight:t.bold?"700":"400",fontStyle:t.italic?"italic":"normal",textDecoration:t.underline?"underline":"none","--inkpage-line-height":textLineHeight(p,t)});el.addEventListener("pointerup",()=>{activeTextId=el.dataset.paragraphId;});textLayer.append(el);});
+    if(!textLayer.children.length){const el=document.createElement("div");el.className="writing-paragraph";el.dataset.paragraphId=id();el.dataset.placeholder="Start writing here…";el.style.setProperty("--inkpage-line-height",textLineHeight(p,{size:20}));el.style.fontSize="20px";el.style.fontFamily="Georgia, serif";textLayer.append(el);}
+    textLayer.oninput=()=>{const nodes=[...textLayer.children];p.texts=nodes.map((el,i)=>{const old=p.texts.find(x=>x.id===el.dataset.paragraphId)||{};const st=getComputedStyle(el);return{id:old.id||el.dataset.paragraphId,x:24,y:178+i*textLayout.metrics(p.paper||"lined",parseFloat(st.fontSize)||20).lineHeight,width:paper.clientWidth-48,text:(el.innerText||el.textContent||"").replace(/\u00a0/g," ").replace(/\r\n?/g,"\n").replace(/\n+$/,""),size:parseFloat(st.fontSize)||20,fontFamily:st.fontFamily,textAlign:st.textAlign,bold:parseInt(st.fontWeight,10)>=600,italic:st.fontStyle==="italic",underline:st.textDecorationLine.includes("underline")};}).filter(x=>x.text||nodes.length===1);scheduleSave();};
   }
   function point(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};}
   function strokeBounds(stroke){const xs=stroke.points.map(p=>p.x),ys=stroke.points.map(p=>p.y);return{x:Math.min(...xs),y:Math.min(...ys),right:Math.max(...xs),bottom:Math.max(...ys)};}
@@ -205,24 +124,7 @@
   canvas.addEventListener("pointerup",stopDrawing);canvas.addEventListener("pointercancel",stopDrawing);canvas.addEventListener("lostpointercapture",stopDrawing);
   function syncSizeControl(){const slider=document.getElementById("ink-size");const label=document.getElementById("size-label");const value=document.getElementById("size-value");const isEraser=tool==="eraser";slider.max=isEraser?48:12;slider.value=isEraser?eraserSize:penSize;slider.setAttribute("aria-label",isEraser?"Eraser size":"Pen size");label.textContent=isEraser?"Eraser size":"Pen size";value.textContent=slider.value;}
   document.querySelectorAll("[data-tool]").forEach(b=>b.addEventListener("click",()=>{tool=b.dataset.tool;document.querySelectorAll("[data-tool]").forEach(x=>x.classList.toggle("active",x===b));document.body.classList.toggle("tool-select",tool==="select");canvas.style.cursor=tool==="eraser"?"cell":tool==="select"?"grab":tool==="text"?"text":"crosshair";selectedObject=null;selectedStrokeIndex=-1;syncSizeControl();}));
-  function insertTextAt(pt){
-    const p=activePage();if(!p)return;
-    snapshot();
-    const size=Number(document.getElementById("text-size").value)||20;
-    const position=snapTextPosition({x:pt.x,y:Math.max(pt.y,178)},p,size);
-    const t={id:id(),x:position.x,y:position.y,width:Math.max(100,paper.clientWidth-position.x-24),text:"",size,fontFamily:document.getElementById("text-font").value,textAlign:document.getElementById("text-align").value,lineHeight:position.lineHeight};
-    p.texts.push(t);activeTextId=t.id;tool="text";
-    document.querySelectorAll("[data-tool]").forEach(b=>b.classList.toggle("active",b.dataset.tool==="text"));
-    document.body.classList.remove("tool-select");
-    renderTexts();
-    const el=textLayer.querySelector('[data-id="'+t.id+'"]');
-    el.focus();
-    const range=document.createRange();range.selectNodeContents(el);range.collapse(true);
-    const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);
-    el.scrollIntoView({block:"nearest",inline:"nearest"});
-    scheduleSave();
-  }
-  async function runHandwritingRecognition(){
+  function insertTextAt(pt){const p=activePage();if(!p)return;tool="text";document.querySelectorAll("[data-tool]").forEach(b=>b.classList.toggle("active",b.dataset.tool==="text"));document.body.classList.remove("tool-select");canvas.style.pointerEvents="none";textLayer.style.pointerEvents="auto";textLayer.focus();status.textContent="Write directly on the notebook page.";}  async function runHandwritingRecognition(){
     const p=activePage();if(!p)return;
     const button=document.getElementById("recognize-handwriting");
     button.disabled=true;
