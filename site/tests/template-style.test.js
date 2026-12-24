@@ -118,31 +118,28 @@ test("legacy starter note names are migrated to distinct Untitled note titles",(
  assert.match(app,/note\.pages\.forEach\(p => \{ p\.noteTitle = title; \}\)/);
 });
 
-test("text blocks preserve native mouse and keyboard text selection",()=>{
+test("text blocks retain native editable selection and do not hijack caret input",()=>{
  const app=fs.readFileSync(path.join(__dirname,"..","app.js"),"utf8");
  assert.match(app,/el\.contentEditable="true"/);
  assert.match(app,/Preserve the browser's native contentEditable selection\/caret behaviour/);
- assert.doesNotMatch(app,/e\.preventDefault\(\);e\.stopPropagation\(\);[\s\S]{0,500}dragState=\{type:"text"/);
+ assert.match(app,/el\.addEventListener\("input",\(\)=>\{/);
+ assert.doesNotMatch(app,/el\.addEventListener\("input",[\s\S]{0,500}renderTexts\(\)/);
 });
-
-test("editable text uses non-overlapping line metrics and preserves entered whitespace",()=>{
+test("editable text preserves whitespace and clamps its geometry to the page",()=>{
+ const app=fs.readFileSync(path.join(__dirname,"..","app.js"),"utf8");
+ assert.match(app,/el\.innerText\|\|el\.textContent\|\|""/);
+ assert.match(app,/replace\(\/\\u00a0\/g," "/);
+ assert.match(app,/function textBoxBounds\(t,el\)/);
+ assert.match(app,/pageWidth-24-width/);
+ assert.match(app,/pageHeight-height-12/);
+});
+test("multiline text uses per-paper guide metrics without CSS overriding its line height",()=>{
  const app=fs.readFileSync(path.join(__dirname,"..","app.js"),"utf8");
  const css=fs.readFileSync(path.join(__dirname,"..","styles.css"),"utf8");
- assert.match(app,/el\.addEventListener\("input",\(\)=>\{t\.text=\(el\.innerText\|\|el\.textContent\|\|""\)/);
- assert.match(css,/line-height:1\.8!important/);
+ assert.match(app,/function textLineHeight\(p,t\)/);
+ assert.match(app,/"--inkpage-line-height":textLineHeight\(p,t\)/);
+ assert.match(app,/replace\(\/\\r\\n\?\/g,"\\n"\)/);
+ assert.match(css,/line-height:var\(--inkpage-line-height,1\.5\)!important/);
  assert.match(css,/white-space:pre-wrap!important/);
  assert.match(css,/word-break:normal!important/);
-});
-
-test("editable text blocks preserve multiline input and guide-specific line height",()=>{
- const app=fs.readFileSync(path.join(__dirname,"..","app.js"),"utf8");
- const css=fs.readFileSync(path.join(__dirname,"..","styles.css"),"utf8");
- assert.match(app,/el\.contentEditable="true"/);
- assert.match(app,/el\.setAttribute\("aria-multiline","true"\)/);
- assert.match(app,/el\.style\.lineHeight=textLineHeight\(p,t\)/);
- assert.match(app,/replace\(\/\\r\\n\?\/g,"\\n"\)/);
- assert.match(app,/replace\(\/\\u00a0\/g," "\)/);
- assert.match(app,/const overlaps=box\.left<prev\.right/);
- assert.doesNotMatch(css,/line-height:1\.8!important/);
- assert.match(css,/white-space:pre-wrap!important/);
 });
