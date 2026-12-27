@@ -176,6 +176,8 @@ test("30px notebook typography keeps exact 42px editor rhythm and baseline paddi
  assert.match(html,/<output id="text-size-value">30<\/output>/);
  assert.match(app,/el\.style\.fontSize="30px"/);
  assert.ok(css.includes("padding:11px 0 0!important"));
+ assert.ok(css.includes("padding:5px 0 0!important"),"typed text sits between ruled lines, not on them");
+ assert.ok(!css.includes("padding:17px 0 0!important"));
  assert.ok(css.includes("font-size:30px!important"));
  assert.ok(css.includes("line-height:42px!important"));
  assert.ok(css.includes("background-position:0 0!important"));

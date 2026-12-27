@@ -1071,7 +1071,12 @@ body.theme-dark #paper.paper[data-template].lined{
 #paper.paper>#text-layer [data-placeholder]:empty:before{line-height:42px!important}
 
 
-/* Lower the text line box visibly toward the rule below; keep the 42px rhythm. */
+/* Keep typed glyphs between the ruled lines: the baseline sits above the
+   rule below so descenders (g, j, p, y) do not cross it, while ascenders
+   stay clear of the rule above. Keep the 42px rhythm. */
 #paper.paper>#text-layer{
-  padding:17px 0 0!important;
+  padding:5px 0 0!important;
+}
+#paper.paper > .notebook-page-header{
+  top:54px!important;
 }
