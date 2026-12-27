@@ -2,11 +2,10 @@
 "use strict";
 const T={
  "basic-paper":{name:"Basic"},
- "daily-planner":{name:"Daily"},
- "meeting-notes":{name:"Meeting"}
+ "daily-planner":{name:"Daily"}
 };
 const PAPER="#ffffff",INK="#171717",RULE="#555555";
-function normalize(id){return T[id]?id:({"minimal-journal":"basic-paper","pastel-journal":"basic-paper","vintage-paper":"basic-paper","bullet-journal":"basic-paper","dark-notebook":"basic-paper","luxury-ivory":"basic-paper","classic-leather":"basic-paper"}[id]||"basic-paper");}
+function normalize(id){return T[id]?id:({"meeting-notes":"basic-paper","minimal-journal":"basic-paper","pastel-journal":"basic-paper","vintage-paper":"basic-paper","bullet-journal":"basic-paper","dark-notebook":"basic-paper","luxury-ivory":"basic-paper","classic-leather":"basic-paper"}[id]||"basic-paper");}
 function get(id){const key=normalize(id);return T[key];}
 function node(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;}
 function line(cls){return node("span",cls||"template-line");}

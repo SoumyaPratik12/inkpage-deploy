@@ -30,7 +30,7 @@ test("fit workspace uses portrait reference proportions and suppresses legacy pa
 });
 
 test("reference templates render daily and meeting sections",()=>{
- assert.match(source,/Priorities/);assert.match(source,/Schedule/);assert.match(source,/MEETING/);
+ assert.match(source,/Priorities/);assert.match(source,/Schedule/);assert.doesNotMatch(source,/"meeting-notes":\{name:"Meeting"\}/);
  assert.match(source,/ref-daily-cols/);
  assert.match(css,/\.ref-bar/);
  assert.match(css,/\.ref-pill/);
@@ -43,7 +43,7 @@ test("navigation uses New Note and Your Note labels",()=>{const html=fs.readFile
 test("page navigation lives in expandable note subdirectories",()=>{const css=fs.readFileSync(path.join(__dirname,"..","styles.css"),"utf8");const app=fs.readFileSync(path.join(__dirname,"..","app.js"),"utf8");const html=fs.readFileSync(path.join(__dirname,"..","index.html"),"utf8");assert.doesNotMatch(html,/id="page-dial"/);assert.match(css,/\.note-tree-children/);assert.match(css,/\.note-page-list/);assert.match(app,/function noteGroups\(/);assert.match(app,/className="note-page-row"/);assert.match(app,/item\.addEventListener\("click",\(\)=>openPage\(page\.id\)\)/);});
 test("template sections do not draw a second paper-guide layer",()=>{const css=fs.readFileSync(path.join(__dirname,"..","styles.css"),"utf8");assert.match(css,/\.template-writing-lines\{background:none!important/);});
 
-test("template dropdown exposes the three reference templates while paper defaults to Lined",()=>{const html=fs.readFileSync(path.join(__dirname,"..","index.html"),"utf8");const app=fs.readFileSync(path.join(__dirname,"..","app.js"),"utf8");const select=html.match(/<select id="page-template"[\s\S]*?<\/select>/)?.[0]||"";for(const label of ["Basic","Daily","Meeting"])assert.match(select,new RegExp(">"+label+"<"));assert.match(html,/<select id="paper-style"[\s\S]*?<option value="lined">Lined<\/option>/);assert.match(app,/paper:"lined"/);assert.match(app,/if\(!p\.paper\)p\.paper="lined"/);assert.doesNotMatch(app,/activePage\(\)\.templateId="basic-paper"/);});
+test("template dropdown exposes the two reference templates while paper defaults to Lined",()=>{const html=fs.readFileSync(path.join(__dirname,"..","index.html"),"utf8");const app=fs.readFileSync(path.join(__dirname,"..","app.js"),"utf8");const select=html.match(/<select id="page-template"[\s\S]*?<\/select>/)?.[0]||"";for(const label of ["Basic","Daily"])assert.match(select,new RegExp(">"+label+"<"));assert.match(html,/<select id="paper-style"[\s\S]*?<option value="lined">Lined<\/option>/);assert.match(app,/paper:"lined"/);assert.match(app,/if\(!p\.paper\)p\.paper="lined"/);assert.doesNotMatch(app,/activePage\(\)\.templateId="basic-paper"/);});
 
 
 test("template writing decorations cannot add duplicate horizontal guides",()=>{

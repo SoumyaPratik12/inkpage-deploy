@@ -6,9 +6,9 @@ const path = require("node:path");
 global.window = {};
 const templates = require("../templates.js");
 
-const expected = ["basic-paper", "daily-planner", "meeting-notes"];
+const expected = ["basic-paper", "daily-planner"];
 
-test("only Basic, Daily and Meeting templates are registered", () => { assert.deepEqual(templates.ids.slice().sort(), expected.slice().sort()); for (const id of expected) assert.ok(templates.get(id).name); });
+test("only Basic and Daily templates are registered", () => { assert.deepEqual(templates.ids.slice().sort(), expected.slice().sort()); for (const id of expected) assert.ok(templates.get(id).name); });
 
 test("all templates start content below the shared header", () => { for (const id of expected) assert.equal(templates.contentTop(id),160); });
 
