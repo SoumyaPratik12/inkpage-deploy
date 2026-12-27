@@ -1305,3 +1305,9 @@ body.theme-dark .ref-bar{background:#2a3140;color:#eef0f4}
 #paper.paper[data-template="daily-planner"]>#text-layer{inset:690px 7% auto!important;height:336px}
 #paper.paper[data-template="meeting-notes"]>#text-layer{inset:437px 7% auto!important;height:252px}
 .ref-discussion-space{height:280px}
+
+/* Writing-area dotted lines restored; page height fixed so notes fit. */
+#paper.paper[data-template]{height:1180px!important;min-height:1180px!important}
+#paper.paper[data-template]>#text-layer{background-image:radial-gradient(circle,var(--muted) 1px,transparent 1.3px)!important;background-size:7px 42px!important;background-position:0 24px!important;background-repeat:repeat!important}
+#paper.paper[data-template="meeting-notes"]>#text-layer{height:294px}
+.ref-discussion-space{height:336px}
