@@ -1080,3 +1080,67 @@ body.theme-dark #paper.paper[data-template].lined{
 #paper.paper > .notebook-page-header{
   top:54px!important;
 }
+
+
+/* ============================================================
+   InkPage UI v2 — A · Clean Minimal (light) + C · Dark Premium
+   Approved by Soumya 2026-12-28. Layout: left notes sidebar,
+   minimal toolbar card, notebook page on a calm stage.
+   Writing geometry is unchanged: 30px Georgia, 42px rhythm,
+   text between the ruled lines.
+   ============================================================ */
+body{--surface:#fbfaf7;--surface-soft:#eceae3;--paper:#fffdf8;--ink:#26281f;--muted:#7c7e72;--line:#e5e2d8;--rule:#ddd8ca;--accent:#26281f;background:#f4f4f1;color:var(--ink)}
+.topbar{height:60px;padding:0 20px;background:var(--surface);border-bottom:1px solid var(--line)}
+.brand{font-size:21px;color:var(--ink)}
+.brand-mark{background:#26281f;border-radius:8px}
+.button-dark{background:#26281f;color:#fff;border-radius:9px}
+.button-light{background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:9px}
+.button-quiet{color:var(--muted)}
+.save-status{color:var(--muted)}
+.layout{display:grid!important;grid-template-columns:232px minmax(0,1fr)!important;grid-template-rows:none!important;min-height:calc(100vh - 60px)}
+.sidebar{flex-direction:column!important;align-items:stretch!important;min-height:0!important;max-height:none!important;padding:18px 12px!important;background:var(--surface-soft)!important;border-right:1px solid var(--line)!important;border-bottom:0!important;overflow-y:auto}
+.sidebar-heading{padding:0 8px 12px!important}
+.page-list{display:grid!important;flex:none!important;overflow:visible!important;padding:0!important}
+.note-tree-group{background:transparent;border:0}
+.note-tree-parent{border-radius:10px;padding:10px 11px}
+.note-tree-parent.active{background:var(--surface);box-shadow:0 1px 5px rgba(38,40,31,.09)}
+.note-page-row{border-radius:8px}
+.sidebar-note{display:block!important;color:var(--muted)}
+.workspace{padding:26px clamp(16px,3vw,40px) 30px!important;background:transparent}
+.welcome-row{margin-bottom:16px}
+.eyebrow{color:var(--muted)}
+h1{font-size:clamp(26px,3vw,36px);color:var(--ink)}
+.subheading{color:var(--muted)}
+.toolbar{background:var(--surface)!important;border:1px solid var(--line)!important;border-radius:12px!important;padding:8px 12px!important;box-shadow:0 1px 4px rgba(38,40,31,.05)}
+.tool{border-radius:8px;color:var(--ink)}
+.tool:hover,.tool.active{background:var(--surface-soft)!important;color:var(--ink)}
+.control-label,.paper-control{color:var(--muted)}
+.control-label select,.paper-control select{background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:8px}
+.paper-wrap{background:#e9e7df!important;border:1px solid var(--line)!important;border-top:0!important;border-radius:0 0 14px 14px!important;padding:clamp(12px,2vw,26px)!important}
+#paper.paper{background-color:var(--paper)!important;border-radius:16px!important;box-shadow:0 12px 34px rgba(38,40,31,.14)!important}
+#paper.paper.lined,#paper.paper[data-template].lined{background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 41px,var(--rule) 41px,var(--rule) 42px)!important;background-size:100% 42px!important;background-position:0 0!important}
+#paper.paper>.notebook-page-header{color:var(--ink)!important}
+#paper.paper>#text-layer{color:var(--ink)}
+.hint{color:var(--muted)}
+
+/* C · Dark Premium */
+body.theme-dark{--surface:#1b2029;--surface-soft:#171c24;--paper:#20262f;--ink:#eef0f4;--muted:#9aa3b2;--line:#2b333f;--rule:#39434f;--accent:#c4a7e7;background:#14181f;color:var(--ink)}
+body.theme-dark .topbar,body.theme-dark .toolbar{background:var(--surface)!important;border-color:var(--line)!important}
+body.theme-dark .brand-mark{background:#c4a7e7;color:#1c1428}
+body.theme-dark .button-dark{background:#c4a7e7;color:#1c1428}
+body.theme-dark .sidebar{background:var(--surface-soft)!important;border-color:var(--line)!important}
+body.theme-dark .note-tree-parent.active{background:#262d3a;box-shadow:none}
+body.theme-dark .tool:hover,body.theme-dark .tool.active{background:#2e3644!important;color:#fff}
+body.theme-dark .control-label select,body.theme-dark .paper-control select{background:#232a35;border-color:var(--line);color:var(--ink)}
+body.theme-dark .paper-wrap{background:#101318!important;border-color:var(--line)!important}
+body.theme-dark #paper.paper{background-color:#20262f!important;box-shadow:0 12px 34px rgba(0,0,0,.5)!important}
+body.theme-dark #paper.paper.lined,body.theme-dark #paper.paper[data-template].lined{background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 41px,#39434f 41px,#39434f 42px)!important}
+body.theme-dark #paper.paper>.notebook-page-header{color:#eef0f4!important}
+
+@media(max-width:760px){
+  .layout{grid-template-columns:1fr!important}
+  .sidebar{flex-direction:row!important;align-items:center!important;overflow-x:auto!important;border-right:0!important;border-bottom:1px solid var(--line)!important;padding:10px 12px!important}
+  .page-list{display:flex!important;overflow-x:auto!important}
+  .sidebar-note{display:none!important}
+  .workspace{padding:18px 12px 24px!important}
+}
