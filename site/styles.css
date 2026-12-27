@@ -1173,7 +1173,7 @@ body.theme-dark .daily-focus{background:#262d3a}
 body.theme-dark .daily-task{border-bottom-color:#2b333f}
 body.theme-dark .daily-box{border-color:#4a5566}
 /* Descenders fully between rules: lift writing layer further. */
-#paper.paper>#text-layer{inset:140px 7% 24px!important}
+#paper.paper>#text-layer{inset:132px 7% 24px!important}
 /* Toolbar: only the active tool looks active. */
 .toolbar .tool{background:transparent!important;outline:none!important;box-shadow:none!important}
 .toolbar .tool.active{background:var(--surface-soft)!important}
@@ -1225,7 +1225,7 @@ body.theme-dark .page-tag{background:#c4a7e7;color:#1c1428}
 #paper.paper[data-template="daily-planner"] .daily-overlay{top:104px;pointer-events:auto}
 .daily-focus-text,.daily-task-text{font-size:14.5px;color:var(--ink);outline:none;flex:1}
 .daily-task{padding:8px 2px}
-#paper.paper[data-template="daily-planner"]>#text-layer{inset:266px 7% 24px!important}
+#paper.paper[data-template="daily-planner"]>#text-layer{inset:258px 7% 24px!important}
 @media(max-width:760px){
   .sidebar-logo{margin:0 8px 0 2px;white-space:nowrap}
   .sidebar-new-note{width:auto;margin:0;white-space:nowrap;padding:8px 12px}
