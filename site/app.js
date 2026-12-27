@@ -175,7 +175,7 @@
     const p=activePage();if(!p)return;snapshot();p.templateId=e.target.value;
     
     paper.className="paper "+p.paper+" size-"+(p.pageSize||"fit");
-    templates.apply(paper,p.templateId);requestAnimationFrame(()=>{resizeCanvas();renderTexts();});
+    templates.apply(paper,p.templateId);renderPage();
     scheduleSave();
   });
   document.getElementById("page-size").addEventListener("change",e=>{const p=activePage();if(!p)return;snapshot();p.pageSize=e.target.value;paper.className="paper "+p.paper+" size-"+p.pageSize;requestAnimationFrame(()=>{resizeCanvas();renderTexts();});scheduleSave();});
