@@ -1149,3 +1149,5 @@ body.theme-dark #paper.paper>.notebook-page-header{color:#eef0f4!important}
 #paper.paper>#text-layer,#paper.paper>#text-layer .writing-paragraph{color:var(--ink)!important;caret-color:var(--ink)}
 body.theme-dark #paper.paper>#text-layer,body.theme-dark #paper.paper>#text-layer .writing-paragraph{color:#eef0f4!important;caret-color:#eef0f4}
 #paper.paper>#text-layer .writing-paragraph[data-placeholder]:empty:before{color:var(--muted)!important}
+/* Lift typed lines a further 6px so descenders also clear the lower rule. */
+#paper.paper>#text-layer{inset:161px 7% 24px!important}
