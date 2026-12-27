@@ -13,7 +13,7 @@ test("every template and theme uses the exact shared reference page geometry",()
  assert.ok(source.includes("const left=w*.07,right=w*.93,top=160"));
 });
 test("all templates use the same NOTES and date header",()=>{
- assert.ok(source.includes('key==="daily-planner"?"DAILY":key==="meeting-notes"?"MEETING":"NOTES"'));
+ assert.ok(source.includes('key==="daily-planner"?"DAILY":"NOTES"'));
  assert.ok(source.includes('label=node("span","template-note-date-label","date")'));
  assert.doesNotMatch(source,/insertAdjacentHTML|template-fields|template-section-label/);
 });
@@ -29,13 +29,11 @@ test("fit workspace uses portrait reference proportions and suppresses legacy pa
   assert.match(css,/#paper\.paper::before\{[\s\S]*?left:7%!important;[\s\S]*?right:7%!important/);
 });
 
-test("daily and meeting templates render their dedicated sections",()=>{
- assert.match(source,/Priorities/);
- assert.match(source,/Schedule/);
- assert.match(source,/Discussion \/ Notes/);
- assert.match(source,/Action Items/);
- assert.match(css,/\.template-daily-columns/);
- assert.match(css,/\.template-meeting-meta/);
+test("daily planner renders focus and checklist overlay",()=>{
+ assert.match(source,/TODAY'S FOCUS/);
+ assert.match(source,/daily-overlay/);
+ assert.match(css,/\.daily-focus/);
+ assert.match(css,/\.daily-task/);
 });
 
 test("Creative theme is removed and Dark theme has high contrast",()=>{const html=fs.readFileSync(path.join(__dirname,"..","index.html"),"utf8");const app=fs.readFileSync(path.join(__dirname,"..","app.js"),"utf8");assert.doesNotMatch(html,/value="creative"/);assert.match(app,/allowed=\["modern","dark"\]/);assert.match(css,/body\.theme-dark #paper\.paper\{background-color:#202833!important/);});
@@ -45,7 +43,7 @@ test("navigation uses New Note and Your Note labels",()=>{const html=fs.readFile
 test("page navigation lives in expandable note subdirectories",()=>{const css=fs.readFileSync(path.join(__dirname,"..","styles.css"),"utf8");const app=fs.readFileSync(path.join(__dirname,"..","app.js"),"utf8");const html=fs.readFileSync(path.join(__dirname,"..","index.html"),"utf8");assert.doesNotMatch(html,/id="page-dial"/);assert.match(css,/\.note-tree-children/);assert.match(css,/\.note-page-list/);assert.match(app,/function noteGroups\(/);assert.match(app,/className="note-page-row"/);assert.match(app,/item\.addEventListener\("click",\(\)=>openPage\(page\.id\)\)/);});
 test("template sections do not draw a second paper-guide layer",()=>{const css=fs.readFileSync(path.join(__dirname,"..","styles.css"),"utf8");assert.match(css,/\.template-writing-lines\{background:none!important/);});
 
-test("template dropdown exposes all four named templates while paper defaults to Lined",()=>{const html=fs.readFileSync(path.join(__dirname,"..","index.html"),"utf8");const app=fs.readFileSync(path.join(__dirname,"..","app.js"),"utf8");const select=html.match(/<select id="page-template"[\s\S]*?<\/select>/)?.[0]||"";for(const label of ["Basic","Minimal","Meeting","Daily"])assert.match(select,new RegExp(">"+label+"<"));assert.match(html,/<select id="paper-style"[\s\S]*?<option value="lined">Lined<\/option>/);assert.match(app,/paper:"lined"/);assert.match(app,/if\(!p\.paper\)p\.paper="lined"/);assert.doesNotMatch(app,/activePage\(\)\.templateId="basic-paper"/);});
+test("template dropdown exposes the three page designs while paper defaults to Lined",()=>{const html=fs.readFileSync(path.join(__dirname,"..","index.html"),"utf8");const app=fs.readFileSync(path.join(__dirname,"..","app.js"),"utf8");const select=html.match(/<select id="page-template"[\s\S]*?<\/select>/)?.[0]||"";for(const label of ["Classic Ruled","Minimal Dotted","Daily Planner"])assert.match(select,new RegExp(">"+label+"<"));assert.match(html,/<select id="paper-style"[\s\S]*?<option value="lined">Lined<\/option>/);assert.match(app,/paper:"lined"/);assert.match(app,/if\(!p\.paper\)p\.paper="lined"/);assert.doesNotMatch(app,/activePage\(\)\.templateId="basic-paper"/);});
 
 
 test("template writing decorations cannot add duplicate horizontal guides",()=>{

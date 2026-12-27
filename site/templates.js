@@ -1,20 +1,19 @@
 (function(root){
 "use strict";
 const T={
- "basic-paper":{name:"Basic"},
- "minimal-journal":{name:"Minimal"},
- "daily-planner":{name:"Daily"},
- "meeting-notes":{name:"Meeting"}
+ "basic-paper":{name:"Classic Ruled"},
+ "minimal-journal":{name:"Minimal Dotted"},
+ "daily-planner":{name:"Daily Planner"}
 };
 const PAPER="#ffffff",INK="#171717",RULE="#555555";
-function normalize(id){return T[id]?id:({"pastel-journal":"basic-paper","vintage-paper":"basic-paper","bullet-journal":"basic-paper","dark-notebook":"basic-paper","luxury-ivory":"basic-paper","classic-leather":"basic-paper"}[id]||"basic-paper");}
+function normalize(id){return T[id]?id:({"meeting-notes":"basic-paper","pastel-journal":"basic-paper","vintage-paper":"basic-paper","bullet-journal":"basic-paper","dark-notebook":"basic-paper","luxury-ivory":"basic-paper","classic-leather":"basic-paper"}[id]||"basic-paper");}
 function get(id){const key=normalize(id);return T[key];}
 function node(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;}
 function line(cls){return node("span",cls||"template-line");}
 function section(title,cls){const wrap=node("section","template-section "+(cls||""));wrap.append(node("div","template-section-title",title));return wrap;}
 function checklist(count){const list=node("div","template-checklist");for(let i=0;i<count;i++){const row=node("div","template-check-row");row.append(node("span","template-checkbox"),line());list.append(row);}return list;}
 function addHeader(layer,key){
- const header=node("div","template-note-header"),pill=node("span","template-note-pill",key==="daily-planner"?"DAILY":key==="meeting-notes"?"MEETING":"NOTES"),date=node("span","template-note-date"),label=node("span","template-note-date-label","date"),dateLine=node("span","template-note-date-line",new Date().toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}));
+ const header=node("div","template-note-header"),pill=node("span","template-note-pill",key==="daily-planner"?"DAILY":"NOTES"),date=node("span","template-note-date"),label=node("span","template-note-date-label","date"),dateLine=node("span","template-note-date-line",new Date().toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}));
  date.append(label,dateLine);header.append(pill,date);layer.append(header);
 }
 function apply(paper,id){
@@ -22,23 +21,11 @@ function apply(paper,id){
  paper.style.setProperty("--template-paper",PAPER);paper.style.setProperty("--template-ink",INK);paper.style.setProperty("--template-rule",RULE);
  let layer=paper.querySelector(".template-layer");if(!layer){layer=node("div","template-layer");paper.prepend(layer);}layer.replaceChildren();
  if(key==="daily-planner"){
-  const body=node("div","template-content template-daily"),columns=node("div","template-daily-columns"),left=node("div","template-daily-left"),right=node("div","template-daily-right");
-  const priorities=section("Priorities");priorities.append(checklist(3));
-  const todo=section("To Do","template-todo");todo.append(checklist(4));left.append(priorities,todo);
-  const schedule=section("Schedule");const times=node("div","template-schedule");
-  for(let hour=7;hour<=21;hour++){const row=node("div","template-schedule-row");row.append(node("span","template-time",String(hour).padStart(2,"0")+":00"),line());times.append(row);}schedule.append(times);right.append(schedule);
-  columns.append(left,right);body.append(columns);const notes=section("Notes","template-daily-notes");notes.append(node("div","template-writing-lines"));body.append(notes);layer.append(body);
- }
- if(key==="meeting-notes"){
-  const body=node("div","template-content template-meeting");
-  const meta=node("div","template-meeting-meta");
-  [["Meeting Title","Attendees"],["Time","Location"]].forEach((group,index)=>{const col=node("div","template-meta-column");group.forEach(label=>{const row=node("div","template-meta-row");row.append(node("span","template-meta-label",label+":"),line());col.append(row);});meta.append(col);});
-  body.append(meta);
-  const agenda=section("Agenda");agenda.append(checklist(3));body.append(agenda);
-  const notes=section("Discussion / Notes","template-meeting-notes");notes.append(node("div","template-writing-lines"));body.append(notes);
-  const actions=section("Action Items","template-action-section"),table=node("div","template-action-table");
-  const headers=node("div","template-action-head");["Action Items","Owner","Due Date"].forEach(x=>headers.append(node("span","",x)));table.append(headers);
-  for(let i=0;i<4;i++){const row=node("div","template-action-row");row.append(node("span","template-action-task",i===0?node("span","template-checkbox"):node("span","template-checkbox")),line(),line(),line());table.append(row);}actions.append(table);body.append(actions);layer.append(body);
+  const body=node("div","daily-overlay");
+  const focus=node("div","daily-focus");focus.append(node("span","daily-focus-label","TODAY'S FOCUS"),node("span","daily-focus-line"));
+  const tasks=node("div","daily-tasks");
+  for(let i=0;i<3;i++){const row=node("div","daily-task");row.append(node("span","daily-box"),node("span","daily-task-line"));tasks.append(row);}
+  body.append(focus,tasks);layer.append(body);
  }
  return layer;
 }
@@ -57,8 +44,8 @@ function draw(ctx,w,h,id,paperStyle="dotted",dark=false){
    for(let x=left;x<right;x+=42){ctx.beginPath();ctx.moveTo(x,top);ctx.lineTo(x,bottom);ctx.stroke();}
  }
  ctx.fillStyle=inkColor;ctx.font="600 25px Georgia,serif";ctx.textAlign="left";ctx.textBaseline="alphabetic";ctx.fillText("Notes",left,108);
- if(key==="daily-planner"||key==="meeting-notes"){
-   ctx.font="600 14px Arial,sans-serif";ctx.fillStyle=inkColor;ctx.fillText(key==="daily-planner"?"Priorities":"Agenda",left,190);
+ if(key==="daily-planner"){
+   ctx.font="600 14px Arial,sans-serif";ctx.fillStyle=inkColor;ctx.fillText("Today's Focus",left,190);
  }
  ctx.restore();
 }

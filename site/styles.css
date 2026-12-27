@@ -1151,3 +1151,30 @@ body.theme-dark #paper.paper>#text-layer,body.theme-dark #paper.paper>#text-laye
 #paper.paper>#text-layer .writing-paragraph[data-placeholder]:empty:before{color:var(--muted)!important}
 /* Lift typed lines a further 6px so descenders also clear the lower rule. */
 #paper.paper>#text-layer{inset:161px 7% 24px!important}
+
+/* Page designs (approved 2026-12-28): 1 Classic Ruled, 2 Minimal Dotted, 4 Daily Planner. */
+/* 1 · Classic Ruled — soft red margin line */
+#paper.paper[data-template="basic-paper"]::after{content:""!important;display:block!important;position:absolute!important;top:0!important;bottom:0!important;left:52px!important;width:1px!important;background:#e8b4b0!important;opacity:.6!important;z-index:0!important;pointer-events:none!important}
+body.theme-dark #paper.paper[data-template="basic-paper"]::after{background:#8a5a63!important}
+/* 2 · Minimal Dotted — dot grid page */
+#paper.paper[data-template="minimal-journal"]{background-image:radial-gradient(circle,var(--rule) 1.15px,transparent 1.45px)!important;background-size:42px 42px!important;background-position:21px 181px!important}
+#paper.paper[data-template="minimal-journal"]>.notebook-page-header{font-weight:400!important;letter-spacing:-.5px!important}
+/* 4 · Daily Planner — focus + checklist overlay above the writing area */
+#paper.paper[data-template="daily-planner"]>.template-layer{display:block!important;position:absolute!important;inset:0!important;z-index:1!important;pointer-events:none!important;background:none!important}
+.daily-overlay{position:absolute;left:7%;right:7%;top:104px;display:grid;gap:10px}
+.daily-focus{background:#f1eee3;border-radius:10px;padding:9px 14px;display:grid;gap:5px}
+.daily-focus-label{font:700 10px Inter,system-ui,sans-serif;letter-spacing:1.2px;color:var(--muted)}
+.daily-focus-line{display:block;height:1px;background:var(--rule)}
+.daily-tasks{display:grid;gap:2px}
+.daily-task{display:flex;align-items:center;gap:10px;padding:5px 2px;border-bottom:1px solid #eee9da}
+.daily-box{width:16px;height:16px;border:1.6px solid #b9b4a2;border-radius:5px;flex:none}
+.daily-task-line{flex:1;height:1px;background:var(--rule);opacity:.7}
+body.theme-dark .daily-focus{background:#262d3a}
+body.theme-dark .daily-task{border-bottom-color:#2b333f}
+body.theme-dark .daily-box{border-color:#4a5566}
+/* Descenders fully between rules: lift writing layer further. */
+#paper.paper>#text-layer{inset:151px 7% 24px!important}
+/* Toolbar: only the active tool looks active. */
+.toolbar .tool{background:transparent!important;outline:none!important;box-shadow:none!important}
+.toolbar .tool.active{background:var(--surface-soft)!important}
+.toolbar .tool:focus-visible{outline:2px solid var(--accent)!important;outline-offset:1px}
