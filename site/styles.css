@@ -1279,3 +1279,14 @@ body.theme-dark .ref-bar{background:#2a3140;color:#eef0f4}
   .ref-daily-cols{gap:18px}
   .ref-schedule{padding-left:14px}
 }
+
+/* Reference fix: overlay visible on every template, dotted lines only,
+   no scrollbar inside the writing layer, baseline 1px above the line. */
+#paper.paper[data-template]>.template-layer{display:block!important;position:absolute!important;inset:0!important;z-index:2!important;pointer-events:none!important;background:none!important}
+#paper.paper.lined[data-template],#paper.paper.dotted[data-template],#paper.paper.grid[data-template],#paper.paper.plain[data-template]{background-image:radial-gradient(circle,var(--muted) 1px,transparent 1.3px)!important;background-size:7px 42px!important;background-position:0 30px!important}
+#paper.paper{height:auto!important}
+#paper.paper>#text-layer{overflow:hidden!important;scrollbar-width:none}
+#paper.paper>#text-layer::-webkit-scrollbar{display:none}
+#paper.paper[data-template="basic-paper"]>#text-layer{inset:111px 7% 24px!important}
+#paper.paper[data-template="daily-planner"]>#text-layer{inset:704px 7% 24px!important}
+#paper.paper[data-template="meeting-notes"]>#text-layer{inset:451px 7% 230px!important}
