@@ -22,9 +22,9 @@ function apply(paper,id){
  let layer=paper.querySelector(".template-layer");if(!layer){layer=node("div","template-layer");paper.prepend(layer);}layer.replaceChildren();
  if(key==="daily-planner"){
   const body=node("div","daily-overlay");
-  const focus=node("div","daily-focus");focus.append(node("span","daily-focus-label","TODAY'S FOCUS"),node("span","daily-focus-line"));
+  const focus=node("div","daily-focus");const focusText=node("span","daily-focus-text","Write today's main focus…");focusText.contentEditable="true";focus.append(node("span","daily-focus-label","TODAY'S FOCUS"),focusText);
   const tasks=node("div","daily-tasks");
-  for(let i=0;i<3;i++){const row=node("div","daily-task");row.append(node("span","daily-box"),node("span","daily-task-line"));tasks.append(row);}
+  for(let i=0;i<3;i++){const row=node("div","daily-task");const taskText=node("span","daily-task-text","Add a task…");taskText.contentEditable="true";row.append(node("span","daily-box"),taskText);tasks.append(row);}
   body.append(focus,tasks);layer.append(body);
  }
  return layer;

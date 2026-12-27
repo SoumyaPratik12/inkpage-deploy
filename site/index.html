@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f4ed">
   <title>InkPage — Your thoughts. Your handwriting. Your pages.</title>
-  <link rel="stylesheet" href="styles.css?v=20261228-page-designs">
+  <link rel="stylesheet" href="styles.css?v=20261228-exact-preview">
 </head>
 <body>
   <header class="topbar">
@@ -18,7 +18,7 @@
 
   <main class="layout">
     <aside class="sidebar">
-      <div class="sidebar-heading"><span>YOUR NOTES</span><button id="sidebar-new" class="icon-button" aria-label="Create note">＋</button></div>
+      <div class="sidebar-logo"><i>I</i>nkPage</div><button id="sidebar-new" class="sidebar-new-note" aria-label="Create note">+ New note</button><div class="sidebar-heading"><span>YOUR NOTES</span></div>
       <div id="page-list" class="page-list" aria-label="Notes and pages"></div>
       <p class="sidebar-note">Your pages are saved in this browser.</p>
     </aside>
@@ -58,6 +58,14 @@
       <div class="paper-wrap">
         <div id="paper" class="paper plain">
           <div class="notebook-page-header" aria-hidden="true">Notes</div>
+          <div class="page-head" aria-hidden="true">
+            <span class="page-tag" id="page-tag">NOTES</span>
+            <div class="page-daily-date"><span class="page-dow" id="page-dow">SUNDAY</span><span class="page-day" id="page-day">28 Dec</span></div>
+            <h2 class="page-title" id="page-title">Morning pages</h2>
+            <div class="page-title-rule"></div>
+            <div class="page-date" id="page-date">Sunday, 28 December 2026</div>
+          </div>
+          <div class="page-number" id="page-number" aria-hidden="true">Page 1</div>
           <canvas id="ink-canvas" aria-label="Handwriting canvas"></canvas>
           <div id="text-layer" class="text-layer"></div>
         </div>
@@ -74,8 +82,8 @@
     </form>
   </dialog>
   <script src="text-layout.js"></script>
-  <script src="templates.js?v=20261228-page-designs"></script>
+  <script src="templates.js?v=20261228-exact-preview"></script>
   <script src="handwriting.js?v=20261224-sidebar-fix-2"></script>
-  <script src="app.js?v=20261224-notebook-guides"></script>
+  <script src="app.js?v=20261228-exact-preview"></script>
 </body>
 </html>

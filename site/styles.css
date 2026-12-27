@@ -1178,3 +1178,57 @@ body.theme-dark .daily-box{border-color:#4a5566}
 .toolbar .tool{background:transparent!important;outline:none!important;box-shadow:none!important}
 .toolbar .tool.active{background:var(--surface-soft)!important}
 .toolbar .tool:focus-visible{outline:2px solid var(--accent)!important;outline-offset:1px}
+
+/* ============================================================
+   Exact preview implementation (Soumya, 2026-12-28)
+   App: sidebar logo + New note, minimal toolbar, page card.
+   Pages: Classic Ruled / Minimal Dotted / Daily Planner as previewed.
+   ============================================================ */
+.topbar{display:none!important}
+.layout{min-height:100vh!important}
+.sidebar-logo{font-family:Georgia,serif;font-size:19px;font-weight:700;color:var(--ink);margin:2px 6px 14px}
+.sidebar-logo i{font-style:italic}
+.sidebar-new-note{width:100%;border:0;border-radius:9px;padding:9px;font-size:13px;font-weight:700;cursor:pointer;background:#26281f;color:#fff;margin-bottom:14px}
+body.theme-dark .sidebar-new-note{background:#c4a7e7;color:#1c1428}
+.sidebar-heading{font-size:10px;letter-spacing:1.4px;color:var(--muted)}
+.welcome-row{display:none!important}
+.workspace{padding-top:22px!important}
+/* Minimal toolbar exactly as preview: pen/text/eraser/Aa, font+size, paper/template/theme, undo/redo */
+.toolbar .align-tools,.toolbar .text-style-tools,.toolbar [data-tool="select"]{display:none!important}
+.toolbar{gap:8px!important}
+.toolbar .control-label,.toolbar .paper-control{font-size:11px}
+.toolbar select{border-radius:99px!important;padding:5px 9px!important}
+/* Page head inside the notebook page, as previewed */
+#paper.paper>.notebook-page-header{display:none!important}
+.page-head{position:absolute;top:26px;left:7%;right:7%;z-index:3;pointer-events:none;color:var(--ink)}
+.page-tag{display:inline-block;font:700 10px Inter,system-ui,sans-serif;letter-spacing:1.2px;padding:4px 9px;border-radius:99px;background:#26281f;color:#fff;margin-bottom:12px}
+body.theme-dark .page-tag{background:#c4a7e7;color:#1c1428}
+.page-title{font-family:Georgia,serif;font-size:26px;font-weight:700;margin:0;color:var(--ink)}
+.page-date{font-size:11.5px;color:var(--muted);margin-top:3px}
+.page-title-rule{display:none;width:44px;height:3px;background:var(--ink);border-radius:2px;margin:10px 0 4px}
+.page-daily-date{display:none}
+.page-number{position:absolute;bottom:12px;right:18px;z-index:3;font-size:10.5px;color:var(--muted);pointer-events:none}
+/* Classic Ruled: content starts right of margin */
+#paper.paper[data-template="basic-paper"] .page-head{left:66px}
+#paper.paper[data-template="basic-paper"]>#text-layer{left:66px!important;right:7%!important}
+/* Minimal Dotted: no tag, title + small rule */
+#paper.paper[data-template="minimal-journal"] .page-tag{display:none}
+#paper.paper[data-template="minimal-journal"] .page-title{font-weight:400;letter-spacing:-.5px}
+#paper.paper[data-template="minimal-journal"] .page-title-rule{display:block}
+#paper.paper[data-template="minimal-journal"] .page-date{display:none}
+/* Daily Planner: big date left, DAILY tag right, focus + tasks, notes below */
+#paper.paper[data-template="daily-planner"] .page-title,#paper.paper[data-template="daily-planner"] .page-date{display:none}
+#paper.paper[data-template="daily-planner"] .page-tag{position:absolute;right:0;top:0;margin:0}
+#paper.paper[data-template="daily-planner"] .page-daily-date{display:block}
+.page-dow{display:block;font:700 11px Inter,system-ui,sans-serif;letter-spacing:1.6px;color:var(--muted)}
+.page-day{display:block;font-family:Georgia,serif;font-size:34px;line-height:1.1;color:var(--ink)}
+#paper.paper[data-template="daily-planner"] .daily-overlay{top:104px;pointer-events:auto}
+.daily-focus-text,.daily-task-text{font-size:14.5px;color:var(--ink);outline:none;flex:1}
+.daily-task{padding:8px 2px}
+#paper.paper[data-template="daily-planner"]>#text-layer{inset:277px 7% 24px!important}
+@media(max-width:760px){
+  .sidebar-logo{margin:0 8px 0 2px;white-space:nowrap}
+  .sidebar-new-note{width:auto;margin:0;white-space:nowrap;padding:8px 12px}
+  #paper.paper[data-template="basic-paper"] .page-head{left:48px}
+  #paper.paper[data-template="basic-paper"]>#text-layer{left:48px!important}
+}
