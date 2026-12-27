@@ -1311,3 +1311,9 @@ body.theme-dark .ref-bar{background:#2a3140;color:#eef0f4}
 #paper.paper[data-template]>#text-layer{background-image:radial-gradient(circle,var(--muted) 1px,transparent 1.3px)!important;background-size:7px 42px!important;background-position:0 24px!important;background-repeat:repeat!important}
 #paper.paper[data-template="meeting-notes"]>#text-layer{height:294px}
 .ref-discussion-space{height:336px}
+
+/* No empty dotted row above first writing line; room for 8 discussion lines. */
+#paper.paper[data-template]{height:1240px!important;min-height:1240px!important}
+#paper.paper[data-template]>#text-layer{background-image:linear-gradient(var(--paper),var(--paper)),radial-gradient(circle,var(--muted) 1px,transparent 1.3px)!important;background-size:100% 42px,7px 42px!important;background-position:0 0,0 24px!important;background-repeat:no-repeat,repeat!important}
+#paper.paper[data-template="meeting-notes"]>#text-layer{height:336px}
+.ref-discussion-space{height:378px}
