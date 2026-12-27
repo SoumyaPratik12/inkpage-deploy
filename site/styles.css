@@ -1290,3 +1290,9 @@ body.theme-dark .ref-bar{background:#2a3140;color:#eef0f4}
 #paper.paper[data-template="basic-paper"]>#text-layer{inset:111px 7% 24px!important}
 #paper.paper[data-template="daily-planner"]>#text-layer{inset:704px 7% 24px!important}
 #paper.paper[data-template="meeting-notes"]>#text-layer{inset:451px 7% 230px!important}
+
+/* Dotted lines only in writing areas, never through header/sections. */
+#paper.paper[data-template]{background-image:none!important;min-height:1020px}
+#paper.paper[data-template]>#text-layer{background-image:radial-gradient(circle,var(--muted) 1px,transparent 1.3px);background-size:7px 42px;background-position:0 24px;background-repeat:repeat}
+#paper.paper[data-template="meeting-notes"]>#text-layer{inset:451px 7% auto!important;height:168px}
+#paper.paper[data-template="daily-planner"]>#text-layer{inset:704px 7% auto!important;height:252px}
