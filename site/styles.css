@@ -1296,3 +1296,12 @@ body.theme-dark .ref-bar{background:#2a3140;color:#eef0f4}
 #paper.paper[data-template]>#text-layer{background-image:radial-gradient(circle,var(--muted) 1px,transparent 1.3px);background-size:7px 42px;background-position:0 24px;background-repeat:repeat}
 #paper.paper[data-template="meeting-notes"]>#text-layer{inset:451px 7% auto!important;height:168px}
 #paper.paper[data-template="daily-planner"]>#text-layer{inset:704px 7% auto!important;height:252px}
+
+/* Final reference alignment: no page-wide guides or margin line. */
+#paper.paper.lined[data-template],#paper.paper.dotted[data-template],#paper.paper.grid[data-template],#paper.paper.plain[data-template]{background-image:none!important}
+#paper.paper[data-template="basic-paper"]::after{content:none!important;display:none!important}
+#paper.paper[data-template]{min-height:1120px}
+#paper.paper[data-template="basic-paper"]>#text-layer{inset:97px 7% 24px!important}
+#paper.paper[data-template="daily-planner"]>#text-layer{inset:690px 7% auto!important;height:336px}
+#paper.paper[data-template="meeting-notes"]>#text-layer{inset:437px 7% auto!important;height:252px}
+.ref-discussion-space{height:280px}
