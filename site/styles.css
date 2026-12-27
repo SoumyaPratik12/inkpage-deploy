@@ -1232,3 +1232,8 @@ body.theme-dark .page-tag{background:#c4a7e7;color:#1c1428}
   #paper.paper[data-template="basic-paper"] .page-head{left:48px}
   #paper.paper[data-template="basic-paper"]>#text-layer{left:48px!important}
 }
+
+/* Daily: keep checklist clear of first notes line */
+#paper.paper[data-template="daily-planner"] .daily-overlay{top:96px}
+#paper.paper[data-template="daily-planner"] .daily-focus{padding:10px 14px}
+#paper.paper[data-template="daily-planner"] .daily-task{padding:5px 2px}
