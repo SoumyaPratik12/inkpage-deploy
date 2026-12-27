@@ -162,9 +162,9 @@ test("default typed text size is 30px with a 42px baseline pitch",()=>{
  const app=fs.readFileSync(path.join(__dirname,"..","app.js"),"utf8");
  const html=fs.readFileSync(path.join(__dirname,"..","index.html"),"utf8");
  assert.match(html,/id="text-size"[^>]*value="30"/);
- assert.match(html,/<output id="text-size-value">22<\/output>/);
+ assert.match(html,/<output id="text-size-value">30<\/output>/);
  assert.match(app,/el\.style\.fontSize="30px"/);
- assert.match(app,/size:parseFloat\(st\.fontSize\)\|\|22/);
+ assert.match(app,/size:parseFloat\(st\.fontSize\)\|\|30/);
  assert.match(app,/textLineHeight\(p,\{size:30\}\)/);
 });
 
