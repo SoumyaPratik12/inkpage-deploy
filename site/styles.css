@@ -1144,3 +1144,8 @@ body.theme-dark #paper.paper>.notebook-page-header{color:#eef0f4!important}
   .sidebar-note{display:none!important}
   .workspace{padding:18px 12px 24px!important}
 }
+
+/* Typed text always follows the theme ink colour (fixes black text on Dark Premium). */
+#paper.paper>#text-layer,#paper.paper>#text-layer .writing-paragraph{color:var(--ink)!important;caret-color:var(--ink)}
+body.theme-dark #paper.paper>#text-layer,body.theme-dark #paper.paper>#text-layer .writing-paragraph{color:#eef0f4!important;caret-color:#eef0f4}
+#paper.paper>#text-layer .writing-paragraph[data-placeholder]:empty:before{color:var(--muted)!important}
