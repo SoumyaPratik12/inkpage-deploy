@@ -1317,3 +1317,9 @@ body.theme-dark .ref-bar{background:#2a3140;color:#eef0f4}
 #paper.paper[data-template]>#text-layer{background-image:linear-gradient(var(--paper),var(--paper)),radial-gradient(circle,var(--muted) 1px,transparent 1.3px)!important;background-size:100% 42px,7px 42px!important;background-position:0 0,0 24px!important;background-repeat:no-repeat,repeat!important}
 #paper.paper[data-template="meeting-notes"]>#text-layer{height:336px}
 .ref-discussion-space{height:378px}
+
+/* Dotted line under the final writing line too. */
+#paper.paper[data-template]{height:1300px!important;min-height:1300px!important}
+#paper.paper[data-template="daily-planner"]>#text-layer{height:378px}
+#paper.paper[data-template="meeting-notes"]>#text-layer{height:378px}
+.ref-discussion-space{height:420px}
