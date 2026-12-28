@@ -1352,3 +1352,6 @@ html,body{height:100vh;margin:0;overflow:hidden}
 .toolbar{width:100%;max-width:none;box-sizing:border-box}
 .paper-wrap{width:100%;max-width:none;height:calc(100vh - 150px);padding:24px;box-sizing:border-box;overflow:hidden}
 #paper.paper{width:100%;max-width:none;height:100%;max-height:none;min-height:0;margin:0}
+
+/* Dotted paper format (dot grid, reference image) */
+#paper.paper.dotgrid .template-layer{background-image:radial-gradient(circle,#9a958c 1.2px,transparent 1.3px);background-size:24px 24px;background-position:36px 110px}
