@@ -1358,3 +1358,10 @@ html,body{height:100vh;margin:0;overflow:hidden}
 
 #paper.paper.dotgrid .template-layer{background-image:radial-gradient(circle,#9a958c 1.2px,transparent 1.3px)!important;background-size:24px 24px!important}
 #paper.paper.dotgrid #text-layer{background-image:radial-gradient(circle,#9a958c 1.2px,transparent 1.3px)!important;background-size:24px 24px!important}
+
+/* Final permanent fit */
+.layout{display:grid!important;grid-template-columns:238px 1fr!important;height:100vh!important;width:100vw!important}
+.workspace{width:auto!important;max-width:none!important;margin:0!important;height:100vh!important;padding:20px!important;box-sizing:border-box!important;overflow:hidden!important}
+.toolbar,.paper-wrap{width:100%!important;max-width:none!important;margin:0!important;box-sizing:border-box!important}
+.paper-wrap{height:calc(100vh - 150px)!important;padding:24px!important;overflow:hidden!important}
+#paper.paper{width:100%!important;max-width:none!important;height:100%!important;max-height:none!important;min-height:0!important;margin:0!important}
