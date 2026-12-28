@@ -1344,3 +1344,11 @@ body.theme-dark #paper.paper[data-template].lined,body.theme-dark #paper.paper[d
 #paper.paper.plain>#text-layer{background-image:none!important}
 #paper.paper.dotted>#text-layer{background-image:linear-gradient(var(--paper),var(--paper)),radial-gradient(circle,var(--muted) 1px,transparent 1.3px)!important;background-size:100% 42px,7px 42px!important;background-position:0 0,0 24px!important;background-repeat:no-repeat,repeat!important;background-clip:content-box!important}
 #paper.paper.grid>#text-layer{background-image:linear-gradient(var(--paper),var(--paper)),linear-gradient(to bottom,transparent 41px,var(--muted) 41px,var(--muted) 42px),linear-gradient(to right,transparent 41px,var(--muted) 41px,var(--muted) 42px)!important;background-size:100% 42px,42px 42px,42px 42px!important;background-position:0 0,0 24px,0 0!important;background-repeat:no-repeat,repeat,repeat!important;background-clip:content-box!important;opacity:1}
+
+/* Permanent fit-to-screen: toolbar and background area */
+html,body{height:100vh;margin:0;overflow:hidden}
+.layout{display:grid;grid-template-columns:238px 1fr;height:100vh;width:100vw}
+.workspace{width:auto;max-width:none;height:100vh;overflow:hidden;padding:20px;box-sizing:border-box}
+.toolbar{width:100%;max-width:none;box-sizing:border-box}
+.paper-wrap{width:100%;max-width:none;height:calc(100vh - 150px);padding:24px;box-sizing:border-box;overflow:hidden}
+#paper.paper{width:100%;max-width:none;height:100%;max-height:none;min-height:0;margin:0}
