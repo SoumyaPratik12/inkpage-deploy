@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f4ed">
   <title>InkPage — Your thoughts. Your handwriting. Your pages.</title>
-  <link rel="stylesheet" href="styles.css?v=20261228-two-page-spread">
+  <link rel="stylesheet" href="styles.css?v=20261228-exact-spread">
 <style>body.theme-dark #paper.paper{background-image:none!important}body.theme-dark #paper.paper::before,body.theme-dark #paper.paper::after{content:none!important;display:none!important;background:none!important}</style>
 <style>
 .paper-wrap{background:#f3f1ec!important}
@@ -15,6 +15,15 @@ body.theme-dark #paper.paper{background:#20262f!important;border-color:#4a4640!i
 #paper.paper>.template-layer.spread-right{left:50%!important}
 #paper.paper::before{content:""!important;display:block!important;position:absolute;top:0;bottom:0;left:50%;width:44px;transform:translateX(-50%);z-index:30;pointer-events:none;background:repeating-linear-gradient(to bottom,transparent 0 18px,#1c1c1c 18px 24px,transparent 24px 42px);border-left:2px dotted #888;border-right:2px dotted #888;opacity:.9}
 #paper.paper>#text-layer{left:50%!important;width:50%!important}
+</style>
+<style>
+#paper.paper{height:780px!important;min-height:780px!important}
+#paper.paper>.template-layer{overflow:hidden!important;padding:28px 36px!important;box-sizing:border-box!important}
+#paper.paper .ref-head{display:flex!important;justify-content:space-between!important;align-items:center!important;gap:16px!important}
+#paper.paper .ref-pill{flex:0 1 auto!important;max-width:45%!important}
+#paper.paper[data-template="basic-paper"]>.template-layer{background-image:radial-gradient(circle,#9a958a 1px,transparent 1.3px)!important;background-size:7px 42px!important;background-position:36px 150px!important;background-clip:content-box!important}
+.spread-spiral{position:absolute;top:0;bottom:0;left:50%;width:46px;transform:translateX(-50%);z-index:60;pointer-events:none;background:repeating-linear-gradient(to bottom,transparent 0 16px,#191919 16px 23px,transparent 23px 42px);border-left:3px dotted #777;border-right:3px dotted #777}
+#paper.paper>#text-layer{left:calc(50% + 36px)!important;width:calc(50% - 72px)!important}
 </style>
 </head>
 <body>
@@ -92,10 +101,10 @@ body.theme-dark #paper.paper{background:#20262f!important;border-color:#4a4640!i
     </form>
   </dialog>
   <script src="text-layout.js"></script>
-  <script src="templates.js?v=20261228-two-page-spread"></script>
+  <script src="templates.js?v=20261228-exact-spread"></script>
   <script src="handwriting.js?v=20261224-sidebar-fix-2"></script>
-  <script src="app.js?v=20261228-two-page-spread"></script>
+  <script src="app.js?v=20261228-exact-spread"></script>
 <script>setInterval(()=>{const t=document.getElementById("page-template"),p=document.getElementById("paper-style");if(!t||!p)return;const off=t.value==="daily-planner";p.disabled=off;p.style.opacity=off?".35":"";p.style.pointerEvents=off?"none":"";const l=p.closest("label");if(l)l.style.opacity=off?".45":"";},300);</script>
-<script>setInterval(()=>{const paper=document.getElementById("paper");if(!paper)return;const layer=paper.querySelector(".template-layer:not(.spread-right)");if(!layer)return;let clone=paper.querySelector(".template-layer.spread-right");const sig=layer.innerHTML.length+layer.textContent;if(!clone){clone=layer.cloneNode(true);clone.classList.add("spread-right");paper.appendChild(clone);}else if(clone.dataset.sig!==sig){clone.innerHTML=layer.innerHTML;}clone.dataset.sig=sig;},400);</script>
+<script>setInterval(()=>{const paper=document.getElementById("paper");if(!paper)return;const layer=paper.querySelector(".template-layer:not(.spread-right)");if(!layer)return;let clone=paper.querySelector(".template-layer.spread-right");const sig=layer.innerHTML.length+layer.textContent;if(!clone){clone=layer.cloneNode(true);clone.classList.add("spread-right");paper.appendChild(clone);}else if(clone.dataset.sig!==sig){clone.innerHTML=layer.innerHTML;}clone.dataset.sig=sig;if(!paper.querySelector(".spread-spiral")){const sp=document.createElement("div");sp.className="spread-spiral";paper.appendChild(sp);}},400);</script>
 </body>
 </html>
