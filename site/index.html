@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f4ed">
   <title>InkPage — Your thoughts. Your handwriting. Your pages.</title>
-  <link rel="stylesheet" href="styles.css?v=20261228-notebook-background-size">
+  <link rel="stylesheet" href="styles.css?v=20261228-notebook-background-final">
 <style>body.theme-dark #paper.paper{background-image:none!important}body.theme-dark #paper.paper::before,body.theme-dark #paper.paper::after{content:none!important;display:none!important;background:none!important}</style>
 <style>
 .paper-wrap{background:#f3f1ec!important}
@@ -128,11 +128,11 @@ body.theme-dark #paper.paper{background:#20262f!important;border-color:#4a4640!i
     </form>
   </dialog>
   <script src="text-layout.js"></script>
-  <script src="templates.js?v=20261228-notebook-background-size"></script>
+  <script src="templates.js?v=20261228-notebook-background-final"></script>
   <script src="handwriting.js?v=20261224-sidebar-fix-2"></script>
-  <script src="app.js?v=20261228-notebook-background-size"></script>
+  <script src="app.js?v=20261228-notebook-background-final"></script>
 <script>setInterval(()=>{const t=document.getElementById("page-template"),p=document.getElementById("paper-style");if(!t||!p)return;const off=t.value==="daily-planner";p.disabled=off;p.style.opacity=off?".35":"";p.style.pointerEvents=off?"none":"";const l=p.closest("label");if(l)l.style.opacity=off?".45":"";},300);</script>
-<script>setInterval(()=>{const paper=document.getElementById("paper");if(!paper)return;const layer=paper.querySelector(".template-layer:not(.spread-right)");if(!layer)return;let clone=paper.querySelector(".template-layer.spread-right");const sig=layer.innerHTML.length+layer.textContent;if(!clone){clone=layer.cloneNode(true);clone.classList.add("spread-right");paper.appendChild(clone);}else if(clone.dataset.sig!==sig){clone.innerHTML=layer.innerHTML;}clone.dataset.sig=sig;const pill=clone.querySelector(".ref-pill");if(pill&&pill.textContent!=="DAILY"){pill.textContent="DAILY";const body=clone.querySelector(".ref-body");if(body)body.innerHTML="<div style=\"display:grid;grid-template-columns:1fr 1fr;gap:18px\"><div><div class=ref-bar>Priorities</div>"+"<div>☐ ....................</div>".repeat(3)+"<div class=ref-bar>To Do</div>"+"<div>☐ ....................</div>".repeat(7)+"</div><div><div class=ref-bar>Schedule</div>"+Array.from({length:15},(_,i)=>"<div>"+String(i+7).padStart(2,"0")+":00 ................</div>").join("")+"</div></div><div class=ref-bar>Notes</div>"+"<div>..............................</div>".repeat(5);}if(!paper.querySelector(".spread-spiral")){const sp=document.createElement("div");sp.className="spread-spiral";paper.appendChild(sp);}},400);</script>
-<script>setInterval(()=>{const paper=document.getElementById("paper");if(!paper)return;const wrap=paper.parentElement;const avail=920;const w=Math.max(320,avail);paper.style.setProperty("width",w+"px","important");paper.style.setProperty("height",(w*605/885)+"px","important");paper.style.setProperty("min-height","0","important");paper.style.setProperty("max-width","1100px","important");paper.style.setProperty("margin","0 auto","important");},300);</script>
+
+
 </body>
 </html>
