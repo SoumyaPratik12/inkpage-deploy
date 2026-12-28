@@ -1323,3 +1323,7 @@ body.theme-dark .ref-bar{background:#2a3140;color:#eef0f4}
 #paper.paper[data-template="daily-planner"]>#text-layer{height:378px}
 #paper.paper[data-template="meeting-notes"]>#text-layer{height:378px}
 .ref-discussion-space{height:420px}
+
+/* Daily has no typed Notes area. */
+#paper.paper[data-template="daily-planner"]>#text-layer{display:none!important}
+#paper.paper[data-template="daily-planner"]{height:860px!important;min-height:860px!important}

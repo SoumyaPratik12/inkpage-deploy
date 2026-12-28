@@ -31,7 +31,7 @@ function apply(paper,id){
   const left=node("div","ref-col");left.append(bar("Priorities"),checkRows(3),bar("To Do"),checkRows(8));
   const right=node("div","ref-col ref-schedule");right.append(bar("Schedule"));
   for(let h=7;h<=21;h++){const r=node("div","ref-time-row");const t=node("span","ref-write");t.contentEditable="true";r.append(node("span","ref-time",String(h).padStart(2,"0")+":00"),t);right.append(r);}
-  cols.append(left,right);body.append(cols,bar("Notes"));
+  cols.append(left,right);body.append(cols);
  }
  if(key==="meeting-notes"){
   const fields=node("div","ref-fields");
