@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f4ed">
   <title>InkPage — Your thoughts. Your handwriting. Your pages.</title>
-  <link rel="stylesheet" href="styles.css?v=20261228-notebook-exact-dimension">
+  <link rel="stylesheet" href="styles.css?v=20261228-notebook-885x605">
 <style>body.theme-dark #paper.paper{background-image:none!important}body.theme-dark #paper.paper::before,body.theme-dark #paper.paper::after{content:none!important;display:none!important;background:none!important}</style>
 <style>
 .paper-wrap{background:#f3f1ec!important}
@@ -37,6 +37,7 @@ body.theme-dark #paper.paper{background:#20262f!important;border-color:#4a4640!i
 #paper.paper>#text-layer{background-clip:content-box!important}
 </style>
 <style>#paper.paper{width:min(100%,102vh)!important;aspect-ratio:1.42!important;height:auto!important;min-height:0!important;max-height:72vh!important}</style>
+<style>#paper.paper{width:min(885px,100%)!important;aspect-ratio:885/605!important;height:auto!important;min-height:0!important;max-height:none!important}</style>
 </head>
 <body>
   <header class="topbar">
@@ -113,9 +114,9 @@ body.theme-dark #paper.paper{background:#20262f!important;border-color:#4a4640!i
     </form>
   </dialog>
   <script src="text-layout.js"></script>
-  <script src="templates.js?v=20261228-notebook-exact-dimension"></script>
+  <script src="templates.js?v=20261228-notebook-885x605"></script>
   <script src="handwriting.js?v=20261224-sidebar-fix-2"></script>
-  <script src="app.js?v=20261228-notebook-exact-dimension"></script>
+  <script src="app.js?v=20261228-notebook-885x605"></script>
 <script>setInterval(()=>{const t=document.getElementById("page-template"),p=document.getElementById("paper-style");if(!t||!p)return;const off=t.value==="daily-planner";p.disabled=off;p.style.opacity=off?".35":"";p.style.pointerEvents=off?"none":"";const l=p.closest("label");if(l)l.style.opacity=off?".45":"";},300);</script>
 <script>setInterval(()=>{const paper=document.getElementById("paper");if(!paper)return;const layer=paper.querySelector(".template-layer:not(.spread-right)");if(!layer)return;let clone=paper.querySelector(".template-layer.spread-right");const sig=layer.innerHTML.length+layer.textContent;if(!clone){clone=layer.cloneNode(true);clone.classList.add("spread-right");paper.appendChild(clone);}else if(clone.dataset.sig!==sig){clone.innerHTML=layer.innerHTML;}clone.dataset.sig=sig;if(!paper.querySelector(".spread-spiral")){const sp=document.createElement("div");sp.className="spread-spiral";paper.appendChild(sp);}},400);</script>
 </body>
