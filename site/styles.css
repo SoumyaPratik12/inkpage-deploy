@@ -1369,3 +1369,6 @@ html,body{height:100vh;margin:0;overflow:hidden}
 /* Dot grid confined to writing area only */
 #paper.paper.dotgrid .template-layer{background-image:none!important}
 #paper.paper.dotgrid #text-layer{background-clip:content-box!important;background-origin:content-box!important}
+
+#paper.paper.size-fit{width:100%!important;max-width:none!important;height:100%!important;min-height:0!important}
+#paper.paper.dotgrid #text-layer{background-image:radial-gradient(circle,#9a958c 1.2px,transparent 1.3px)!important;background-size:24px 24px!important;background-clip:content-box!important;background-origin:content-box!important}
