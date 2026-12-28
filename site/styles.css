@@ -1337,3 +1337,10 @@ body.theme-dark #paper.paper[data-template]>#text-layer{background-image:linear-
 /* Dark: kill every theme guide layer, keep only dotted writing lines. */
 body.theme-dark #paper.paper.lined::before,body.theme-dark #paper.paper.dotted::before,body.theme-dark #paper.paper.grid::before,body.theme-dark #paper.paper.plain::before,body.theme-dark #paper.paper.lined::after,body.theme-dark #paper.paper.dotted::after,body.theme-dark #paper.paper.grid::after,body.theme-dark #paper.paper.plain::after{content:none!important;display:none!important;background:none!important;background-image:none!important}
 body.theme-dark #paper.paper[data-template].lined,body.theme-dark #paper.paper[data-template].dotted,body.theme-dark #paper.paper[data-template].grid,body.theme-dark #paper.paper[data-template].plain{background-image:none!important}
+
+/* Paper selector: pattern lives only inside the writing area. */
+#paper.paper{background-image:none!important}
+#paper.paper::before,#paper.paper::after{content:none!important;display:none!important;background:none!important}
+#paper.paper.plain>#text-layer{background-image:none!important}
+#paper.paper.dotted>#text-layer{background-image:linear-gradient(var(--paper),var(--paper)),radial-gradient(circle,var(--muted) 1px,transparent 1.3px)!important;background-size:100% 42px,7px 42px!important;background-position:0 0,0 24px!important;background-repeat:no-repeat,repeat!important;background-clip:content-box!important}
+#paper.paper.grid>#text-layer{background-image:linear-gradient(var(--paper),var(--paper)),linear-gradient(to bottom,transparent 41px,var(--muted) 41px,var(--muted) 42px),linear-gradient(to right,transparent 41px,var(--muted) 41px,var(--muted) 42px)!important;background-size:100% 42px,42px 42px,42px 42px!important;background-position:0 0,0 24px,0 0!important;background-repeat:no-repeat,repeat,repeat!important;background-clip:content-box!important;opacity:1}
