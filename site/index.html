@@ -5,8 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f4ed">
   <title>InkPage — Your thoughts. Your handwriting. Your pages.</title>
-  <link rel="stylesheet" href="styles.css?v=20261228-daily-paper-greyed">
+  <link rel="stylesheet" href="styles.css?v=20261228-two-page-spread">
 <style>body.theme-dark #paper.paper{background-image:none!important}body.theme-dark #paper.paper::before,body.theme-dark #paper.paper::after{content:none!important;display:none!important;background:none!important}</style>
+<style>
+.paper-wrap{background:#f3f1ec!important}
+#paper.paper{max-width:1180px!important;border:6px solid #b8b2a7!important;border-radius:10px!important;box-shadow:0 24px 60px rgba(60,55,45,.28)!important;background:#fdfcf7!important}
+body.theme-dark #paper.paper{background:#20262f!important;border-color:#4a4640!important}
+#paper.paper>.template-layer{width:50%!important;left:0!important;right:auto!important}
+#paper.paper>.template-layer.spread-right{left:50%!important}
+#paper.paper::before{content:""!important;display:block!important;position:absolute;top:0;bottom:0;left:50%;width:44px;transform:translateX(-50%);z-index:30;pointer-events:none;background:repeating-linear-gradient(to bottom,transparent 0 18px,#1c1c1c 18px 24px,transparent 24px 42px);border-left:2px dotted #888;border-right:2px dotted #888;opacity:.9}
+#paper.paper>#text-layer{left:50%!important;width:50%!important}
+</style>
 </head>
 <body>
   <header class="topbar">
@@ -83,9 +92,10 @@
     </form>
   </dialog>
   <script src="text-layout.js"></script>
-  <script src="templates.js?v=20261228-daily-paper-greyed"></script>
+  <script src="templates.js?v=20261228-two-page-spread"></script>
   <script src="handwriting.js?v=20261224-sidebar-fix-2"></script>
-  <script src="app.js?v=20261228-daily-paper-greyed"></script>
+  <script src="app.js?v=20261228-two-page-spread"></script>
 <script>setInterval(()=>{const t=document.getElementById("page-template"),p=document.getElementById("paper-style");if(!t||!p)return;const off=t.value==="daily-planner";p.disabled=off;p.style.opacity=off?".35":"";p.style.pointerEvents=off?"none":"";const l=p.closest("label");if(l)l.style.opacity=off?".45":"";},300);</script>
+<script>setInterval(()=>{const paper=document.getElementById("paper");if(!paper)return;const layer=paper.querySelector(".template-layer:not(.spread-right)");if(!layer)return;let clone=paper.querySelector(".template-layer.spread-right");const sig=layer.innerHTML.length+layer.textContent;if(!clone){clone=layer.cloneNode(true);clone.classList.add("spread-right");paper.appendChild(clone);}else if(clone.dataset.sig!==sig){clone.innerHTML=layer.innerHTML;}clone.dataset.sig=sig;},400);</script>
 </body>
 </html>
