@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f4ed">
   <title>InkPage — Your thoughts. Your handwriting. Your pages.</title>
-  <link rel="stylesheet" href="styles.css?v=20261228-notebook-forced-885">
+  <link rel="stylesheet" href="styles.css?v=20261228-dimension-locked">
 <style>body.theme-dark #paper.paper{background-image:none!important}body.theme-dark #paper.paper::before,body.theme-dark #paper.paper::after{content:none!important;display:none!important;background:none!important}</style>
 <style>
 .paper-wrap{background:#f3f1ec!important}
@@ -84,7 +84,7 @@ body.theme-dark #paper.paper{background:#20262f!important;border-color:#4a4640!i
           <button id="undo" class="tool" title="Undo" aria-label="Undo">↶</button>
           <button id="redo" class="tool" title="Redo" aria-label="Redo">↷</button>
         </div>
-        <label class="paper-control">Page <select id="page-size" aria-label="Notebook page size"><option value="fit">Fit workspace</option><option value="a4">A4</option><option value="a5">A5</option><option value="letter">US Letter</option><option value="legal">US Legal</option></select></label><label class="paper-control">Template <select id="page-template" aria-label="Notebook template"><option value="basic-paper">Basic</option><option value="daily-planner">Daily</option></select></label><label class="paper-control">Theme <select id="theme-style" aria-label="Appearance theme"><option value="modern">Light</option><option value="dark">Dark</option></select></label><label class="paper-control">Paper <select id="paper-style" aria-label="Paper style"><option value="plain">Plain</option><option value="dotted" selected>Dotted</option><option value="grid">Grid</option></select></label>
+        <label class="paper-control">Template <select id="page-template" aria-label="Notebook template"><option value="basic-paper">Basic</option><option value="daily-planner">Daily</option></select></label><label class="paper-control">Theme <select id="theme-style" aria-label="Appearance theme"><option value="modern">Light</option><option value="dark">Dark</option></select></label><label class="paper-control">Paper <select id="paper-style" aria-label="Paper style"><option value="plain">Plain</option><option value="dotted" selected>Dotted</option><option value="grid">Grid</option></select></label>
       </div>
 
       <div class="paper-wrap">
@@ -114,9 +114,9 @@ body.theme-dark #paper.paper{background:#20262f!important;border-color:#4a4640!i
     </form>
   </dialog>
   <script src="text-layout.js"></script>
-  <script src="templates.js?v=20261228-notebook-forced-885"></script>
+  <script src="templates.js?v=20261228-dimension-locked"></script>
   <script src="handwriting.js?v=20261224-sidebar-fix-2"></script>
-  <script src="app.js?v=20261228-notebook-forced-885"></script>
+  <script src="app.js?v=20261228-dimension-locked"></script>
 <script>setInterval(()=>{const t=document.getElementById("page-template"),p=document.getElementById("paper-style");if(!t||!p)return;const off=t.value==="daily-planner";p.disabled=off;p.style.opacity=off?".35":"";p.style.pointerEvents=off?"none":"";const l=p.closest("label");if(l)l.style.opacity=off?".45":"";},300);</script>
 <script>setInterval(()=>{const paper=document.getElementById("paper");if(!paper)return;const layer=paper.querySelector(".template-layer:not(.spread-right)");if(!layer)return;let clone=paper.querySelector(".template-layer.spread-right");const sig=layer.innerHTML.length+layer.textContent;if(!clone){clone=layer.cloneNode(true);clone.classList.add("spread-right");paper.appendChild(clone);}else if(clone.dataset.sig!==sig){clone.innerHTML=layer.innerHTML;}clone.dataset.sig=sig;if(!paper.querySelector(".spread-spiral")){const sp=document.createElement("div");sp.className="spread-spiral";paper.appendChild(sp);}},400);</script>
 <script>setInterval(()=>{const paper=document.getElementById("paper");if(!paper)return;const wrap=paper.parentElement;const avail=Math.min(885,(wrap?wrap.clientWidth:885)-36);const w=Math.max(320,avail);paper.style.setProperty("width",w+"px","important");paper.style.setProperty("height",(w*605/885)+"px","important");paper.style.setProperty("min-height","0","important");paper.style.setProperty("max-width","885px","important");paper.style.setProperty("margin","0 auto","important");},300);</script>
