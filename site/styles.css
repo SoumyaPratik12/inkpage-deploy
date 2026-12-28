@@ -1333,3 +1333,7 @@ body.theme-dark .ref-bar{background:#2a3140;color:#eef0f4}
 body.theme-dark #paper.paper.lined,body.theme-dark #paper.paper.dotted,body.theme-dark #paper.paper.grid,body.theme-dark #paper.paper.plain,body.theme-dark #paper.paper[data-template]{background-image:none!important}
 body.theme-dark #paper.paper::before,body.theme-dark #paper.paper::after{content:none!important;display:none!important;background:none!important}
 body.theme-dark #paper.paper[data-template]>#text-layer{background-image:linear-gradient(var(--paper),var(--paper)),radial-gradient(circle,var(--muted) 1px,transparent 1.3px)!important;background-size:100% 42px,7px 42px!important;background-position:0 0,0 24px!important;background-repeat:no-repeat,repeat!important}
+
+/* Dark: kill every theme guide layer, keep only dotted writing lines. */
+body.theme-dark #paper.paper.lined::before,body.theme-dark #paper.paper.dotted::before,body.theme-dark #paper.paper.grid::before,body.theme-dark #paper.paper.plain::before,body.theme-dark #paper.paper.lined::after,body.theme-dark #paper.paper.dotted::after,body.theme-dark #paper.paper.grid::after,body.theme-dark #paper.paper.plain::after{content:none!important;display:none!important;background:none!important;background-image:none!important}
+body.theme-dark #paper.paper[data-template].lined,body.theme-dark #paper.paper[data-template].dotted,body.theme-dark #paper.paper[data-template].grid,body.theme-dark #paper.paper[data-template].plain{background-image:none!important}
