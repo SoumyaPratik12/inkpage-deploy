@@ -1355,3 +1355,6 @@ html,body{height:100vh;margin:0;overflow:hidden}
 
 /* Dotted paper format (dot grid, reference image) */
 #paper.paper.dotgrid .template-layer{background-image:radial-gradient(circle,#9a958c 1.2px,transparent 1.3px);background-size:24px 24px;background-position:36px 110px}
+
+#paper.paper.dotgrid .template-layer{background-image:radial-gradient(circle,#9a958c 1.2px,transparent 1.3px)!important;background-size:24px 24px!important}
+#paper.paper.dotgrid #text-layer{background-image:radial-gradient(circle,#9a958c 1.2px,transparent 1.3px)!important;background-size:24px 24px!important}
