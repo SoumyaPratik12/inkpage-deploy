@@ -1327,3 +1327,9 @@ body.theme-dark .ref-bar{background:#2a3140;color:#eef0f4}
 /* Daily has no typed Notes area. */
 #paper.paper[data-template="daily-planner"]>#text-layer{display:none!important}
 #paper.paper[data-template="daily-planner"]{height:860px!important;min-height:860px!important}
+
+/* Dark theme: no line grid from the theme; only the default page
+   format (dotted writing lines) is present, same as Light. */
+body.theme-dark #paper.paper.lined,body.theme-dark #paper.paper.dotted,body.theme-dark #paper.paper.grid,body.theme-dark #paper.paper.plain,body.theme-dark #paper.paper[data-template]{background-image:none!important}
+body.theme-dark #paper.paper::before,body.theme-dark #paper.paper::after{content:none!important;display:none!important;background:none!important}
+body.theme-dark #paper.paper[data-template]>#text-layer{background-image:linear-gradient(var(--paper),var(--paper)),radial-gradient(circle,var(--muted) 1px,transparent 1.3px)!important;background-size:100% 42px,7px 42px!important;background-position:0 0,0 24px!important;background-repeat:no-repeat,repeat!important}
