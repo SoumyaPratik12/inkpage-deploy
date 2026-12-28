@@ -5,55 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f4ed">
   <title>InkPage — Your thoughts. Your handwriting. Your pages.</title>
-  <link rel="stylesheet" href="styles.css?v=20261228-notebook-equal-gap">
-<style>body.theme-dark #paper.paper{background-image:none!important}body.theme-dark #paper.paper::before,body.theme-dark #paper.paper::after{content:none!important;display:none!important;background:none!important}</style>
+  <link rel="stylesheet" href="styles.css?v=20261228-clean-no-caps">
 <style>
-.paper-wrap{background:#f3f1ec!important}
-#paper.paper{max-width:1180px!important;border:6px solid #b8b2a7!important;border-radius:10px!important;box-shadow:0 24px 60px rgba(60,55,45,.28)!important;background:#fdfcf7!important}
-body.theme-dark #paper.paper{background:#20262f!important;border-color:#4a4640!important}
-#paper.paper>.template-layer{width:50%!important;left:0!important;right:auto!important}
-#paper.paper>.template-layer.spread-right{left:50%!important}
-#paper.paper::before{content:""!important;display:block!important;position:absolute;top:0;bottom:0;left:50%;width:44px;transform:translateX(-50%);z-index:30;pointer-events:none;background:repeating-linear-gradient(to bottom,transparent 0 18px,#1c1c1c 18px 24px,transparent 24px 42px);border-left:2px dotted #888;border-right:2px dotted #888;opacity:.9}
-#paper.paper>#text-layer{left:50%!important;width:50%!important}
+html,body{height:100vh;margin:0;overflow:hidden}
+.layout{display:grid;grid-template-columns:238px 1fr;height:100vh;width:100vw}
+.workspace{width:auto;max-width:none;height:100vh;overflow:hidden;padding:20px;box-sizing:border-box}
+.toolbar{width:100%;max-width:none;box-sizing:border-box}
+.paper-wrap{width:100%;max-width:none;height:calc(100vh - 150px);padding:24px;box-sizing:border-box;overflow:hidden}
+#paper.paper{width:100%;max-width:none;height:100%;max-height:none;min-height:0;margin:0}
 </style>
-<style>
-#paper.paper{height:780px!important;min-height:780px!important}
-#paper.paper>.template-layer{overflow:hidden!important;padding:28px 36px!important;box-sizing:border-box!important}
-#paper.paper .ref-head{display:flex!important;justify-content:space-between!important;align-items:center!important;gap:16px!important}
-#paper.paper .ref-pill{flex:0 1 auto!important;max-width:45%!important}
-#paper.paper[data-template="basic-paper"]>.template-layer{background-image:radial-gradient(circle,#9a958a 1px,transparent 1.3px)!important;background-size:7px 42px!important;background-position:36px 150px!important;background-clip:content-box!important}
-.spread-spiral{position:absolute;top:0;bottom:0;left:50%;width:46px;transform:translateX(-50%);z-index:60;pointer-events:none;background:repeating-linear-gradient(to bottom,transparent 0 16px,#191919 16px 23px,transparent 23px 42px);border-left:3px dotted #777;border-right:3px dotted #777}
-#paper.paper>#text-layer{left:calc(50% + 36px)!important;width:calc(50% - 72px)!important}
-</style>
-<style>
-#paper.paper{width:100%!important;max-width:1180px!important;height:760px!important;min-height:760px!important}
-#paper.paper>.template-layer{position:absolute!important;top:0!important;height:100%!important;width:50%!important}
-#paper.paper .ref-pill{width:150px!important}
-.spread-spiral{z-index:999!important;background:repeating-linear-gradient(to bottom,transparent 0 14px,#111 14px 22px,transparent 22px 40px)!important}
-</style>
-<style>
-#paper.paper{width:min(1180px,100%)!important;aspect-ratio:1.55!important;height:auto!important;min-height:0!important;margin:0 auto!important}
-.spread-spiral{width:30px!important;border:0!important;background:repeating-linear-gradient(to bottom,transparent 0 18px,#111 18px 24px,transparent 24px 44px)!important}
-#paper.paper>#text-layer{background-clip:content-box!important}
-</style>
-<style>#paper.paper{width:min(100%,102vh)!important;aspect-ratio:1.42!important;height:auto!important;min-height:0!important;max-height:72vh!important}</style>
-<style>#paper.paper{width:min(885px,100%)!important;aspect-ratio:885/605!important;height:auto!important;min-height:0!important;max-height:none!important}</style>
-<style></style>
-<style>.spread-spiral{top:12px!important;bottom:12px!important}#paper.paper.plain>.template-layer{background-image:none!important}</style>
-<style>
-.spread-spiral{width:54px!important;background:repeating-linear-gradient(to bottom,transparent 0 20px,#111 20px 26px,transparent 26px 32px,#111 32px 38px,transparent 38px 58px)!important;border-radius:8px}
-.ref-bar{background:#e9e2d6!important;border-radius:6px!important;padding:5px 10px!important}
-</style>
-<style>.layout{grid-template-columns:238px minmax(0,1fr)!important}.workspace{width:min(100%,1100px)!important;margin:0 auto!important;padding:42px clamp(20px,5vw,72px) 35px!important}.sidebar{padding:29px 18px!important}</style>
-<style>#paper.paper{max-width:920px!important}.paper-wrap{overflow:visible!important}.spread-spiral{width:36px!important}</style>
-<style>.paper-wrap{width:960px!important;max-width:960px!important;margin:0 auto!important;box-sizing:border-box!important}.workspace{width:1100px!important;max-width:1100px!important}</style>
-<style>#paper.paper{width:920px!important;height:629px!important;max-width:920px!important;min-height:629px!important;margin:0 auto!important}.paper-wrap{width:960px!important}.spread-right .ref-pill{display:inline-block!important}</style>
-<style>html,body{height:100vh!important;overflow:hidden!important}.layout{height:100vh!important;width:100vw!important}.workspace{width:calc(100vw - 238px)!important;max-width:none!important;height:100vh!important;overflow:auto!important;box-sizing:border-box!important}.paper-wrap{width:960px!important;margin:0 auto!important}</style>
-<style>.workspace{padding:20px!important}.toolbar,.paper-wrap{width:100%!important;max-width:none!important;margin:0!important;box-sizing:border-box!important}#paper.paper{width:min(920px,100%)!important;margin:0 auto!important}</style>
-<style>.paper-wrap{width:100%!important}#paper.paper{width:100%!important;max-width:none!important;height:auto!important;aspect-ratio:885/605!important;min-height:0!important}</style>
-<style>.paper-wrap{height:calc(100vh - 150px)!important;padding:0!important}#paper.paper{width:100%!important;height:100%!important;aspect-ratio:auto!important}</style>
-<style>#paper.paper{width:calc(100vw - 278px)!important;max-width:none!important;height:calc(100vh - 170px)!important;min-height:0!important;margin:0!important;flex:none!important}</style>
-<style>.paper-wrap{padding:24px!important;box-sizing:border-box!important}#paper.paper{height:calc(100vh - 218px)!important;margin:0!important}</style>
 </head>
 <body>
   <header class="topbar">
@@ -130,9 +90,9 @@ body.theme-dark #paper.paper{background:#20262f!important;border-color:#4a4640!i
     </form>
   </dialog>
   <script src="text-layout.js"></script>
-  <script src="templates.js?v=20261228-notebook-equal-gap"></script>
+  <script src="templates.js?v=20261228-clean-no-caps"></script>
   <script src="handwriting.js?v=20261224-sidebar-fix-2"></script>
-  <script src="app.js?v=20261228-notebook-equal-gap"></script>
+  <script src="app.js?v=20261228-clean-no-caps"></script>
 <script>setInterval(()=>{const t=document.getElementById("page-template"),p=document.getElementById("paper-style");if(!t||!p)return;const off=t.value==="daily-planner";p.disabled=off;p.style.opacity=off?".35":"";p.style.pointerEvents=off?"none":"";const l=p.closest("label");if(l)l.style.opacity=off?".45":"";},300);</script>
 
 
