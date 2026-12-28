@@ -216,4 +216,4 @@ function renderPage(){const p=activePage();if(!p){titleHeading.textContent="A fr
   document.getElementById("theme-style").addEventListener("change",e=>applyTheme(e.target.value));
   let savedTheme="modern";try{savedTheme=localStorage.getItem(THEME_KEY)||"modern";}catch{}if(savedTheme==="creative")savedTheme="modern";applyTheme(savedTheme);syncSizeControl();
   renderList();renderPage();
-})();setInterval(()=>{const sel=document.getElementById("paper-style"),tl=document.getElementById("text-layer");if(sel&&tl&&sel.value==="dotgrid"){tl.style.setProperty("background-image","radial-gradient(circle,#9a958c 1.2px,transparent 1.3px)","important");tl.style.setProperty("background-size","24px 24px","important");}},500);
+})();setInterval(()=>{const sel=document.getElementById("paper-style"),tl=document.getElementById("text-layer");if(sel&&tl&&(sel.value==="dotgrid"||document.getElementById("paper")?.classList.contains("dotgrid"))){tl.style.setProperty("background-image","radial-gradient(circle,#9a958c 1.2px,transparent 1.3px)","important");tl.style.setProperty("background-size","24px 24px","important");}},500);
