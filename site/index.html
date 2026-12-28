@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f4ed">
   <title>InkPage — Your thoughts. Your handwriting. Your pages.</title>
-  <link rel="stylesheet" href="styles.css?v=20261228-notebook-background-final">
+  <link rel="stylesheet" href="styles.css?v=20261228-notebook-fill-background">
 <style>body.theme-dark #paper.paper{background-image:none!important}body.theme-dark #paper.paper::before,body.theme-dark #paper.paper::after{content:none!important;display:none!important;background:none!important}</style>
 <style>
 .paper-wrap{background:#f3f1ec!important}
@@ -52,6 +52,7 @@ body.theme-dark #paper.paper{background:#20262f!important;border-color:#4a4640!i
 <style>.workspace{padding:20px!important}.toolbar,.paper-wrap{width:100%!important;max-width:none!important;margin:0!important;box-sizing:border-box!important}#paper.paper{width:min(920px,100%)!important;margin:0 auto!important}</style>
 <style>.paper-wrap{width:100%!important}#paper.paper{width:100%!important;max-width:none!important;height:auto!important;aspect-ratio:885/605!important;min-height:0!important}</style>
 <style>.paper-wrap{height:calc(100vh - 150px)!important;padding:0!important}#paper.paper{width:100%!important;height:100%!important;aspect-ratio:auto!important}</style>
+<style>#paper.paper{width:calc(100vw - 278px)!important;max-width:none!important;height:calc(100vh - 170px)!important;min-height:0!important;margin:0!important;flex:none!important}</style>
 </head>
 <body>
   <header class="topbar">
@@ -128,9 +129,9 @@ body.theme-dark #paper.paper{background:#20262f!important;border-color:#4a4640!i
     </form>
   </dialog>
   <script src="text-layout.js"></script>
-  <script src="templates.js?v=20261228-notebook-background-final"></script>
+  <script src="templates.js?v=20261228-notebook-fill-background"></script>
   <script src="handwriting.js?v=20261224-sidebar-fix-2"></script>
-  <script src="app.js?v=20261228-notebook-background-final"></script>
+  <script src="app.js?v=20261228-notebook-fill-background"></script>
 <script>setInterval(()=>{const t=document.getElementById("page-template"),p=document.getElementById("paper-style");if(!t||!p)return;const off=t.value==="daily-planner";p.disabled=off;p.style.opacity=off?".35":"";p.style.pointerEvents=off?"none":"";const l=p.closest("label");if(l)l.style.opacity=off?".45":"";},300);</script>
 
 
