@@ -184,7 +184,6 @@ body.tool-select .text-block:active{cursor:grabbing!important}
 .paper[data-template="daily-planner"]{background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 39px,var(--template-rule) 40px)!important;background-size:100% 40px!important}
 .paper[data-template="pastel-journal"]{background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 39px,var(--template-rule) 40px)!important;background-size:100% 40px!important}
 .paper[data-template="vintage-paper"]{background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 39px,var(--template-rule) 40px)!important;background-size:100% 40px!important}
-.paper[data-template="bullet-journal"]{background-image:radial-gradient(var(--template-rule) .8px,transparent .9px)!important;background-size:20px 20px!important}
 .paper[data-template="dark-notebook"]{background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 39px,var(--template-rule) 40px)!important;background-size:100% 40px!important}
 .paper[data-template="luxury-ivory"]{background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 39px,var(--template-rule) 40px)!important;background-size:100% 40px!important}
 .paper[data-template="classic-leather"]{background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 39px,var(--template-rule) 40px)!important;background-size:100% 40px!important}
@@ -244,7 +243,6 @@ body.tool-select .text-block:active{cursor:grabbing!important}
 .paper .template-layer .template-fields,.paper .template-layer .template-section-label,.paper .template-layer .template-footer-label,.paper .template-layer .template-ribbon,.paper .template-layer .template-vintage-mark,.paper .template-layer .template-luxury-rule,.paper .template-layer .template-leather-mark{display:none!important}
 .paper[data-template]{
  background-color:var(--template-paper)!important;
- background-image:radial-gradient(circle,var(--template-rule) .65px,transparent .9px)!important;
  background-size:3px 42px!important;
  background-position:0 178px!important;
 }
@@ -281,7 +279,6 @@ body.tool-select .text-block:active{cursor:grabbing!important}
 .paper[data-template="dark-notebook"],
 .paper[data-template="luxury-ivory"],
 .paper[data-template="classic-leather"]{
-  background-image:radial-gradient(var(--template-rule) .55px,transparent .8px)!important;
   background-size:3px 42px!important;
   background-position:0 178px!important;
 }
@@ -1262,7 +1259,6 @@ body.theme-dark .ref-bar{background:#2a3140;color:#eef0f4}
 .ref-time-row{display:flex;align-items:center;gap:14px;height:31.5px}
 .ref-time{font-size:12.5px;color:var(--ink);width:38px;flex:none}
 /* Dotted writing lines on the page itself */
-#paper.paper[data-template]{background-image:radial-gradient(circle,var(--muted) 1px,transparent 1.3px)!important;background-size:7px 42px!important;background-position:0 30px!important;background-repeat:repeat!important}
 #paper.paper[data-template="basic-paper"]>#text-layer{inset:112px 7% 24px!important}
 #paper.paper[data-template="daily-planner"]>#text-layer{inset:705px 7% 24px!important}
 #paper.paper[data-template="meeting-notes"]>#text-layer{inset:452px 7% 230px!important}
@@ -1283,7 +1279,6 @@ body.theme-dark .ref-bar{background:#2a3140;color:#eef0f4}
 /* Reference fix: overlay visible on every template, dotted lines only,
    no scrollbar inside the writing layer, baseline 1px above the line. */
 #paper.paper[data-template]>.template-layer{display:block!important;position:absolute!important;inset:0!important;z-index:2!important;pointer-events:none!important;background:none!important}
-#paper.paper.lined[data-template],#paper.paper.dotted[data-template],#paper.paper.grid[data-template],#paper.paper.plain[data-template]{background-image:radial-gradient(circle,var(--muted) 1px,transparent 1.3px)!important;background-size:7px 42px!important;background-position:0 30px!important}
 #paper.paper{height:auto!important}
 #paper.paper>#text-layer{overflow:hidden!important;scrollbar-width:none}
 #paper.paper>#text-layer::-webkit-scrollbar{display:none}
@@ -1293,7 +1288,6 @@ body.theme-dark .ref-bar{background:#2a3140;color:#eef0f4}
 
 /* Dotted lines only in writing areas, never through header/sections. */
 #paper.paper[data-template]{background-image:none!important;min-height:1020px}
-#paper.paper[data-template]>#text-layer{background-image:radial-gradient(circle,var(--muted) 1px,transparent 1.3px);background-size:7px 42px;background-position:0 24px;background-repeat:repeat}
 #paper.paper[data-template="meeting-notes"]>#text-layer{inset:451px 7% auto!important;height:168px}
 #paper.paper[data-template="daily-planner"]>#text-layer{inset:704px 7% auto!important;height:252px}
 
@@ -1308,13 +1302,11 @@ body.theme-dark .ref-bar{background:#2a3140;color:#eef0f4}
 
 /* Writing-area dotted lines restored; page height fixed so notes fit. */
 #paper.paper[data-template]{height:1180px!important;min-height:1180px!important}
-#paper.paper[data-template]>#text-layer{background-image:radial-gradient(circle,var(--muted) 1px,transparent 1.3px)!important;background-size:7px 42px!important;background-position:0 24px!important;background-repeat:repeat!important}
 #paper.paper[data-template="meeting-notes"]>#text-layer{height:294px}
 .ref-discussion-space{height:336px}
 
 /* No empty dotted row above first writing line; room for 8 discussion lines. */
 #paper.paper[data-template]{height:1240px!important;min-height:1240px!important}
-#paper.paper[data-template]>#text-layer{background-image:radial-gradient(circle,var(--muted) 1px,transparent 1.3px)!important;background-size:7px 42px!important;background-position:0 24px!important;background-repeat:repeat!important}
 #paper.paper[data-template="meeting-notes"]>#text-layer{height:336px}
 .ref-discussion-space{height:378px}
 
@@ -1332,7 +1324,6 @@ body.theme-dark .ref-bar{background:#2a3140;color:#eef0f4}
    format (dotted writing lines) is present, same as Light. */
 body.theme-dark #paper.paper.lined,body.theme-dark #paper.paper.dotted,body.theme-dark #paper.paper.grid,body.theme-dark #paper.paper.plain,body.theme-dark #paper.paper[data-template]{background-image:none!important}
 body.theme-dark #paper.paper::before,body.theme-dark #paper.paper::after{content:none!important;display:none!important;background:none!important}
-body.theme-dark #paper.paper[data-template]>#text-layer{background-image:radial-gradient(circle,var(--muted) 1px,transparent 1.3px)!important;background-size:7px 42px!important;background-position:0 24px!important;background-repeat:repeat!important}
 
 /* Dark: kill every theme guide layer, keep only dotted writing lines. */
 body.theme-dark #paper.paper.lined::before,body.theme-dark #paper.paper.dotted::before,body.theme-dark #paper.paper.grid::before,body.theme-dark #paper.paper.plain::before,body.theme-dark #paper.paper.lined::after,body.theme-dark #paper.paper.dotted::after,body.theme-dark #paper.paper.grid::after,body.theme-dark #paper.paper.plain::after{content:none!important;display:none!important;background:none!important;background-image:none!important}
@@ -1342,7 +1333,6 @@ body.theme-dark #paper.paper[data-template].lined,body.theme-dark #paper.paper[d
 #paper.paper{background-image:none!important}
 #paper.paper::before,#paper.paper::after{content:none!important;display:none!important;background:none!important}
 #paper.paper.plain>#text-layer{background-image:none!important}
-#paper.paper.dotted>#text-layer{background-image:radial-gradient(circle,var(--muted) 1px,transparent 1.3px)!important;background-size:7px 42px!important;background-position:0 24px!important;background-repeat:repeat!important;background-clip:content-box!important}
 #paper.paper.grid>#text-layer{background-image:linear-gradient(to bottom,transparent 41px,var(--muted) 41px,var(--muted) 42px),linear-gradient(to right,transparent 41px,var(--muted) 41px,var(--muted) 42px)!important;background-size:42px 42px,42px 42px!important;background-position:0 24px,0 0!important;background-repeat:repeat,repeat!important;background-clip:content-box!important;opacity:1}
 
 /* Permanent fit-to-screen: toolbar and background area */
@@ -1468,13 +1458,21 @@ body.theme-dark #paper.paper{background:linear-gradient(to right,rgba(0,0,0,.35)
 .spread-spiral::before,.spread-spiral::after{width:16px;background-image:radial-gradient(circle,#171410 5px,#6e6656 5.8px,#d8d0bd 6.6px,transparent 7.4px);background-size:16px 42px;background-position:0 20px}
 
 /* First-line blank bar fix: no opaque mask over page shading */
-#paper.paper.dotted>#text-layer{background-image:radial-gradient(circle,var(--muted) 1px,transparent 1.3px)!important;background-size:7px 42px!important;background-position:0 24px!important;background-repeat:repeat!important}
 #paper.paper>#text-layer .writing-paragraph{background:transparent!important}
 
 
 /* Mirror left page format exactly onto right page (all paper types) */
 #paper.paper>#text-layer{background-image:none!important}
-#paper.paper.dotted .spread-layer{background-image:radial-gradient(circle,var(--muted) 1px,transparent 1.3px)!important;background-size:7px 42px!important;background-position:0 136px!important;background-repeat:repeat!important}
 #paper.paper.dotgrid .spread-layer{background-image:radial-gradient(circle,var(--muted) 1.4px,transparent 1.7px)!important;background-size:28px 28px!important;background-position:14px 126px!important;background-repeat:repeat!important}
 #paper.paper.grid .spread-layer{background-image:linear-gradient(to bottom,transparent 41px,var(--muted) 41px,var(--muted) 42px),linear-gradient(to right,transparent 41px,var(--muted) 41px,var(--muted) 42px)!important;background-size:42px 42px,42px 42px!important;background-position:0 136px,0 112px!important;background-repeat:repeat,repeat!important}
 #paper.paper.plain .spread-layer{background-image:none!important}
+
+/* PERMANENT: no full-notebook grid. Pattern only in writing areas. */
+#paper.paper::before,#paper.paper::after,#paper.paper .template-layer,#paper.paper>#text-layer,#paper.paper .spread-layer{background-image:none!important}
+#paper.paper .spread-layer::before,#paper.paper .spread-layer::after{content:"";position:absolute;top:112px;bottom:24px;pointer-events:none;z-index:0}
+#paper.paper .spread-layer::before{left:4.5%;right:53%}
+#paper.paper .spread-layer::after{left:53%;right:4.5%}
+#paper.paper.dotted .spread-layer::before,#paper.paper.dotted .spread-layer::after{background-image:radial-gradient(circle,var(--muted) 1px,transparent 1.3px)!important;background-size:7px 42px!important;background-position:0 24px!important;background-repeat:repeat!important}
+#paper.paper.dotgrid .spread-layer::before,#paper.paper.dotgrid .spread-layer::after{background-image:radial-gradient(circle,var(--muted) 1.4px,transparent 1.7px)!important;background-size:28px 28px!important;background-position:14px 14px!important;background-repeat:repeat!important}
+#paper.paper.grid .spread-layer::before,#paper.paper.grid .spread-layer::after{background-image:linear-gradient(to bottom,transparent 41px,var(--muted) 41px,var(--muted) 42px),linear-gradient(to right,transparent 41px,var(--muted) 41px,var(--muted) 42px)!important;background-size:42px 42px!important;background-repeat:repeat!important}
+#paper.paper.plain .spread-layer::before,#paper.paper.plain .spread-layer::after{background-image:none!important}
