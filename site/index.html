@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f4ed">
   <title>InkPage — Your thoughts. Your handwriting. Your pages.</title>
-  <link rel="stylesheet" href="styles.css?v=20261228-notebook-bg-fit">
+  <link rel="stylesheet" href="styles.css?v=20261228-spiral-diary-spread">
 <style>
 html,body{height:100vh;margin:0;overflow:hidden}
 .layout{display:grid;grid-template-columns:238px 1fr;height:100vh;width:100vw}
@@ -74,6 +74,7 @@ html,body{height:100vh;margin:0;overflow:hidden}
             <div class="page-date" id="page-date">Sunday, 28 December 2026</div>
           </div>
           <div class="page-number" id="page-number" aria-hidden="true">Page 1</div>
+          <div class="spread-layer" aria-hidden="true"><div class="spread-head spread-left"><span class="spread-pill">N O T E S</span><span class="spread-date">date <i></i></span></div><div class="spread-head spread-right"><span class="spread-pill">N O T E S</span><span class="spread-date">date <i></i></span></div><div class="spread-spiral"></div></div>
           <canvas id="ink-canvas" aria-label="Handwriting canvas"></canvas>
           <div id="text-layer" class="text-layer"></div>
         </div>
@@ -90,13 +91,14 @@ html,body{height:100vh;margin:0;overflow:hidden}
     </form>
   </dialog>
   <script src="text-layout.js"></script>
-  <script src="templates.js?v=20261228-notebook-bg-fit"></script>
+  <script src="templates.js?v=20261228-spiral-diary-spread"></script>
   <script src="handwriting.js?v=20261224-sidebar-fix-2"></script>
-  <script src="app.js?v=20261228-notebook-bg-fit"></script>
+  <script src="app.js?v=20261228-spiral-diary-spread"></script>
 <script>setInterval(()=>{const t=document.getElementById("page-template"),p=document.getElementById("paper-style");if(!t||!p)return;const off=t.value==="daily-planner";p.disabled=off;p.style.opacity=off?".35":"";p.style.pointerEvents=off?"none":"";const l=p.closest("label");if(l)l.style.opacity=off?".45":"";},300);</script>
 
 
 <script>window.addEventListener("load",()=>setTimeout(()=>{const sel=document.getElementById("paper-style");if(sel)sel.dispatchEvent(new Event("change",{bubbles:true}));},1500));</script>
 <script>setInterval(()=>{const sel=document.getElementById("paper-style"),tl=document.getElementById("text-layer");if(sel&&tl&&sel.value==="dotgrid"){tl.style.setProperty("background-image","radial-gradient(circle,#9a958c 1.2px,transparent 1.3px)","important");tl.style.setProperty("background-size","24px 24px","important");tl.style.setProperty("background-clip","border-box","important");}},500);</script>
+<script>setInterval(()=>{const t=document.getElementById("page-template");const label=t&&t.value==="daily-planner"?"D A I L Y":"N O T E S";document.querySelectorAll(".spread-pill").forEach(el=>{if(el.textContent!==label)el.textContent=label;});},400);</script>
 </body>
 </html>

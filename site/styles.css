@@ -1376,3 +1376,31 @@ html,body{height:100vh;margin:0;overflow:hidden}
 #paper.paper.dotgrid{background-image:radial-gradient(circle,#9a958c 1.2px,transparent 1.3px)!important;background-size:24px 24px!important;background-position:36px 110px!important}
 #paper.paper.dotgrid #template-layer,#paper.paper.dotgrid .template-layer{background:transparent!important;background-color:transparent!important}
 #paper.paper.dotgrid #text-layer{background:transparent!important}
+
+/* Spiral diary spread (Soumya reference image, 2026-12-29): open two-page
+   notebook, warm-gray cover edge, central black double-loop spring binding,
+   NOTES pill + date on both facing pages. Notebook size layer unchanged. */
+#paper.paper{border:3px solid #b9b2a4!important;border-radius:6px!important;box-shadow:0 18px 44px rgba(60,55,45,.22),inset 0 0 0 1px #e7e1d3!important;background-color:#fdfcf7!important}
+body.theme-dark #paper.paper{border-color:#4a4f58!important;background-color:#20262f!important}
+.spread-layer{position:absolute;inset:0;z-index:3;pointer-events:none}
+.spread-head{position:absolute;top:34px;width:38%;display:flex;justify-content:space-between;align-items:center}
+.spread-left{left:4.5%}
+.spread-right{right:4.5%}
+.spread-pill{border:1.6px solid var(--ink);border-radius:99px;padding:7px 34px;font:700 14px Inter,system-ui,sans-serif;letter-spacing:3px;color:var(--ink);background:transparent}
+.spread-date{display:flex;align-items:baseline;gap:8px;font-size:14px;color:var(--ink)}
+.spread-date i{display:inline-block;width:110px;border-bottom:1.6px dotted var(--muted)}
+.spread-spiral{position:absolute;top:18px;bottom:18px;left:50%;width:56px;transform:translateX(-50%);
+ background:
+  repeating-linear-gradient(to bottom,transparent 0,transparent 26px,#17181a 26px,#17181a 31px,transparent 31px,transparent 42px),
+  linear-gradient(to right,transparent 0,transparent 10px,#17181a 10px,#17181a 14px,transparent 14px,transparent 42px,#17181a 42px,#17181a 46px,transparent 46px);
+ background-size:56px 42px,56px 100%;
+ filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.spread-spiral::before,.spread-spiral::after{content:"";position:absolute;top:0;bottom:0;width:8px;
+ background-image:radial-gradient(circle,#8f8a7d 2.6px,transparent 3px);background-size:8px 42px;background-position:0 24px}
+.spread-spiral::before{left:-2px}
+.spread-spiral::after{right:-2px}
+#paper.paper .ref-head{display:none!important}
+#paper.paper[data-template="basic-paper"]>#text-layer{inset:112px 53% 24px 4.5%!important}
+#paper.paper .ref-body{padding-right:53%}
+body.theme-dark .spread-pill{border-color:#eef0f4;color:#eef0f4}
+body.theme-dark .spread-date{color:#eef0f4}
