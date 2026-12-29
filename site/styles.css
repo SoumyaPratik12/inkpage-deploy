@@ -1481,3 +1481,5 @@ body.theme-dark #paper.paper{background:linear-gradient(to right,rgba(0,0,0,.35)
 #paper.paper[data-template]>#text-layer{background-image:none!important}
 #paper.paper.dotgrid .spread-layer,#paper.paper.grid .spread-layer,#paper.paper.dotted .spread-layer,#paper.paper.lined .spread-layer{background-image:none!important}
 #paper.paper.dotgrid[data-template],#paper.paper.grid[data-template]{background-image:linear-gradient(to right,rgba(70,58,40,.20) 0%,rgba(255,255,255,.28) 30%,rgba(70,58,40,.26) 50%,rgba(255,255,255,.28) 70%,rgba(70,58,40,.20) 100%)!important;background-size:100% 100%!important}
+#paper.paper .spread-layer::before{top:112px!important;bottom:24px!important;left:4.5%!important;right:53%!important;width:auto!important;height:auto!important}
+#paper.paper .spread-layer::after{top:112px!important;bottom:24px!important;left:53%!important;right:4.5%!important;width:auto!important;height:auto!important}
