@@ -1470,3 +1470,7 @@ body.theme-dark #paper.paper{background:linear-gradient(to right,rgba(0,0,0,.35)
 /* First-line blank bar fix: no opaque mask over page shading */
 #paper.paper.dotted>#text-layer{background-image:radial-gradient(circle,var(--muted) 1px,transparent 1.3px)!important;background-size:7px 42px!important;background-position:0 24px!important;background-repeat:repeat!important}
 #paper.paper>#text-layer .writing-paragraph{background:transparent!important}
+
+/* Line paper on BOTH pages: single dotted-line layer across spread */
+#paper.paper.dotted .spread-layer{background-image:radial-gradient(circle,var(--muted) 1px,transparent 1.3px),linear-gradient(to right,rgba(70,58,40,.20) 0%,rgba(70,58,40,.05) 12%,rgba(255,255,255,.28) 30%,rgba(70,58,40,.04) 42%,rgba(70,58,40,.26) 49%,rgba(70,58,40,.26) 51%,rgba(70,58,40,.04) 58%,rgba(255,255,255,.28) 70%,rgba(70,58,40,.05) 88%,rgba(70,58,40,.20) 100%)!important;background-size:7px 42px,100% 100%!important;background-position:0 136px,0 0!important;background-repeat:repeat,no-repeat!important}
+#paper.paper.dotted>#text-layer{background-image:none!important}
