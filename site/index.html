@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f4ed">
   <title>InkPage — Your thoughts. Your handwriting. Your pages.</title>
-  <link rel="stylesheet" href="styles.css?v=20261228-align-both-pages">
+  <link rel="stylesheet" href="styles.css?v=20261228-line-plain-only">
 <style>
 html,body{height:100vh;margin:0;overflow:hidden}
 .layout{display:grid;grid-template-columns:238px 1fr;height:100vh;width:100vw}
@@ -60,7 +60,7 @@ html,body{height:100vh;margin:0;overflow:hidden}
           <button id="undo" class="tool" title="Undo" aria-label="Undo">↶</button>
           <button id="redo" class="tool" title="Redo" aria-label="Redo">↷</button>
         </div>
-        <label class="paper-control">Template <select id="page-template" aria-label="Notebook template"><option value="basic-paper">Basic</option><option value="daily-planner">Daily</option></select></label><label class="paper-control">Theme <select id="theme-style" aria-label="Appearance theme"><option value="modern">Light</option><option value="dark">Dark</option></select></label><label class="paper-control">Paper <select id="paper-style" aria-label="Paper style"><option value="plain">Plain</option><option value="dotted" selected>Line</option><option value="dotgrid">Dotted</option><option value="grid">Grid</option></select></label>
+        <label class="paper-control">Template <select id="page-template" aria-label="Notebook template"><option value="basic-paper">Basic</option><option value="daily-planner">Daily</option></select></label><label class="paper-control">Theme <select id="theme-style" aria-label="Appearance theme"><option value="modern">Light</option><option value="dark">Dark</option></select></label><label class="paper-control">Paper <select id="paper-style" aria-label="Paper style"><option value="plain">Plain</option><option value="dotted" selected>Line</option></select></label>
       </div>
 
       <div class="paper-wrap">
@@ -91,9 +91,9 @@ html,body{height:100vh;margin:0;overflow:hidden}
     </form>
   </dialog>
   <script src="text-layout.js"></script>
-  <script src="templates.js?v=20261228-align-both-pages"></script>
+  <script src="templates.js?v=20261228-line-plain-only"></script>
   <script src="handwriting.js?v=20261224-sidebar-fix-2"></script>
-  <script src="app.js?v=20261228-align-both-pages"></script>
+  <script src="app.js?v=20261228-line-plain-only"></script>
 <script>setInterval(()=>{const t=document.getElementById("page-template"),p=document.getElementById("paper-style");if(!t||!p)return;const off=t.value==="daily-planner";p.disabled=off;p.style.opacity=off?".35":"";p.style.pointerEvents=off?"none":"";const l=p.closest("label");if(l)l.style.opacity=off?".45":"";},300);</script>
 
 
