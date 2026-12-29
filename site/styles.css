@@ -1494,3 +1494,5 @@ body.theme-dark #paper.paper{background:linear-gradient(to right,rgba(0,0,0,.35)
 #right-text-layer .writing-paragraph{font:30px/42px Georgia,serif;color:var(--ink);outline:none;min-height:42px;white-space:pre-wrap;overflow-wrap:anywhere;background:transparent}
 #right-text-layer .writing-paragraph:empty:before{content:attr(data-placeholder);color:var(--muted);pointer-events:none}
 body.theme-dark #right-text-layer .writing-paragraph{color:#eef0f4}
+#right-text-layer{padding:5px 0 0!important;box-sizing:border-box}
+#right-text-layer .writing-paragraph{margin:0!important;padding:0!important;line-height:42px!important;min-height:42px!important;vertical-align:baseline!important}
