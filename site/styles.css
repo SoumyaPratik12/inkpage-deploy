@@ -1411,3 +1411,8 @@ body.theme-dark .spread-date{color:#eef0f4}
 #paper.paper.dotgrid .spread-spiral{background-color:#fdfcf7}
 body.theme-dark #paper.paper.dotgrid .spread-spiral{background-color:#20262f}
 #paper.paper[data-template="daily-planner"] .ref-body{padding-top:96px}
+
+/* Continuous spring binding + uniform dots + Daily right page */
+.spread-spiral{width:64px;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2764%27%20height%3D%2742%27%20viewBox%3D%270%200%2064%2042%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%2317181a%27%20stroke-width%3D%274.5%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M4%2010%20C14%200%2050%200%2060%2010%27/%3E%3Cpath%20d%3D%27M60%2010%20C50%2020%2014%2020%204%2010%27/%3E%3Cpath%20d%3D%27M4%2031%20C14%2021%2050%2021%2060%2031%27/%3E%3Cpath%20d%3D%27M60%2031%20C50%2041%2014%2041%204%2031%27/%3E%3C/g%3E%3C/svg%3E")!important;background-size:64px 42px!important}
+#paper.paper.dotgrid #text-layer{background:transparent!important;background-image:none!important}
+.spread-daily-clone{position:absolute!important;top:0;bottom:0;left:53%;right:0;padding:96px 4.5% 28px 0!important;pointer-events:none}

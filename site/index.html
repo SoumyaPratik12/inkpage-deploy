@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f4ed">
   <title>InkPage — Your thoughts. Your handwriting. Your pages.</title>
-  <link rel="stylesheet" href="styles.css?v=20261228-spiral-loops-both-pages">
+  <link rel="stylesheet" href="styles.css?v=20261228-spiral-spring-final">
 <style>
 html,body{height:100vh;margin:0;overflow:hidden}
 .layout{display:grid;grid-template-columns:238px 1fr;height:100vh;width:100vw}
@@ -91,14 +91,14 @@ html,body{height:100vh;margin:0;overflow:hidden}
     </form>
   </dialog>
   <script src="text-layout.js"></script>
-  <script src="templates.js?v=20261228-spiral-loops-both-pages"></script>
+  <script src="templates.js?v=20261228-spiral-spring-final"></script>
   <script src="handwriting.js?v=20261224-sidebar-fix-2"></script>
-  <script src="app.js?v=20261228-spiral-loops-both-pages"></script>
+  <script src="app.js?v=20261228-spiral-spring-final"></script>
 <script>setInterval(()=>{const t=document.getElementById("page-template"),p=document.getElementById("paper-style");if(!t||!p)return;const off=t.value==="daily-planner";p.disabled=off;p.style.opacity=off?".35":"";p.style.pointerEvents=off?"none":"";const l=p.closest("label");if(l)l.style.opacity=off?".45":"";},300);</script>
 
 
 <script>window.addEventListener("load",()=>setTimeout(()=>{const sel=document.getElementById("paper-style");if(sel)sel.dispatchEvent(new Event("change",{bubbles:true}));},1500));</script>
-<script>setInterval(()=>{const sel=document.getElementById("paper-style"),tl=document.getElementById("text-layer");if(sel&&tl&&sel.value==="dotgrid"){tl.style.setProperty("background-image","radial-gradient(circle,#9a958c 1.2px,transparent 1.3px)","important");tl.style.setProperty("background-size","24px 24px","important");tl.style.setProperty("background-clip","border-box","important");}},500);</script>
 <script>setInterval(()=>{const t=document.getElementById("page-template");const label=t&&t.value==="daily-planner"?"D A I L Y":"N O T E S";document.querySelectorAll(".spread-pill").forEach(el=>{if(el.textContent!==label)el.textContent=label;});},400);</script>
+<script>setInterval(()=>{const t=document.getElementById("page-template");const layer=document.querySelector(".spread-layer");let clone=document.querySelector(".spread-daily-clone");const daily=t&&t.value==="daily-planner";if(daily&&layer&&!clone){const body=document.querySelector(".ref-body");if(body){clone=body.cloneNode(true);clone.classList.add("spread-daily-clone");layer.appendChild(clone);}}if(clone)clone.style.display=daily?"block":"none";},500);</script>
 </body>
 </html>
