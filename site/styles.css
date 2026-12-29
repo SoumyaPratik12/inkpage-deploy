@@ -1487,3 +1487,4 @@ body.theme-dark #paper.paper{background:linear-gradient(to right,rgba(0,0,0,.35)
 #paper.paper .spread-layer::before,#paper.paper .spread-layer::after{transform:none!important}
 #paper.paper .spread-layer::before{left:4.5%!important;right:auto!important;width:42.5%!important}
 #paper.paper .spread-layer::after{left:53%!important;right:auto!important;width:42.5%!important}
+#paper.paper.grid[data-template]>#text-layer,#paper.paper.grid>#text-layer{background-image:none!important;border:none!important}
