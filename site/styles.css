@@ -1466,3 +1466,7 @@ body.theme-dark #paper.paper{background:linear-gradient(to right,rgba(0,0,0,.35)
  repeating-linear-gradient(to right,rgba(120,105,80,.35) 0,rgba(120,105,80,.35) 1px,transparent 1px,transparent 3px) right center/10px 100% no-repeat,
  linear-gradient(to right,rgba(70,58,40,.20) 0%,rgba(70,58,40,.05) 12%,rgba(255,255,255,.28) 30%,rgba(70,58,40,.04) 42%,rgba(70,58,40,.26) 49%,rgba(70,58,40,.26) 51%,rgba(70,58,40,.04) 58%,rgba(255,255,255,.28) 70%,rgba(70,58,40,.05) 88%,rgba(70,58,40,.20) 100%)!important}
 .spread-spiral::before,.spread-spiral::after{width:16px;background-image:radial-gradient(circle,#171410 5px,#6e6656 5.8px,#d8d0bd 6.6px,transparent 7.4px);background-size:16px 42px;background-position:0 20px}
+
+/* First-line blank bar fix: no opaque mask over page shading */
+#paper.paper.dotted>#text-layer{background-image:radial-gradient(circle,var(--muted) 1px,transparent 1.3px)!important;background-size:7px 42px!important;background-position:0 24px!important;background-repeat:repeat!important}
+#paper.paper>#text-layer .writing-paragraph{background:transparent!important}
