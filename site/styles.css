@@ -1488,3 +1488,5 @@ body.theme-dark #paper.paper{background:linear-gradient(to right,rgba(0,0,0,.35)
 #paper.paper .spread-layer::before{left:4.5%!important;right:auto!important;width:42.5%!important}
 #paper.paper .spread-layer::after{left:53%!important;right:auto!important;width:42.5%!important}
 #paper.paper.grid[data-template]>#text-layer,#paper.paper.grid>#text-layer{background-image:none!important;border:none!important}
+#paper.paper.grid[data-template="basic-paper"],#paper.paper.grid[data-template],body.theme-dark #paper.paper.grid[data-template]{background-image:linear-gradient(to right,rgba(70,58,40,.20) 0%,rgba(255,255,255,.28) 30%,rgba(70,58,40,.26) 50%,rgba(255,255,255,.28) 70%,rgba(70,58,40,.20) 100%)!important;background-size:100% 100%!important}
+#paper.paper.grid .spread-layer{background-image:none!important}
