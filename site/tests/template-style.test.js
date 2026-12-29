@@ -43,7 +43,7 @@ test("navigation uses New Note and Your Note labels",()=>{const html=fs.readFile
 test("page navigation lives in expandable note subdirectories",()=>{const css=fs.readFileSync(path.join(__dirname,"..","styles.css"),"utf8");const app=fs.readFileSync(path.join(__dirname,"..","app.js"),"utf8");const html=fs.readFileSync(path.join(__dirname,"..","index.html"),"utf8");assert.doesNotMatch(html,/id="page-dial"/);assert.match(css,/\.note-tree-children/);assert.match(css,/\.note-page-list/);assert.match(app,/function noteGroups\(/);assert.match(app,/className="note-page-row"/);assert.match(app,/item\.addEventListener\("click",\(\)=>openPage\(page\.id\)\)/);});
 test("template sections do not draw a second paper-guide layer",()=>{const css=fs.readFileSync(path.join(__dirname,"..","styles.css"),"utf8");assert.match(css,/\.template-writing-lines\{background:none!important/);});
 
-test("template dropdown exposes Basic/Daily and Paper Plain/Line/Dotted/Grid default Line",()=>{const html=fs.readFileSync(path.join(__dirname,"..","index.html"),"utf8");assert.match(html,/value="plain">Plain/);assert.match(html,/value="dotted" selected>Line/);assert.match(html,/value="grid">Grid/);assert.doesNotMatch(html,/value="lined"/);});
+test("template dropdown exposes Basic/Daily and Paper Plain/Line default Line",()=>{const html=fs.readFileSync(path.join(__dirname,"..","index.html"),"utf8");assert.match(html,/value="plain">Plain/);assert.match(html,/value="dotted" selected>Line/);assert.doesNotMatch(html,/value="grid">Grid/);assert.doesNotMatch(html,/value="dotgrid">Dotted/);assert.doesNotMatch(html,/value="lined"/);});
 
 
 test("template writing decorations cannot add duplicate horizontal guides",()=>{
