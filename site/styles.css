@@ -453,12 +453,12 @@ body.tool-select .text-block:active{cursor:grabbing!important}
 
 /* Final page geometry: portrait notebook matching the supplied reference */
 #paper.paper.size-fit{
-  width:min(100%,720px)!important;
-  height:auto!important;
+  width:100%!important;
+  height:100%!important;
   min-height:0!important;
-  aspect-ratio:3 / 4!important;
-  flex:0 1 720px!important;
-  margin-inline:auto!important;
+  aspect-ratio:auto!important;
+  flex:1 1 auto!important;
+  margin:0!important;
 }
 /* Prevent legacy paper-style gradients from leaking beneath the canonical guide layer. */
 #paper.paper{
@@ -606,7 +606,7 @@ body.theme-dark .sidebar{background:var(--surface-soft)!important}body.theme-dar
 .page-dial{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 auto 12px;width:max-content;color:var(--ink)}.page-dial>button{width:30px;height:30px;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--ink);cursor:pointer}
 .dial-face{--dial-angle:0deg;position:relative;width:58px;height:58px;border:3px solid var(--accent);border-radius:50%;display:grid;place-items:center;background:var(--surface);color:var(--ink);cursor:grab;touch-action:none;outline:none}.dial-face:before{content:"";position:absolute;inset:5px;border:1px dashed var(--muted);border-radius:50%;transform:rotate(var(--dial-angle))}.dial-tick{position:absolute;width:3px;height:9px;border-radius:2px;background:var(--accent);top:2px;left:calc(50% - 1px);transform-origin:1px 25px;transform:rotate(var(--dial-angle))}.dial-face strong{font-size:10px;font-variant-numeric:tabular-nums}
 body.theme-dark .workspace{background:#111820!important;color:#f8fafc!important}body.theme-dark .sidebar{background:#171e27!important}body.theme-dark .note-tree-group,body.theme-dark .note-tree-parent,body.theme-dark .dial-face,body.theme-dark .page-dial>button{background:#202833!important;color:#f8fafc!important;border-color:#465364!important}
-#paper.paper{height:84vh!important;min-height:900px!important;aspect-ratio:auto!important;width:min(100%,720px)!important}#paper.paper .template-layer{display:none!important}#paper.paper .text-layer{user-select:text!important;-webkit-user-select:text!important}#paper.paper .text-block{user-select:text!important;-webkit-user-select:text!important}
+#paper.paper{height:100%!important;min-height:0!important;aspect-ratio:auto!important;width:100%!important;flex:1 1 auto!important}#paper.paper .template-layer{display:none!important}#paper.paper .text-layer{user-select:text!important;-webkit-user-select:text!important}#paper.paper .text-block{user-select:text!important;-webkit-user-select:text!important}
 @media(max-width:720px){.layout{grid-template-columns:1fr!important}.sidebar{min-height:140px!important;max-height:240px!important;border-right:0!important;border-bottom:1px solid var(--line)!important}.page-list{max-height:170px!important}.workspace{padding:20px 12px!important}}
 
 /* Prevent duplicate template guide strokes: the selected paper format is the sole writing-guide layer. */
@@ -1363,8 +1363,8 @@ html,body{height:100vh;margin:0;overflow:hidden}
 .layout{display:grid!important;grid-template-columns:238px 1fr!important;height:100vh!important;width:100vw!important}
 .workspace{width:auto!important;max-width:none!important;margin:0!important;height:100vh!important;padding:20px!important;box-sizing:border-box!important;overflow:hidden!important}
 .toolbar,.paper-wrap{width:100%!important;max-width:none!important;margin:0!important;box-sizing:border-box!important}
-.paper-wrap{height:calc(100vh - 150px)!important;padding:24px!important;overflow:hidden!important}
-#paper.paper{width:100%!important;max-width:none!important;height:100%!important;max-height:none!important;min-height:0!important;margin:0!important}
+.paper-wrap{height:calc(100vh - 150px)!important;padding:24px!important;overflow:hidden!important;display:flex!important;align-items:stretch!important;justify-content:stretch!important}
+#paper.paper{width:100%!important;max-width:none!important;height:100%!important;max-height:none!important;min-height:0!important;margin:0!important;flex:1 1 auto!important;aspect-ratio:auto!important}
 
 /* Dot grid confined to writing area only */
 #paper.paper.dotgrid .template-layer{background-image:none!important}
