@@ -1484,3 +1484,4 @@ body.theme-dark #paper.paper{background:linear-gradient(to right,rgba(0,0,0,.35)
 #paper.paper .spread-layer::before{top:112px!important;bottom:24px!important;left:4.5%!important;right:53%!important;width:auto!important;height:auto!important}
 #paper.paper .spread-layer::after{top:112px!important;bottom:24px!important;left:53%!important;right:4.5%!important;width:auto!important;height:auto!important}
 #paper.paper .spread-layer::before,#paper.paper .spread-layer::after{max-width:none!important;min-width:0!important;max-height:none!important;min-height:0!important}
+#paper.paper .spread-layer::before,#paper.paper .spread-layer::after{transform:none!important}
