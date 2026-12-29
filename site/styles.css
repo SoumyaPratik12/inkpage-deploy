@@ -1478,3 +1478,14 @@ body.theme-dark #paper.paper{background:linear-gradient(to right,rgba(0,0,0,.35)
 #paper.paper.dotgrid .spread-layer{background-image:radial-gradient(circle,var(--muted) 1.4px,transparent 1.7px)!important;background-size:28px 28px!important;background-position:14px 126px!important;background-repeat:repeat!important}
 #paper.paper.grid .spread-layer{background-image:linear-gradient(to bottom,transparent 41px,var(--muted) 41px,var(--muted) 42px),linear-gradient(to right,transparent 41px,var(--muted) 41px,var(--muted) 42px)!important;background-size:42px 42px,42px 42px!important;background-position:0 136px,0 112px!important;background-repeat:repeat,repeat!important}
 #paper.paper.plain .spread-layer{background-image:none!important}
+
+/* Pattern ONLY inside writing areas, mirrored left/right; header/margins clean */
+#paper.paper .spread-layer{background-image:none!important}
+#paper.paper .spread-layer::before,#paper.paper .spread-layer::after{content:"";position:absolute;top:112px;bottom:24px;pointer-events:none;z-index:0}
+#paper.paper .spread-layer::before{left:4.5%;right:53%}
+#paper.paper .spread-layer::after{left:53%;right:4.5%}
+#paper.paper.dotted .spread-layer::before,#paper.paper.dotted .spread-layer::after{background-image:radial-gradient(circle,var(--muted) 1px,transparent 1.3px);background-size:7px 42px;background-position:0 24px;background-repeat:repeat}
+#paper.paper.dotgrid .spread-layer::before,#paper.paper.dotgrid .spread-layer::after{background-image:radial-gradient(circle,var(--muted) 1.4px,transparent 1.7px);background-size:28px 28px;background-position:14px 14px;background-repeat:repeat}
+#paper.paper.grid .spread-layer::before,#paper.paper.grid .spread-layer::after{background-image:linear-gradient(to bottom,transparent 41px,var(--muted) 41px,var(--muted) 42px),linear-gradient(to right,transparent 41px,var(--muted) 41px,var(--muted) 42px);background-size:42px 42px;background-position:0 24px,0 0;background-repeat:repeat}
+#paper.paper.plain .spread-layer::before,#paper.paper.plain .spread-layer::after{background-image:none}
+#paper.paper>#text-layer{background-image:none!important}
