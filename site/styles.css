@@ -1489,3 +1489,8 @@ body.theme-dark #paper.paper{background:linear-gradient(to right,rgba(0,0,0,.35)
 #paper.paper.grid .spread-layer::before,#paper.paper.grid .spread-layer::after{background-image:linear-gradient(to bottom,transparent 41px,var(--muted) 41px,var(--muted) 42px),linear-gradient(to right,transparent 41px,var(--muted) 41px,var(--muted) 42px);background-size:42px 42px;background-position:0 24px,0 0;background-repeat:repeat}
 #paper.paper.plain .spread-layer::before,#paper.paper.plain .spread-layer::after{background-image:none}
 #paper.paper>#text-layer{background-image:none!important}
+
+/* FINAL: kill full-notebook pattern layers, keep curvature only */
+#paper.paper[data-template],#paper.paper.lined[data-template],#paper.paper.dotted[data-template],#paper.paper.grid[data-template],#paper.paper.plain[data-template],#paper.paper.dotgrid{background-image:linear-gradient(to right,rgba(70,58,40,.20) 0%,rgba(70,58,40,.05) 12%,rgba(255,255,255,.28) 30%,rgba(70,58,40,.04) 42%,rgba(70,58,40,.26) 49%,rgba(70,58,40,.26) 51%,rgba(70,58,40,.04) 58%,rgba(255,255,255,.28) 70%,rgba(70,58,40,.05) 88%,rgba(70,58,40,.20) 100%)!important;background-size:100% 100%!important;background-repeat:no-repeat!important}
+#paper.paper>#text-layer,#paper.paper[data-template]>#text-layer,body.theme-dark #paper.paper[data-template]>#text-layer,#paper.paper.dotted>#text-layer,#paper.paper.grid>#text-layer{background-image:none!important}
+#paper.paper .spread-layer{background-image:none!important}
