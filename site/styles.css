@@ -1314,7 +1314,7 @@ body.theme-dark .ref-bar{background:#2a3140;color:#eef0f4}
 
 /* No empty dotted row above first writing line; room for 8 discussion lines. */
 #paper.paper[data-template]{height:1240px!important;min-height:1240px!important}
-#paper.paper[data-template]>#text-layer{background-image:linear-gradient(var(--paper),var(--paper)),radial-gradient(circle,var(--muted) 1px,transparent 1.3px)!important;background-size:100% 42px,7px 42px!important;background-position:0 0,0 24px!important;background-repeat:no-repeat,repeat!important}
+#paper.paper[data-template]>#text-layer{background-image:radial-gradient(circle,var(--muted) 1px,transparent 1.3px)!important;background-size:7px 42px!important;background-position:0 24px!important;background-repeat:repeat!important}
 #paper.paper[data-template="meeting-notes"]>#text-layer{height:336px}
 .ref-discussion-space{height:378px}
 
@@ -1332,7 +1332,7 @@ body.theme-dark .ref-bar{background:#2a3140;color:#eef0f4}
    format (dotted writing lines) is present, same as Light. */
 body.theme-dark #paper.paper.lined,body.theme-dark #paper.paper.dotted,body.theme-dark #paper.paper.grid,body.theme-dark #paper.paper.plain,body.theme-dark #paper.paper[data-template]{background-image:none!important}
 body.theme-dark #paper.paper::before,body.theme-dark #paper.paper::after{content:none!important;display:none!important;background:none!important}
-body.theme-dark #paper.paper[data-template]>#text-layer{background-image:linear-gradient(var(--paper),var(--paper)),radial-gradient(circle,var(--muted) 1px,transparent 1.3px)!important;background-size:100% 42px,7px 42px!important;background-position:0 0,0 24px!important;background-repeat:no-repeat,repeat!important}
+body.theme-dark #paper.paper[data-template]>#text-layer{background-image:radial-gradient(circle,var(--muted) 1px,transparent 1.3px)!important;background-size:7px 42px!important;background-position:0 24px!important;background-repeat:repeat!important}
 
 /* Dark: kill every theme guide layer, keep only dotted writing lines. */
 body.theme-dark #paper.paper.lined::before,body.theme-dark #paper.paper.dotted::before,body.theme-dark #paper.paper.grid::before,body.theme-dark #paper.paper.plain::before,body.theme-dark #paper.paper.lined::after,body.theme-dark #paper.paper.dotted::after,body.theme-dark #paper.paper.grid::after,body.theme-dark #paper.paper.plain::after{content:none!important;display:none!important;background:none!important;background-image:none!important}
@@ -1342,8 +1342,8 @@ body.theme-dark #paper.paper[data-template].lined,body.theme-dark #paper.paper[d
 #paper.paper{background-image:none!important}
 #paper.paper::before,#paper.paper::after{content:none!important;display:none!important;background:none!important}
 #paper.paper.plain>#text-layer{background-image:none!important}
-#paper.paper.dotted>#text-layer{background-image:linear-gradient(var(--paper),var(--paper)),radial-gradient(circle,var(--muted) 1px,transparent 1.3px)!important;background-size:100% 42px,7px 42px!important;background-position:0 0,0 24px!important;background-repeat:no-repeat,repeat!important;background-clip:content-box!important}
-#paper.paper.grid>#text-layer{background-image:linear-gradient(var(--paper),var(--paper)),linear-gradient(to bottom,transparent 41px,var(--muted) 41px,var(--muted) 42px),linear-gradient(to right,transparent 41px,var(--muted) 41px,var(--muted) 42px)!important;background-size:100% 42px,42px 42px,42px 42px!important;background-position:0 0,0 24px,0 0!important;background-repeat:no-repeat,repeat,repeat!important;background-clip:content-box!important;opacity:1}
+#paper.paper.dotted>#text-layer{background-image:radial-gradient(circle,var(--muted) 1px,transparent 1.3px)!important;background-size:7px 42px!important;background-position:0 24px!important;background-repeat:repeat!important;background-clip:content-box!important}
+#paper.paper.grid>#text-layer{background-image:linear-gradient(to bottom,transparent 41px,var(--muted) 41px,var(--muted) 42px),linear-gradient(to right,transparent 41px,var(--muted) 41px,var(--muted) 42px)!important;background-size:42px 42px,42px 42px!important;background-position:0 24px,0 0!important;background-repeat:repeat,repeat!important;background-clip:content-box!important;opacity:1}
 
 /* Permanent fit-to-screen: toolbar and background area */
 html,body{height:100vh;margin:0;overflow:hidden}
