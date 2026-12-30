@@ -1496,3 +1496,4 @@ body.theme-dark #paper.paper{background:linear-gradient(to right,rgba(0,0,0,.35)
 body.theme-dark #right-text-layer .writing-paragraph{color:#eef0f4}
 #right-text-layer{padding:5px 0 0!important;box-sizing:border-box}
 #right-text-layer .writing-paragraph{margin:0!important;padding:0!important;line-height:42px!important;min-height:42px!important;vertical-align:baseline!important}
+#paper.paper[data-template="daily-planner"] #right-text-layer{display:none!important}
