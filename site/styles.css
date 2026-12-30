@@ -1497,3 +1497,5 @@ body.theme-dark #right-text-layer .writing-paragraph{color:#eef0f4}
 #right-text-layer{padding:5px 0 0!important;box-sizing:border-box}
 #right-text-layer .writing-paragraph{margin:0!important;padding:0!important;line-height:42px!important;min-height:42px!important;vertical-align:baseline!important}
 #paper.paper[data-template="daily-planner"] #right-text-layer{display:none!important}
+#paper.paper[data-template="daily-planner"] .spread-layer::before{top:688px!important;left:7.3%!important;width:39.7%!important}
+#paper.paper[data-template="daily-planner"] .spread-layer::after{top:688px!important;left:53%!important;width:42.2%!important}
